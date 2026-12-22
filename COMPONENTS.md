@@ -5,7 +5,7 @@ The lookup reference for the Cattlytics component library. Read it before buildi
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
 - **Contents:** 99 UI components and 138 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** 96 components and all icons are implemented in React in [`design-system/`](design-system/README.md). Figma only: `Data Display/Chart/Line Range`, `Data Display/Chart/Area`, `Data Display/Chart/Stacked Bar`.
+- **Frontend status:** 99 components and all icons are implemented in React in [`design-system/`](design-system/README.md).
 - **Last checked against Figma:** 22 December 2026.
 
 ## How to use this file
@@ -172,9 +172,9 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Data Display/Chart/Bar` | `BarChart` | `design-system/src/components/DataDisplay/BarChart.jsx` | Implemented |
 | `Data Display/Chart/Line` | `LineChart` | `design-system/src/components/DataDisplay/LineChart.jsx` | Implemented |
 | `Data Display/Chart/Donut` | `DonutChart` | `design-system/src/components/DataDisplay/DonutChart.jsx` | Implemented |
-| `Data Display/Chart/Line Range` | – | – | Figma only |
-| `Data Display/Chart/Area` | – | – | Figma only |
-| `Data Display/Chart/Stacked Bar` | – | – | Figma only |
+| `Data Display/Chart/Line Range` | `LineRangeChart` | `design-system/src/components/DataDisplay/LineRangeChart.jsx` | Implemented |
+| `Data Display/Chart/Area` | `AreaChart` | `design-system/src/components/DataDisplay/AreaChart.jsx` | Implemented |
+| `Data Display/Chart/Stacked Bar` | `StackedBarChart` | `design-system/src/components/DataDisplay/StackedBarChart.jsx` | Implemented |
 | `Data Display/Calendar/Day` | `CalendarDay` | `design-system/src/components/DataDisplay/Calendar.jsx` | Implemented |
 | `Data Display/Calendar/Event` | `CalendarEvent` | `design-system/src/components/DataDisplay/Calendar.jsx` | Implemented |
 | `Data Display/Chat/Bubble` | `ChatBubble` | `design-system/src/components/DataDisplay/Chat.jsx` | Implemented |
@@ -1455,7 +1455,7 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [49003:3926](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-3926)
-- **React:** none yet, Figma only
+- **React:** `LineRangeChart` in `design-system/src/components/DataDisplay/LineRangeChart.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Monthly weight change`
@@ -1471,7 +1471,7 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [49003:4011](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-4011)
-- **React:** none yet, Figma only
+- **React:** `AreaChart` in `design-system/src/components/DataDisplay/AreaChart.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Average weight`
@@ -1486,7 +1486,7 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [49003:4080](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-4080)
-- **React:** none yet, Figma only
+- **React:** `StackedBarChart` in `design-system/src/components/DataDisplay/StackedBarChart.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Feed usage`
