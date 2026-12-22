@@ -53,7 +53,7 @@ export function LineChart({ title, value, period, location, onPeriod, onLocation
           </g>
           {/* the part above the threshold is red */}
           <path d={data?.length ? plot.line : FIGMA_HIGHLIGHT} stroke="#F5222D" strokeWidth="2" fill="none" clipPath={`url(#${id}d)`} />
-          {plot.dots.map(([x, y, high], i) => <circle key={i} cx={x} cy={y} r="4.8" fill={high ? '#F5222D' : '#1F9A63'} stroke="#FAFAFA" strokeWidth="1.6" />)}
+          {plot.dots.map(([x, y, high], i) => <circle key={i} cx={x} cy={y} r="4.8" fill={high ? '#F5222D' : '#1F9A63'} stroke="#fff" strokeWidth="1.6" />)}
         </g>
         <path d={`M67 ${limit}H1203`} stroke="#F5222D" strokeWidth=".5" strokeDasharray="3 3" />
         <rect x="67" y={limit - 59.75} width="1136" height="60" fill={`url(#${id}b)`} fillOpacity=".1" />
