@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 96 UI components and 138 icons.
+- **Contents:** 99 UI components and 138 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** every component and icon is implemented in React in [`design-system/`](design-system/README.md).
+- **Frontend status:** 96 components and all icons are implemented in React in [`design-system/`](design-system/README.md). Figma only: `Data Display/Chart/Line Range`, `Data Display/Chart/Area`, `Data Display/Chart/Stacked Bar`.
 - **Last checked against Figma:** 22 December 2026.
 
 ## How to use this file
@@ -172,6 +172,9 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Data Display/Chart/Bar` | `BarChart` | `design-system/src/components/DataDisplay/BarChart.jsx` | Implemented |
 | `Data Display/Chart/Line` | `LineChart` | `design-system/src/components/DataDisplay/LineChart.jsx` | Implemented |
 | `Data Display/Chart/Donut` | `DonutChart` | `design-system/src/components/DataDisplay/DonutChart.jsx` | Implemented |
+| `Data Display/Chart/Line Range` | – | – | Figma only |
+| `Data Display/Chart/Area` | – | – | Figma only |
+| `Data Display/Chart/Stacked Bar` | – | – | Figma only |
 | `Data Display/Calendar/Day` | `CalendarDay` | `design-system/src/components/DataDisplay/Calendar.jsx` | Implemented |
 | `Data Display/Calendar/Event` | `CalendarEvent` | `design-system/src/components/DataDisplay/Calendar.jsx` | Implemented |
 | `Data Display/Chat/Bubble` | `ChatBubble` | `design-system/src/components/DataDisplay/Chat.jsx` | Implemented |
@@ -1443,6 +1446,55 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
   - `Item 4` (text), default `Building D | 14 Kg`
   - `Item 5` (text), default `Building E | 38 Kg`
 - **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Chart/Line Range
+
+**Purpose and usage:** Line chart with one highlighted period. Move the two dashed lines, dots and shaded area to mark another period.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [49003:3926](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-3926)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Monthly weight change`
+  - `Change` (text), default `+4`
+- **States:** default only
+- **Note:** designed from reference pictures, not taken from a product screen. The data is sample data.
+- **Dependencies:** none
+
+#### Data Display/Chart/Area
+
+**Purpose and usage:** Area chart for many data points. Move the dot and its marker line together to highlight another point.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [49003:4011](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-4011)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Average weight`
+- **States:** default only
+- **Note:** designed from reference pictures, not taken from a product screen. The data is sample data.
+- **Dependencies:** none
+
+#### Data Display/Chart/Stacked Bar
+
+**Purpose and usage:** Stacked bar chart with three series. Bars start at 0. Only the top segment has rounded corners.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [49003:4080](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-4080)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Feed usage`
+  - `Series 1` (text), default `Hay`
+  - `Series 2` (text), default `Silage`
+  - `Series 3` (text), default `Grain`
+- **States:** default only
+- **Note:** designed from reference pictures, not taken from a product screen. The data is sample data.
 - **Dependencies:** none
 
 #### Data Display/Calendar/Day

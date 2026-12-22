@@ -8,9 +8,9 @@ The designs are in Figma, on the [Cattlytics – Design System](https://www.figm
 
 | File | Purpose |
 |---|---|
-| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 96 UI components and 138 icons, with names, variants, properties, states, Figma links and React file paths |
+| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 99 UI components and 138 icons, with names, variants, properties, states, Figma links and React file paths |
 | [CLAUDE.md](CLAUDE.md) | The rules Claude Code follows when it builds a screen |
-| [design-system/](design-system/README.md) | The components and icons in React, and a page to browse them |
+| [design-system/](design-system/README.md) | The React components and icons, and a page to browse them |
 
 ## Build a screen with Claude Code
 
