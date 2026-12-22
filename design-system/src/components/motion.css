@@ -16,6 +16,7 @@
   /* charts */
   .cl-bar { transform-box: fill-box; transform-origin: bottom; animation: cl-grow-up .7s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 70ms) backwards; }
   .cl-line-plot { animation: cl-draw 1.2s cubic-bezier(.4, 0, .2, 1); }
+  .cl-plot-tip > g { transform-box: fill-box; transform-origin: bottom; animation: cl-pop .2s ease-out .8s backwards; }
   .cl-donut > svg { animation: cl-sweep .9s cubic-bezier(.4, 0, .2, 1); mask: conic-gradient(from 90deg, #000 var(--cl-sweep), #0000 0); }
   .cl-progress i { transform-origin: left; animation: cl-grow-right .8s cubic-bezier(.2, .8, .2, 1); transition: width .3s; }
   /* things that open */

@@ -12,7 +12,7 @@ test('every entry has a unique address, a known category and sized variants', ()
     for (const v of o.variants) assert.ok(v.w > 0 && v.h > 0, o.name);
     for (const d of o.deps) assert.ok(library.byName[d], `${o.name} uses ${d}`);
   }
-  assert.equal(componentsIn(library.items, '').length, 234);
+  assert.equal(componentsIn(library.items, '').length, 237);
 });
 
 test('choosing a value picks the closest variant that exists', () => {

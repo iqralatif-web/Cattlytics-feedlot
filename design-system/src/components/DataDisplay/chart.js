@@ -24,3 +24,20 @@ export function donutSlices(values, size = 177, hole = 0.6) {
     return d;
   });
 }
+
+// Dashes the way Figma draws them: stretched to fit the line, with half a dash at each end.
+export function dashes(length, dash, gap) {
+  const fit = length / (dash + gap) / Math.max(1, Math.round(length / (dash + gap)));
+  return { strokeDasharray: `${dash * fit} ${gap * fit}`, strokeDashoffset: (dash * fit) / 2 };
+}
+
+// Straight segments through [x, y] points.
+export const straightPath = (points) => `M${points.map((p) => p.join(' ')).join('L')}`;
+
+// Stacks values from 0 up. Only the highest visible one is marked as the top.
+export function stack(values) {
+  let from = 0;
+  const parts = values.map((v) => ({ from, to: (from += Math.max(0, v)) }));
+  const top = parts.findLastIndex((p) => p.to > p.from);
+  return parts.map((p, i) => ({ ...p, top: i === top }));
+}

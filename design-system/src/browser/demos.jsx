@@ -22,6 +22,9 @@ const COW = { tag: 'A-1024', type: 'Cow', age: '2 years', weight: '550 kgs', pas
 const OPTIONS = ['Option one', 'Option two', 'Option three', 'Option four'];
 const LOCATIONS = ['Location one', 'Location two', 'Location three', 'Location four', 'Location five'];
 const BUILDINGS = [['A', 30, 25], ['B', 20, 17], ['C', 17, 14], ['D', 14, 12], ['E', 38, 32]].map(([name, kg, value]) => ({ label: `Building ${name} | ${kg} Kg`, value }));
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+const WEIGHTS = [42, 46, 39, 44, 51, 48, 51, 46, 48, 45, 46, 42, 45, 39, 43, 35, 40, 35, 42, 39, 46, 41, 49, 46, 51, 48, 58, 46, 51, 48, 54, 46, 51, 48, 48, 43, 56, 51, 54, 44, 49, 45, 56, 51, 63, 51, 56, 51, 68, 62, 67, 60, 54, 48, 58, 72, 88, 82, 86, 78, 83, 79, 84, 76, 82, 77, 80, 76, 83, 78, 84, 76];
+const FEED = [['Mon', 800, 1250, 2400], ['Tue', 1100, 900, 1650], ['Wed', 600, 750, 1550], ['Thu', 1450, 700, 1150], ['Fri', 950, 1750, 1600], ['Sat', 600, 1000, 1950], ['Sun', 1350, 1650, 1750]].map(([label, ...values]) => ({ label, values }));
 const NOTICE = { title: 'Notification title', earTag: 'A-1024', time: '2h ago', message: 'What happened and which animal or task it concerns.' };
 const pastureAlert = (level, message) => (
   <C.PastureAlertItem level={level} name="Prairie Pasture" animals="50 Animals" message={message} value="2,500 lbs" valueLabel="Forage Available" trend="5% less than yesterday" />
@@ -136,6 +139,9 @@ export const DEMOS = {
   'Data Display/Metric Tile/Default': demo('DataDisplay/Cards', 'MetricTile', () => <C.MetricTile label="Metric" value="550 kgs" />),
   'Data Display/Chart/Bar': demo('DataDisplay/BarChart', 'BarChart', () => <C.BarChart title="Chart title" series={['Income', 'Expenses']} max={20000} format={(v) => (v ? `${v / 1000}k` : '0')} data={[['Jan', 9000, 6000], ['Feb', 13000, 8000], ['Mar', 11000, 12000], ['Apr', 16000, 7000], ['May', 14000, 9500], ['Jun', 18000, 11000]].map(([label, ...values]) => ({ label, values }))} />),
   'Data Display/Chart/Donut': demo('DataDisplay/DonutChart', 'DonutChart', () => <C.DonutChart items={BUILDINGS} />),
+  'Data Display/Chart/Line Range': demo('DataDisplay/LineRangeChart', 'LineRangeChart', () => <C.LineRangeChart title="Monthly weight change" change="+4" labels={MONTHS} values={[-4, -1.8, -0.8, -1.8, 0, 4, -1.3, 2.5, 6.8]} selected={4} min={-8} max={12} step={4} />),
+  'Data Display/Chart/Area': demo('DataDisplay/AreaChart', 'AreaChart', () => <C.AreaChart title="Average weight" labels={MONTHS.slice(0, 6)} values={WEIGHTS} highlight={53} />),
+  'Data Display/Chart/Stacked Bar': demo('DataDisplay/StackedBarChart', 'StackedBarChart', () => <C.StackedBarChart title="Feed usage" series={['Hay', 'Silage', 'Grain']} max={5000} step={1000} format={(v) => (v ? `${v / 1000}k` : '0')} data={FEED} />),
   'Data Display/Inventory Card/Default': demo('DataDisplay/Cards', 'InventoryCard', () => <C.InventoryCard name="Silage" facts={[{ label: 'Total Quantity', value: '100 kg' }, { label: 'Last Purchased', value: '11 Jan, 2025' }, { label: 'Purchased by', value: 'John Doe' }]} items={BUILDINGS} />),
   'Data Display/Calendar/Event': demo('DataDisplay/Calendar', 'CalendarEvent', (v) => <C.CalendarEvent type={v.Type} label="Event name" />),
   'Data Display/Calendar/Day': demo('DataDisplay/Calendar', 'CalendarDay', (v) => <C.CalendarDay day="12" today={v.Today === 'Yes'} events={['Green', 'Orange', 'Blue', 'Blue', 'Blue'].map((type) => ({ type, label: 'Event name' }))} />),

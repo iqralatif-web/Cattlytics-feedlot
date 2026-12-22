@@ -1,52 +1,15 @@
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useContext, useLayoutEffect, useRef, useState } from 'react';
+import { iconSvg, useCopy } from './copy.js';
 import { closestVariant, parseVariant, promptFor, slug } from './library.js';
 import { demoFor } from './demos.jsx';
 import { LibraryContext, Live, Preview } from './Figma.jsx';
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    // Some embedded viewers refuse the clipboard API, so fall back to a selected text area.
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.style.cssText = 'position:fixed;opacity:0';
-    document.body.append(area);
-    area.select();
-    const ok = document.execCommand('copy');
-    area.remove();
-    return ok;
-  }
-}
-
-// The icon as drawn in the preview, as a file of its own: Figma's colour, and ids that differ from other icons'.
-function iconSvg(drawn) {
-  const color = getComputedStyle(drawn).color.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('');
-  const svg = drawn.cloneNode(true);
-  svg.removeAttribute('aria-hidden');
-  // A few icons reach just past 24px, so the file grows with them like Figma's own export.
-  const { x, y, width, height } = drawn.getBBox();
-  const [w, h] = [x + width, y + height].map((end) => Math.max(24, Math.ceil(end - 0.01)));
-  svg.setAttribute('width', w);
-  svg.setAttribute('height', h);
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  const prefix = drawn.querySelector('[id]')?.id.replace(/-\d+$/, '');
-  const code = new XMLSerializer().serializeToString(svg).replaceAll('currentColor', '#' + color.toUpperCase());
-  return prefix ? code.replaceAll(prefix, location.hash.slice(1)) : code;
-}
-
 // `text` can be a function, for code that is read only when it is copied.
 function CopyButton({ item, what, text }) {
-  const [state, setState] = useState('');
-  useEffect(() => {
-    if (!state) return;
-    const timer = setTimeout(() => setState(''), 1800);
-    return () => clearTimeout(timer);
-  }, [state]);
+  const [state, copy] = useCopy();
   return (
     <>
-      <button className="copy" aria-label={`Copy ${what} for ${item.name}`} onClick={async () => setState((await copyText(typeof text === 'function' ? text() : text)) ? 'Copied' : 'Copy failed')}>
+      <button className="copy" aria-label={`Copy ${what} for ${item.name}`} onClick={() => copy(typeof text === 'function' ? text() : text)}>
         {state || `Copy ${what}`}
       </button>
       <span className="sr" role="status">{state}</span>
@@ -158,7 +121,7 @@ export function DetailPage({ item }) {
           <div>
             <Live key={variant.node} item={item} variant={variant} scale={scale} />
           </div>
-          {item.category === 'Icons' && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'))} />}
+          {item.category === 'Icons' && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'), item.id)} />}
         </div>
       </div>
       {!item.ref && (

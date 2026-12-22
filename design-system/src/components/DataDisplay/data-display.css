@@ -176,6 +176,13 @@ i.cl-avatar { font-style: normal; }
 .cl-chart.is-bar header > span { display: flex; gap: 16px; }
 .cl-chart.is-bar header > span > span { display: flex; align-items: center; gap: 8px; color: var(--cl-black-800); font-size: 14px; line-height: 24px; }
 .cl-chart.is-bar header i, .cl-donut i { width: 12px; height: 12px; flex: none; border-radius: 50%; }
+.cl-chart.is-plot { padding: 15px 15px 7px; }
+.cl-chart.is-plot > b { color: var(--cl-black-900); font-size: 16px; line-height: 24px; font-weight: 500; }
+.cl-chart.is-plot > footer { min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 24px; }
+.cl-chart.is-plot > footer span { display: flex; align-items: center; gap: 8px; color: var(--cl-black-800); font-size: 14px; line-height: 24px; }
+.cl-chart.is-plot > footer i { width: 10px; height: 10px; border-radius: 2px; }
+.cl-chart text.is-selected { fill: var(--cl-black-900); font-weight: 500; }
+.cl-plot-tip text { fill: #fff; font-weight: 500; }
 .cl-chart.is-line { gap: 12px; }
 .cl-chart.is-line header { min-height: 48px; }
 .cl-chart.is-line small { display: block; margin-bottom: 4px; color: var(--cl-black-600); font-size: 14px; line-height: 20px; }

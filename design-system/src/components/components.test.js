@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { donutSlices, smoothPath } from './DataDisplay/chart.js';
+import { dashes, donutSlices, smoothPath, stack } from './DataDisplay/chart.js';
 import { pageList } from './Navigation/pages.js';
 
 test('page numbers keep the ends, the current page and its neighbours', () => {
@@ -20,4 +20,10 @@ test('chart shapes', () => {
   assert.ok(donutSlices([0, 0]).every((d) => !d.includes('NaN')));
   assert.equal(smoothPath([[0, 0]]), 'M0,0');
   assert.match(smoothPath([[0, 0], [10, 5], [20, 0]]), /10 5C.* 20 0$/);
+});
+
+test('stacked bars start at 0 and round only the top, and dashes fit the line', () => {
+  assert.deepEqual(stack([2, 0, 3]), [{ from: 0, to: 2, top: false }, { from: 2, to: 2, top: false }, { from: 2, to: 5, top: true }]);
+  assert.deepEqual(stack([2, 1, 0]).map((p) => p.top), [false, true, false]);
+  assert.equal(dashes(210, 4, 4).strokeDasharray, `${(4 * 210) / 208} ${(4 * 210) / 208}`);
 });

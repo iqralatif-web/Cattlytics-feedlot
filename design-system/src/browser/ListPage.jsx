@@ -1,4 +1,5 @@
 import { useContext, useRef } from 'react';
+import { iconSvg, useCopy } from './copy.js';
 import { componentsIn, matchesAll } from './library.js';
 import { Icon, LibraryContext, Preview } from './Figma.jsx';
 
@@ -19,7 +20,12 @@ function Card({ item }) {
   );
 }
 
+// The Figma library has no copy icon, so this one belongs to the page only.
+const COPY = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" /></svg>;
+
 function IconTile({ item }) {
+  const [state, copy] = useCopy();
+  const label = state || 'Copy SVG';
   return (
     <div>
       <Icon name={item.name.slice('Icons/'.length)} />
@@ -28,6 +34,10 @@ function IconTile({ item }) {
         <wbr />
         {item.name.slice('Icons/'.length)}
       </a>
+      <button className={state ? 'grab done' : 'grab'} title={label} aria-label={`Copy SVG for ${item.name}`} onClick={(e) => copy(iconSvg(e.currentTarget.parentElement.querySelector('svg'), item.id))}>
+        {state ? <Icon name={state === 'Copied' ? 'Tick' : 'Warning'} /> : COPY}
+      </button>
+      <span className="sr" role="status">{state}</span>
     </div>
   );
 }
@@ -50,7 +60,7 @@ function intro(category, components) {
   if (!category)
     return `${count} components and ${icons} icons from the Cattlytics Figma library. Browse by category, filter by name, or open one to see its variants.`;
   if (category === 'Foundations') return '';
-  if (category === 'Icons') return `${icons} icons. Open one to see it larger.`;
+  if (category === 'Icons') return `${icons} icons. Open one to see it larger, or copy its SVG code from its corner.`;
   return `${count} components, grouped as in the Figma file.`;
 }
 
