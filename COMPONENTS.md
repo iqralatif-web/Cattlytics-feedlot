@@ -5,7 +5,7 @@ The lookup reference for the Cattlytics component library. Read it before buildi
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
 - **Contents:** 96 UI components and 138 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** this repository holds documentation only. Every entry is **Figma only**.
+- **Frontend status:** every component and icon is implemented in React in [`design-system/`](design-system/README.md).
 - **Last checked against Figma:** 22 December 2026.
 
 ## How to use this file
@@ -13,7 +13,7 @@ The lookup reference for the Cattlytics component library. Read it before buildi
 1. Find the component in [Quick lookup](#quick-lookup) or search this file by its name. Former names are listed too.
 2. Read its entry for variants, properties, states and dependencies.
 3. Check [Frontend mapping](#frontend-mapping). If a file path is listed, import that component.
-4. If the status is Figma only, open the node ID in Figma and build from that design. If a frontend implementation is added later, record its name and path in the mapping.
+4. If the status is Figma only, open the node ID in Figma and build from that design. Then record the frontend name and path in the mapping.
 5. In Figma, place an instance of the component by its node ID. The library isn't published, so instances work only inside the Cattlytics Main file.
 
 If you can't reach Figma, say so. Don't guess the measurements or colours of a Figma-only component.
@@ -71,119 +71,125 @@ In the Figma plugin API, text, true/false and icon property names carry a suffix
 
 "Build this screen using the existing Cattlytics Header, Sidebar, Search, and Table components."
 
-| Asked for | Component | Node | Usual setting |
-|---|---|---|---|
-| Header | `Navigation/Header` | [48933:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3219) | `State=Default` |
-| Sidebar | `Navigation/Sidebar` | [48933:3142](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3142) | `State=Expanded`, with the current page item set to `State=Active` |
-| Search | `Forms/Input/Search` | [48934:3250](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3250) | `Placeholder` text |
-| Table | `Data Display/Table/Default` | [48936:3290](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3290) | Add `Navigation/Pagination/Default` below it |
+| Asked for | Component | React | Node | Usual setting |
+|---|---|---|---|---|
+| Header | `Navigation/Header` | `Header` | [48933:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3219) | `State=Default` |
+| Sidebar | `Navigation/Sidebar` | `Sidebar` | [48933:3142](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3142) | `State=Expanded`, with the current page item set to `State=Active` |
+| Search | `Forms/Input/Search` | `InputSearch` | [48934:3250](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3250) | `Placeholder` text |
+| Table | `Data Display/Table/Default` | `Table` | [48936:3290](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3290) | Add `Navigation/Pagination/Default` below it |
 
 The header design has no search field, so place Search in the page content.
 
 ## Frontend mapping
 
-Figma component → frontend component → file path. A dash means that no implementation exists. When you implement a component, replace the dashes and change the status to **Implemented**.
+Figma component → frontend component → file path. Import any of them from `design-system/src/components`, which also loads the styles:
+
+```jsx
+import { Header, Sidebar, InputSearch, Table, Icons } from './design-system/src/components';
+```
+
+Adjust the path to where your file is. A new Figma component without an implementation gets a dash in both columns and the status **Figma only**.
 
 | Figma component | Frontend component | File path | Status |
 |---|---|---|---|
-| `Foundations/Logo/Default` | – | – | Figma only |
-| `Navigation/Header` | – | – | Figma only |
-| `Navigation/Header/Notification Button` | – | – | Figma only |
-| `Navigation/Header/Profile` | – | – | Figma only |
-| `Navigation/Sidebar` | – | – | Figma only |
-| `Navigation/Sidebar/Item` | – | – | Figma only |
-| `Navigation/Tabs/Default` | – | – | Figma only |
-| `Navigation/Tabs/Item` | – | – | Figma only |
-| `Navigation/Pagination/Default` | – | – | Figma only |
-| `Navigation/Pagination/Item` | – | – | Figma only |
-| `Navigation/Stepper/Default` | – | – | Figma only |
-| `Navigation/Stepper/Item` | – | – | Figma only |
-| `Navigation/Breadcrumb/Default` | – | – | Figma only |
-| `Navigation/Page Header` | – | – | Figma only |
-| `Navigation/Bulk Action Bar/Default` | – | – | Figma only |
-| `Actions/Button` | – | – | Figma only |
-| `Actions/Utility Button` | – | – | Figma only |
-| `Actions/Icon Button` | – | – | Figma only |
-| `Actions/Filter Button` | – | – | Figma only |
-| `Actions/Text Link` | – | – | Figma only |
-| `Actions/View Switch` | – | – | Figma only |
-| `Actions/Segmented Control` | – | – | Figma only |
-| `Actions/Sort Control` | – | – | Figma only |
-| `Actions/Sort Order/Default` | – | – | Figma only |
-| `Forms/Input/Text` | – | – | Figma only |
-| `Forms/Input/Search` | – | – | Figma only |
-| `Forms/Input/Password` | – | – | Figma only |
-| `Forms/Input/Date` | – | – | Figma only |
-| `Forms/Input/Text Area` | – | – | Figma only |
-| `Forms/Input/Compact` | – | – | Figma only |
-| `Forms/Dropdown` | – | – | Figma only |
-| `Forms/Dropdown/Multi-select` | – | – | Figma only |
-| `Forms/Dropdown/Menu` | – | – | Figma only |
-| `Forms/Dropdown/Option` | – | – | Figma only |
-| `Forms/Dropdown/Filter` | – | – | Figma only |
-| `Forms/Dropdown/Filter Option` | – | – | Figma only |
-| `Forms/Checkbox` | – | – | Figma only |
-| `Forms/Checkbox/Field` | – | – | Figma only |
-| `Forms/Radio` | – | – | Figma only |
-| `Forms/Radio/Field` | – | – | Figma only |
-| `Forms/Radio/Card` | – | – | Figma only |
-| `Forms/Choice Pill` | – | – | Figma only |
-| `Forms/Filter Chip` | – | – | Figma only |
-| `Forms/Toggle` | – | – | Figma only |
-| `Forms/Range Slider/Default` | – | – | Figma only |
-| `Forms/Section Label/Default` | – | – | Figma only |
-| `Forms/File Upload/Default` | – | – | Figma only |
-| `Data Display/Table/Default` | – | – | Figma only |
-| `Data Display/Table/Row` | – | – | Figma only |
-| `Data Display/Table/Cell` | – | – | Figma only |
-| `Data Display/Table/Header Cell` | – | – | Figma only |
-| `Data Display/Status Badge` | – | – | Figma only |
-| `Data Display/Tag` | – | – | Figma only |
-| `Data Display/Chip` | – | – | Figma only |
-| `Data Display/Fact Chip` | – | – | Figma only |
-| `Data Display/Detail Item/Default` | – | – | Figma only |
-| `Data Display/Cattle Card` | – | – | Figma only |
-| `Data Display/Summary Card/Default` | – | – | Figma only |
-| `Data Display/KPI Card/Default` | – | – | Figma only |
-| `Data Display/Metric Tile/Default` | – | – | Figma only |
-| `Data Display/Tracker Tile` | – | – | Figma only |
-| `Data Display/Activity Card` | – | – | Figma only |
-| `Data Display/Latest Activity Card/Default` | – | – | Figma only |
-| `Data Display/User Card/Default` | – | – | Figma only |
-| `Data Display/Location Card` | – | – | Figma only |
-| `Data Display/Inventory Card/Default` | – | – | Figma only |
-| `Data Display/Import Status Card` | – | – | Figma only |
-| `Data Display/Set-up Step Card` | – | – | Figma only |
-| `Data Display/Progress Bar` | – | – | Figma only |
-| `Data Display/History Row` | – | – | Figma only |
-| `Data Display/Widget/Default` | – | – | Figma only |
-| `Data Display/Widget/Calving Item` | – | – | Figma only |
-| `Data Display/Widget/Pasture Alert Item` | – | – | Figma only |
-| `Data Display/Widget/Animal Alert Item` | – | – | Figma only |
-| `Data Display/Widget/Task Item` | – | – | Figma only |
-| `Data Display/Widget/Activity Alert Item` | – | – | Figma only |
-| `Data Display/Widget/Worker Item` | – | – | Figma only |
-| `Data Display/Chart/Bar` | – | – | Figma only |
-| `Data Display/Chart/Line` | – | – | Figma only |
-| `Data Display/Chart/Donut` | – | – | Figma only |
-| `Data Display/Calendar/Day` | – | – | Figma only |
-| `Data Display/Calendar/Event` | – | – | Figma only |
-| `Data Display/Chat/Bubble` | – | – | Figma only |
-| `Data Display/Chat/Input` | – | – | Figma only |
-| `Feedback/Modal` | – | – | Figma only |
-| `Feedback/Backdrop/Default` | – | – | Figma only |
-| `Feedback/Filter Drawer/Default` | – | – | Figma only |
-| `Feedback/Notification Panel/Default` | – | – | Figma only |
-| `Feedback/Notification Panel/Item` | – | – | Figma only |
-| `Feedback/Inline Alert/Default` | – | – | Figma only |
-| `Feedback/Tooltip/Default` | – | – | Figma only |
-| `Feedback/Trial Banner/Default` | – | – | Figma only |
-| `Feedback/Recommendation Popover/Default` | – | – | Figma only |
-| `States/Spinner/Default` | – | – | Figma only |
-| `States/Empty State/Default` | – | – | Figma only |
-| `States/Locked State/Default` | – | – | Figma only |
+| `Foundations/Logo/Default` | `Logo` | `design-system/src/components/Foundations/Logo.jsx` | Implemented |
+| `Navigation/Header` | `Header` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
+| `Navigation/Header/Notification Button` | `NotificationButton` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
+| `Navigation/Header/Profile` | `Profile` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
+| `Navigation/Sidebar` | `Sidebar` | `design-system/src/components/Navigation/Sidebar.jsx` | Implemented |
+| `Navigation/Sidebar/Item` | `SidebarItem` | `design-system/src/components/Navigation/Sidebar.jsx` | Implemented |
+| `Navigation/Tabs/Default` | `Tabs` | `design-system/src/components/Navigation/Tabs.jsx` | Implemented |
+| `Navigation/Tabs/Item` | `TabItem` | `design-system/src/components/Navigation/Tabs.jsx` | Implemented |
+| `Navigation/Pagination/Default` | `Pagination` | `design-system/src/components/Navigation/Pagination.jsx` | Implemented |
+| `Navigation/Pagination/Item` | `PaginationItem` | `design-system/src/components/Navigation/Pagination.jsx` | Implemented |
+| `Navigation/Stepper/Default` | `Stepper` | `design-system/src/components/Navigation/Stepper.jsx` | Implemented |
+| `Navigation/Stepper/Item` | `StepperItem` | `design-system/src/components/Navigation/Stepper.jsx` | Implemented |
+| `Navigation/Breadcrumb/Default` | `Breadcrumb` | `design-system/src/components/Navigation/Breadcrumb.jsx` | Implemented |
+| `Navigation/Page Header` | `PageHeader` | `design-system/src/components/Navigation/PageHeader.jsx` | Implemented |
+| `Navigation/Bulk Action Bar/Default` | `BulkActionBar` | `design-system/src/components/Navigation/BulkActionBar.jsx` | Implemented |
+| `Actions/Button` | `Button` | `design-system/src/components/Actions/Button.jsx` | Implemented |
+| `Actions/Utility Button` | `UtilityButton` | `design-system/src/components/Actions/UtilityButton.jsx` | Implemented |
+| `Actions/Icon Button` | `IconButton` | `design-system/src/components/Actions/IconButton.jsx` | Implemented |
+| `Actions/Filter Button` | `FilterButton` | `design-system/src/components/Actions/FilterButton.jsx` | Implemented |
+| `Actions/Text Link` | `TextLink` | `design-system/src/components/Actions/TextLink.jsx` | Implemented |
+| `Actions/View Switch` | `ViewSwitch` | `design-system/src/components/Actions/ViewSwitch.jsx` | Implemented |
+| `Actions/Segmented Control` | `SegmentedControl` | `design-system/src/components/Actions/SegmentedControl.jsx` | Implemented |
+| `Actions/Sort Control` | `SortControl` | `design-system/src/components/Actions/Sort.jsx` | Implemented |
+| `Actions/Sort Order/Default` | `SortOrder` | `design-system/src/components/Actions/Sort.jsx` | Implemented |
+| `Forms/Input/Text` | `InputText` | `design-system/src/components/Forms/InputText.jsx` | Implemented |
+| `Forms/Input/Search` | `InputSearch` | `design-system/src/components/Forms/InputSearch.jsx` | Implemented |
+| `Forms/Input/Password` | `InputPassword` | `design-system/src/components/Forms/InputPassword.jsx` | Implemented |
+| `Forms/Input/Date` | `InputDate` | `design-system/src/components/Forms/InputDate.jsx` | Implemented |
+| `Forms/Input/Text Area` | `InputTextArea` | `design-system/src/components/Forms/InputTextArea.jsx` | Implemented |
+| `Forms/Input/Compact` | `InputCompact` | `design-system/src/components/Forms/InputCompact.jsx` | Implemented |
+| `Forms/Dropdown` | `Dropdown` | `design-system/src/components/Forms/Dropdown.jsx` | Implemented |
+| `Forms/Dropdown/Multi-select` | `MultiSelect` | `design-system/src/components/Forms/MultiSelect.jsx` | Implemented |
+| `Forms/Dropdown/Menu` | `Menu` | `design-system/src/components/Forms/Menu.jsx` | Implemented |
+| `Forms/Dropdown/Option` | `Option` | `design-system/src/components/Forms/Menu.jsx` | Implemented |
+| `Forms/Dropdown/Filter` | `FilterDropdown` | `design-system/src/components/Forms/FilterDropdown.jsx` | Implemented |
+| `Forms/Dropdown/Filter Option` | `FilterOption` | `design-system/src/components/Forms/FilterDropdown.jsx` | Implemented |
+| `Forms/Checkbox` | `Checkbox` | `design-system/src/components/Forms/Checkbox.jsx` | Implemented |
+| `Forms/Checkbox/Field` | `CheckboxField` | `design-system/src/components/Forms/Checkbox.jsx` | Implemented |
+| `Forms/Radio` | `Radio` | `design-system/src/components/Forms/Radio.jsx` | Implemented |
+| `Forms/Radio/Field` | `RadioField` | `design-system/src/components/Forms/Radio.jsx` | Implemented |
+| `Forms/Radio/Card` | `RadioCard` | `design-system/src/components/Forms/Radio.jsx` | Implemented |
+| `Forms/Choice Pill` | `ChoicePill` | `design-system/src/components/Forms/ChoicePill.jsx` | Implemented |
+| `Forms/Filter Chip` | `FilterChip` | `design-system/src/components/Forms/FilterChip.jsx` | Implemented |
+| `Forms/Toggle` | `Toggle` | `design-system/src/components/Forms/Toggle.jsx` | Implemented |
+| `Forms/Range Slider/Default` | `RangeSlider` | `design-system/src/components/Forms/RangeSlider.jsx` | Implemented |
+| `Forms/Section Label/Default` | `SectionLabel` | `design-system/src/components/Forms/SectionLabel.jsx` | Implemented |
+| `Forms/File Upload/Default` | `FileUpload` | `design-system/src/components/Forms/FileUpload.jsx` | Implemented |
+| `Data Display/Table/Default` | `Table` | `design-system/src/components/DataDisplay/Table.jsx` | Implemented |
+| `Data Display/Table/Row` | `TableRow` | `design-system/src/components/DataDisplay/Table.jsx` | Implemented |
+| `Data Display/Table/Cell` | `TableCell` | `design-system/src/components/DataDisplay/Table.jsx` | Implemented |
+| `Data Display/Table/Header Cell` | `TableHeaderCell` | `design-system/src/components/DataDisplay/Table.jsx` | Implemented |
+| `Data Display/Status Badge` | `StatusBadge` | `design-system/src/components/DataDisplay/Badges.jsx` | Implemented |
+| `Data Display/Tag` | `Tag` | `design-system/src/components/DataDisplay/Badges.jsx` | Implemented |
+| `Data Display/Chip` | `Chip` | `design-system/src/components/DataDisplay/Badges.jsx` | Implemented |
+| `Data Display/Fact Chip` | `FactChip` | `design-system/src/components/DataDisplay/Badges.jsx` | Implemented |
+| `Data Display/Detail Item/Default` | `DetailItem` | `design-system/src/components/DataDisplay/DetailItem.jsx` | Implemented |
+| `Data Display/Cattle Card` | `CattleCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Summary Card/Default` | `SummaryCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/KPI Card/Default` | `KpiCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Metric Tile/Default` | `MetricTile` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Tracker Tile` | `TrackerTile` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Activity Card` | `ActivityCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Latest Activity Card/Default` | `LatestActivityCard` | `design-system/src/components/DataDisplay/LatestActivityCard.jsx` | Implemented |
+| `Data Display/User Card/Default` | `UserCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Location Card` | `LocationCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Inventory Card/Default` | `InventoryCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Import Status Card` | `ImportStatusCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Set-up Step Card` | `SetupStepCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
+| `Data Display/Progress Bar` | `ProgressBar` | `design-system/src/components/DataDisplay/ProgressBar.jsx` | Implemented |
+| `Data Display/History Row` | `HistoryRow` | `design-system/src/components/DataDisplay/HistoryRow.jsx` | Implemented |
+| `Data Display/Widget/Default` | `Widget` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
+| `Data Display/Widget/Calving Item` | `CalvingItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
+| `Data Display/Widget/Pasture Alert Item` | `PastureAlertItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
+| `Data Display/Widget/Animal Alert Item` | `AnimalAlertItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
+| `Data Display/Widget/Task Item` | `TaskItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
+| `Data Display/Widget/Activity Alert Item` | `ActivityAlertItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
+| `Data Display/Widget/Worker Item` | `WorkerItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
+| `Data Display/Chart/Bar` | `BarChart` | `design-system/src/components/DataDisplay/BarChart.jsx` | Implemented |
+| `Data Display/Chart/Line` | `LineChart` | `design-system/src/components/DataDisplay/LineChart.jsx` | Implemented |
+| `Data Display/Chart/Donut` | `DonutChart` | `design-system/src/components/DataDisplay/DonutChart.jsx` | Implemented |
+| `Data Display/Calendar/Day` | `CalendarDay` | `design-system/src/components/DataDisplay/Calendar.jsx` | Implemented |
+| `Data Display/Calendar/Event` | `CalendarEvent` | `design-system/src/components/DataDisplay/Calendar.jsx` | Implemented |
+| `Data Display/Chat/Bubble` | `ChatBubble` | `design-system/src/components/DataDisplay/Chat.jsx` | Implemented |
+| `Data Display/Chat/Input` | `ChatInput` | `design-system/src/components/DataDisplay/Chat.jsx` | Implemented |
+| `Feedback/Modal` | `Modal` | `design-system/src/components/Feedback/Modal.jsx` | Implemented |
+| `Feedback/Backdrop/Default` | `Backdrop` | `design-system/src/components/Feedback/Backdrop.jsx` | Implemented |
+| `Feedback/Filter Drawer/Default` | `FilterDrawer` | `design-system/src/components/Feedback/FilterDrawer.jsx` | Implemented |
+| `Feedback/Notification Panel/Default` | `NotificationPanel` | `design-system/src/components/Feedback/NotificationPanel.jsx` | Implemented |
+| `Feedback/Notification Panel/Item` | `NotificationItem` | `design-system/src/components/Feedback/NotificationPanel.jsx` | Implemented |
+| `Feedback/Inline Alert/Default` | `InlineAlert` | `design-system/src/components/Feedback/InlineAlert.jsx` | Implemented |
+| `Feedback/Tooltip/Default` | `Tooltip` | `design-system/src/components/Feedback/Tooltip.jsx` | Implemented |
+| `Feedback/Trial Banner/Default` | `TrialBanner` | `design-system/src/components/Feedback/TrialBanner.jsx` | Implemented |
+| `Feedback/Recommendation Popover/Default` | `RecommendationPopover` | `design-system/src/components/Feedback/RecommendationPopover.jsx` | Implemented |
+| `States/Spinner/Default` | `Spinner` | `design-system/src/components/States/Spinner.jsx` | Implemented |
+| `States/Empty State/Default` | `EmptyState` | `design-system/src/components/States/EmptyState.jsx` | Implemented |
+| `States/Locked State/Default` | `LockedState` | `design-system/src/components/States/LockedState.jsx` | Implemented |
 
-The icons are also Figma only.
+The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`.
 
 ## Components
 
@@ -196,6 +202,7 @@ The icons are also Figma only.
 - **Category:** Foundations
 - **Figma section:** A. Foundations
 - **Figma node:** [48926:191963](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191963), formerly `Foundations / Logo`
+- **React:** `Logo` in `design-system/src/components/Foundations/Logo.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -210,6 +217,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3219), formerly `Navigation / Header`
+- **React:** `Header` in `design-system/src/components/Navigation/Header.jsx`
 - **Variants:** `State` = Default, Notifications open
 - **Properties:** none
 - **States:** Default, Notifications open (`State`)
@@ -222,6 +230,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3160](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3160), formerly `Navigation / Notification Button`
+- **React:** `NotificationButton` in `design-system/src/components/Navigation/Header.jsx`
 - **Variants:** `State` = Default, Unread, Open
 - **Properties:**
   - `Count` (text), default `2`
@@ -235,6 +244,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3165](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3165), formerly `Navigation / Profile`
+- **React:** `Profile` in `design-system/src/components/Navigation/Header.jsx`
 - **Variants:** none
 - **Properties:**
   - `Initials` (text), default `AJ`
@@ -249,6 +259,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3142](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3142), formerly `Navigation / Sidebar`
+- **React:** `Sidebar` in `design-system/src/components/Navigation/Sidebar.jsx`
 - **Variants:** `State` = Expanded, Collapsed
 - **Properties:** none
 - **States:** Expanded, Collapsed (`State`)
@@ -261,6 +272,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:2869](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-2869), formerly `Navigation / Navigation Item`
+- **React:** `SidebarItem` in `design-system/src/components/Navigation/Sidebar.jsx`
 - **Variants:** `Layout` = Expanded, Collapsed; `State` = Default, Active
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Dashboard`
@@ -275,6 +287,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3237](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3237), formerly `Navigation / Tabs`
+- **React:** `Tabs` in `design-system/src/components/Navigation/Tabs.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -287,6 +300,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3232](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3232), formerly `Navigation / Tab`
+- **React:** `TabItem` in `design-system/src/components/Navigation/Tabs.jsx`
 - **Variants:** `State` = Default, Selected
 - **Properties:**
   - `Label` (text), default `Tab label`
@@ -302,6 +316,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3272](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3272), formerly `Navigation / Pagination`
+- **React:** `Pagination` in `design-system/src/components/Navigation/Pagination.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -314,6 +329,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3267](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3267), formerly `Navigation / Pagination Item`
+- **React:** `PaginationItem` in `design-system/src/components/Navigation/Pagination.jsx`
 - **Variants:** `State` = Default, Current, Ellipsis
 - **Properties:**
   - `Label` (text), default `1`
@@ -327,6 +343,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3401](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3401), formerly `Navigation / Stepper`
+- **React:** `Stepper` in `design-system/src/components/Navigation/Stepper.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -339,6 +356,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3396](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3396), formerly `Navigation / Step`
+- **React:** `StepperItem` in `design-system/src/components/Navigation/Stepper.jsx`
 - **Variants:** `State` = Active, Upcoming
 - **Properties:**
   - `Label` (text), default `Step label`
@@ -352,6 +370,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3299](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3299), formerly `Navigation / Breadcrumb`
+- **React:** `Breadcrumb` in `design-system/src/components/Navigation/Breadcrumb.jsx`
 - **Variants:** none
 - **Properties:**
   - `Parent` (text), default `Manage Cattle`
@@ -366,6 +385,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3358](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3358), formerly `Navigation / Page Header`
+- **React:** `PageHeader` in `design-system/src/components/Navigation/PageHeader.jsx`
 - **Variants:** `Title` = Standard, Large
 - **Properties:**
   - `Show back` (true/false), default `false`
@@ -383,6 +403,7 @@ The icons are also Figma only.
 - **Category:** Navigation
 - **Figma section:** B. Navigation
 - **Figma node:** [48933:3363](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3363), formerly `Navigation / Bulk Action Bar`
+- **React:** `BulkActionBar` in `design-system/src/components/Navigation/BulkActionBar.jsx`
 - **Variants:** none
 - **Properties:**
   - `Count label` (text), default `Cattle selected: 04`
@@ -398,6 +419,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:2889](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2889), formerly `Buttons / Button`
+- **React:** `Button` in `design-system/src/components/Actions/Button.jsx`
 - **Variants:** `Type` = Primary, Secondary, Tertiary, Destructive; `Size` = Large, Medium, Small; `State` = Default, Pressed, Disabled, Unavailable
 - **Only these combinations exist:**
   - Primary: Large (Default, Pressed, Disabled, Unavailable), Medium (Default), Small (Default)
@@ -418,6 +440,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:2902](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2902), formerly `Buttons / Small Button`
+- **React:** `UtilityButton` in `design-system/src/components/Actions/UtilityButton.jsx`
 - **Variants:** `State` = Default, Hover
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Back`
@@ -433,6 +456,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:2942](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2942), formerly `Buttons / Icon Button`
+- **React:** `IconButton` in `design-system/src/components/Actions/IconButton.jsx`
 - **Variants:** `Type` = Outline, Filled, Tint, Square, Dark, Plain, Plain Destructive
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Edit`
@@ -446,6 +470,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3024](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3024), formerly `Buttons / Filter Button`
+- **React:** `FilterButton` in `design-system/src/components/Actions/FilterButton.jsx`
 - **Variants:** `State` = Default, Applied
 - **Properties:** none
 - **States:** Default, Applied (`State`)
@@ -458,6 +483,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3037](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3037), formerly `Buttons / Text Link`
+- **React:** `TextLink` in `design-system/src/components/Actions/TextLink.jsx`
 - **Variants:** `Type` = Primary, Neutral; `Underline` = Yes, No
 - **Properties:**
   - `Label` (text), default `Text link`
@@ -471,6 +497,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3056](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3056), formerly `Buttons / View Switch`
+- **React:** `ViewSwitch` in `design-system/src/components/Actions/ViewSwitch.jsx`
 - **Variants:** `Selected` = Left, Right
 - **Properties:** none
 - **States:** Left, Right (`Selected`)
@@ -483,6 +510,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3082](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3082), formerly `Buttons / Segmented Control`
+- **React:** `SegmentedControl` in `design-system/src/components/Actions/SegmentedControl.jsx`
 - **Variants:** `Selected` = Day, Week, Month
 - **Properties:** none
 - **States:** Day, Week, Month (`Selected`)
@@ -495,6 +523,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3097](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3097), formerly `Buttons / Sort Control`
+- **React:** `SortControl` in `design-system/src/components/Actions/Sort.jsx`
 - **Variants:** `State` = Default, Selected
 - **Properties:**
   - `Label` (text), default `Eartag`
@@ -508,6 +537,7 @@ The icons are also Figma only.
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3102](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3102), formerly `Buttons / Sort Order`
+- **React:** `SortOrder` in `design-system/src/components/Actions/Sort.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `A-Z`
@@ -523,6 +553,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3108](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3108), formerly `Forms / Text Input`
+- **React:** `InputText` in `design-system/src/components/Forms/InputText.jsx`
 - **Variants:** `State` = Default, Filled, Focused, Error, Disabled
 - **Properties:**
   - `Value` (text), default `Value`
@@ -545,6 +576,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3250](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3250), formerly `Forms / Search`
+- **React:** `InputSearch` in `design-system/src/components/Forms/InputSearch.jsx`
 - **Variants:** none
 - **Properties:**
   - `Placeholder` (text), default `Search`
@@ -558,6 +590,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3217](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3217), formerly `Forms / Password Input`
+- **React:** `InputPassword` in `design-system/src/components/Forms/InputPassword.jsx`
 - **Variants:** `Password` = Hidden, Visible
 - **Properties:**
   - `Helper text` (text), default `Helper text`
@@ -575,6 +608,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3194](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3194), formerly `Forms / Date Field`
+- **React:** `InputDate` in `design-system/src/components/Forms/InputDate.jsx`
 - **Variants:** `Type` = Single, Range
 - **Properties:**
   - `Value` (text), default `12/08/2024`
@@ -594,6 +628,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3236](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3236), formerly `Forms / Text Area`
+- **React:** `InputTextArea` in `design-system/src/components/Forms/InputTextArea.jsx`
 - **Variants:** `State` = Default, Filled
 - **Properties:**
   - `Value` (text), default `Note text`
@@ -613,6 +648,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3245](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3245), formerly `Forms / Compact Input`
+- **React:** `InputCompact` in `design-system/src/components/Forms/InputCompact.jsx`
 - **Variants:** `State` = Default, Filled
 - **Properties:**
   - `Value` (text), default `Value`
@@ -627,6 +663,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3149](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3149), formerly `Forms / Dropdown`
+- **React:** `Dropdown` in `design-system/src/components/Forms/Dropdown.jsx`
 - **Variants:** `State` = Default, Filled, Error, Disabled
 - **Properties:**
   - `Value` (text), default `Selected value`
@@ -647,6 +684,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3154](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3154), formerly `Forms / Multi-select`
+- **React:** `MultiSelect` in `design-system/src/components/Forms/MultiSelect.jsx`
 - **Variants:** none
 - **Properties:**
   - `More count` (text), default `+3 more`
@@ -665,6 +703,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3414](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3414), formerly `Forms / Dropdown Menu`
+- **React:** `Menu` in `design-system/src/components/Forms/Menu.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -677,6 +716,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3409](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3409), formerly `Forms / Dropdown Option`
+- **React:** `Option` in `design-system/src/components/Forms/Menu.jsx`
 - **Variants:** `Selected` = No, Yes
 - **Properties:**
   - `Show checkbox` (true/false), default `false`
@@ -691,6 +731,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48976:3907](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48976-3907)
+- **React:** `FilterDropdown` in `design-system/src/components/Forms/FilterDropdown.jsx`
 - **Variants:** `State` = Default, Open, Filled
 - **Properties:**
   - `Placeholder` (text), default `Select location`
@@ -705,6 +746,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48976:3881](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48976-3881)
+- **React:** `FilterOption` in `design-system/src/components/Forms/FilterDropdown.jsx`
 - **Variants:** `State` = Default, Highlighted
 - **Properties:**
   - `Label` (text), default `Option`
@@ -718,6 +760,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3267](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3267), formerly `Forms / Checkbox`
+- **React:** `Checkbox` in `design-system/src/components/Forms/Checkbox.jsx`
 - **Variants:** `Shape` = Square, Round; `Checked` = No, Yes
 - **Properties:** none
 - **States:** No, Yes (`Checked`). Not designed: disabled, error
@@ -730,6 +773,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3288](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3288), formerly `Forms / Checkbox Field`
+- **React:** `CheckboxField` in `design-system/src/components/Forms/Checkbox.jsx`
 - **Variants:** `Checked` = No, Yes
 - **Properties:**
   - `Label` (text), default `Checkbox label`
@@ -743,6 +787,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3275](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3275), formerly `Forms / Radio`
+- **React:** `Radio` in `design-system/src/components/Forms/Radio.jsx`
 - **Variants:** `Selected` = No, Yes
 - **Properties:** none
 - **States:** No, Yes (`Selected`). Not designed: disabled, error
@@ -755,6 +800,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3304](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3304), formerly `Forms / Radio Field`
+- **React:** `RadioField` in `design-system/src/components/Forms/Radio.jsx`
 - **Variants:** `Selected` = No, Yes
 - **Properties:**
   - `Title` (text), default `Option title`
@@ -770,6 +816,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3316](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3316), formerly `Forms / Radio Card`
+- **React:** `RadioCard` in `design-system/src/components/Forms/Radio.jsx`
 - **Variants:** `Selected` = No, Yes
 - **Properties:**
   - `Label` (text), default `Option title`
@@ -783,6 +830,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3336](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3336), formerly `Forms / Choice Pill`
+- **React:** `ChoicePill` in `design-system/src/components/Forms/ChoicePill.jsx`
 - **Variants:** `Control` = Checkbox, Radio; `State` = Default, Selected, Disabled
 - **Properties:**
   - `Label` (text), default `Option`
@@ -796,6 +844,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3345](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3345), formerly `Forms / Filter Chip`
+- **React:** `FilterChip` in `design-system/src/components/Forms/FilterChip.jsx`
 - **Variants:** `Selected` = No, Yes
 - **Properties:**
   - `Label` (text), default `Filter`
@@ -809,6 +858,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3354](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3354), formerly `Forms / Toggle`
+- **React:** `Toggle` in `design-system/src/components/Forms/Toggle.jsx`
 - **Variants:** `On` = No, Yes
 - **Properties:** none
 - **States:** No, Yes (`On`). Not designed: disabled, error
@@ -821,6 +871,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3359](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3359), formerly `Forms / Range Slider`
+- **React:** `RangeSlider` in `design-system/src/components/Forms/RangeSlider.jsx`
 - **Variants:** none
 - **Properties:**
   - `From` (text), default `20`
@@ -837,6 +888,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3374](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3374), formerly `Forms / Section Label`
+- **React:** `SectionLabel` in `design-system/src/components/Forms/SectionLabel.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `Section label`
@@ -851,6 +903,7 @@ The icons are also Figma only.
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3382](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3382), formerly `Forms / File Upload`
+- **React:** `FileUpload` in `design-system/src/components/Forms/FileUpload.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Drag and drop your file here`
@@ -867,6 +920,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3290](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3290), formerly `Data Display / Table`
+- **React:** `Table` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -879,6 +933,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3285](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3285), formerly `Data Display / Table Row`
+- **React:** `TableRow` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** `Style` = Default, Alternate
 - **Properties:** none
 - **States:** default only
@@ -891,6 +946,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3214](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3214), formerly `Data Display / Table Cell`
+- **React:** `TableCell` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** `Type` = Text, Checkbox, Tag, Status, Action
 - **Properties:**
   - `Value` (text), default `Value`
@@ -905,6 +961,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3219), formerly `Data Display / Table Header Cell`
+- **React:** `TableHeaderCell` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `Column`
@@ -919,6 +976,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3138](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3138), formerly `Data Display / Status Badge`
+- **React:** `StatusBadge` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Status` = Active, Sold, Dead, To Do, In Progress, Completed, Overdue, Reminder
 - **Properties:**
   - `Show detail` (true/false), default `false`
@@ -933,6 +991,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3171](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3171), formerly `Data Display / Tag`
+- **React:** `Tag` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Type` = Completed, In Progress, Not Started, Complete, Incomplete, Priority High, Priority Low, Trend Down, Category, Activity, Count, New, Received
 - **Properties:** none
 - **States:** default only
@@ -945,6 +1004,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3186](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3186), formerly `Data Display / Chip`
+- **React:** `Chip` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Type` = Icon, Ear Tag, Overflow; `Surface` = Tint, White, Green
 - **Only these combinations exist:**
   - Tint and White: Icon, Ear Tag, Overflow
@@ -964,6 +1024,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:3609](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-3609), formerly `Data Display / Fact Chip`
+- **React:** `FactChip` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Surface` = Tint, White
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Scheduler`
@@ -981,6 +1042,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3191](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3191), formerly `Data Display / Detail Item`
+- **React:** `DetailItem` in `design-system/src/components/DataDisplay/DetailItem.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `Label`
@@ -995,6 +1057,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3563](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3563), formerly `Data Display / Cattle Card`
+- **React:** `CattleCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `State` = Default, Selected, Locked
 - **Properties:**
   - `Ear tag` (text), default `A-1024`
@@ -1008,6 +1071,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3568](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3568), formerly `Data Display / Summary Card`
+- **React:** `SummaryCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Income`
@@ -1023,6 +1087,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3580](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3580), formerly `Data Display / KPI Card`
+- **React:** `KpiCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
 - **Properties:**
   - `Value` (text), default `477`
@@ -1037,6 +1102,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3592](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3592), formerly `Data Display / Metric Tile`
+- **React:** `MetricTile` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `Metric`
@@ -1051,6 +1117,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:4886](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-4886), formerly `Data Display / Tracker Tile`
+- **React:** `TrackerTile` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `Tint` = Blue, Purple, Pink, Yellow
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Castration`
@@ -1066,6 +1133,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3650](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3650), formerly `Data Display / Activity Card`
+- **React:** `ActivityCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `State` = Default, Selected, Locked
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Scales`
@@ -1082,6 +1150,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:5216](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5216), formerly `Data Display / Latest Activity Card`
+- **React:** `LatestActivityCard` in `design-system/src/components/DataDisplay/LatestActivityCard.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Activity Name`
@@ -1097,6 +1166,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3655](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3655), formerly `Data Display / User Card`
+- **React:** `UserCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
 - **Properties:**
   - `Initials` (text), default `AJ`
@@ -1112,6 +1182,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3747](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3747), formerly `Data Display / Location Card`
+- **React:** `LocationCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `State` = Default, Locked
 - **Properties:**
   - `Name` (text), default `North field`
@@ -1125,6 +1196,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3704](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3704), formerly `Data Display / Inventory Card`
+- **React:** `InventoryCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
 - **Properties:**
   - `Name` (text), default `Silage`
@@ -1144,6 +1216,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3782](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3782), formerly `Data Display / Import Status Card`
+- **React:** `ImportStatusCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `Status` = Ready, Duplicate, Failed; `Selected` = No, Yes
 - **Properties:**
   - `Count` (text), default `24`
@@ -1158,6 +1231,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48938:3852](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3852), formerly `Data Display / Set-up Step Card`
+- **React:** `SetupStepCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `Status` = Completed, In Progress, Not Started
 - **Properties:**
   - `Step` (text), default `STEP 01`
@@ -1175,6 +1249,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48936:3678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3678), formerly `Data Display / Progress Bar`
+- **React:** `ProgressBar` in `design-system/src/components/DataDisplay/ProgressBar.jsx`
 - **Variants:** `Tone` = Primary, Warning
 - **Properties:**
   - `Current` (text), default `56 animals`
@@ -1189,6 +1264,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3533](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3533), formerly `Data Display / History Row`
+- **React:** `HistoryRow` in `design-system/src/components/DataDisplay/HistoryRow.jsx`
 - **Variants:** `Expanded` = No, Yes
 - **Properties:**
   - `Day` (text), default `12`
@@ -1205,6 +1281,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:5285](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5285), formerly `Data Display / Widget`
+- **React:** `Widget` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Widget title`
@@ -1225,6 +1302,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:4987](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-4987), formerly `Data Display / Calving Item`
+- **React:** `CalvingItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** `Priority` = Low, Medium
 - **Properties:**
   - `Ear tag` (text), default `Ear-7546798`
@@ -1238,6 +1316,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:5030](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5030), formerly `Data Display / Pasture Alert Item`
+- **React:** `PastureAlertItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** `Level` = Warning, Urgent
 - **Properties:**
   - `Name` (text), default `Prairie Pasture`
@@ -1256,6 +1335,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:5035](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5035), formerly `Data Display / Animal Alert Item`
+- **React:** `AnimalAlertItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
 - **Properties:**
   - `Ear tag` (text), default `Ear-76546`
@@ -1270,6 +1350,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:5048](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5048), formerly `Data Display / Task Item`
+- **React:** `TaskItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Breed`
@@ -1286,6 +1367,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:5119](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5119), formerly `Data Display / Activity Alert Item`
+- **React:** `ActivityAlertItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
 - **Properties:**
   - `Ear tag` (text), default `Ear-76546`
@@ -1302,6 +1384,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48940:5175](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5175), formerly `Data Display / Worker Item`
+- **React:** `WorkerItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
 - **Properties:**
   - `Initials` (text), default `JD`
@@ -1318,6 +1401,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3538](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3538), formerly `Data Display / Bar Chart`
+- **React:** `BarChart` in `design-system/src/components/DataDisplay/BarChart.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Chart title`
@@ -1333,6 +1417,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3582](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3582), formerly `Data Display / Line Chart`
+- **React:** `LineChart` in `design-system/src/components/DataDisplay/LineChart.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Weekly Average`
@@ -1349,6 +1434,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3676](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3676), formerly `Data Display / Donut Chart`
+- **React:** `DonutChart` in `design-system/src/components/DataDisplay/DonutChart.jsx`
 - **Variants:** none
 - **Properties:**
   - `Item 1` (text), default `Building A | 30 Kg`
@@ -1366,6 +1452,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3789](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3789), formerly `Data Display / Calendar Day`
+- **React:** `CalendarDay` in `design-system/src/components/DataDisplay/Calendar.jsx`
 - **Variants:** `Today` = No, Yes
 - **Properties:**
   - `Day` (text), default `12`
@@ -1383,6 +1470,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3766](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3766), formerly `Data Display / Calendar Event`
+- **React:** `CalendarEvent` in `design-system/src/components/DataDisplay/Calendar.jsx`
 - **Variants:** `Type` = Orange, Green, Blue, Cancelled, Pending
 - **Properties:**
   - `Label` (text), default `Event name`
@@ -1396,6 +1484,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3794](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3794), formerly `Data Display / Chat Bubble`
+- **React:** `ChatBubble` in `design-system/src/components/DataDisplay/Chat.jsx`
 - **Variants:** none
 - **Properties:**
   - `Message` (text), default `Message text`
@@ -1409,6 +1498,7 @@ The icons are also Figma only.
 - **Category:** Data Display
 - **Figma section:** E. Data Display
 - **Figma node:** [48937:3801](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3801), formerly `Data Display / Chat Input`
+- **React:** `ChatInput` in `design-system/src/components/DataDisplay/Chat.jsx`
 - **Variants:** none
 - **Properties:**
   - `Placeholder` (text), default `Type your message`
@@ -1424,6 +1514,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3537](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3537), formerly `Feedback / Modal`
+- **React:** `Modal` in `design-system/src/components/Feedback/Modal.jsx`
 - **Variants:** `Type` = Confirm, Success, Loading, Import, Form
 - **Properties:**
   - `File name` (text), default `File02.xls`
@@ -1439,6 +1530,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3542](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3542), formerly `Feedback / Backdrop`
+- **React:** `Backdrop` in `design-system/src/components/Feedback/Backdrop.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -1451,6 +1543,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3548](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3548), formerly `Feedback / Filter Drawer`
+- **React:** `FilterDrawer` in `design-system/src/components/Feedback/FilterDrawer.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Filters`
@@ -1464,6 +1557,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3650](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3650), formerly `Feedback / Notification Panel`
+- **React:** `NotificationPanel` in `design-system/src/components/Feedback/NotificationPanel.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Notifications`
@@ -1479,6 +1573,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3645](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3645), formerly `Feedback / Notification Item`
+- **React:** `NotificationItem` in `design-system/src/components/Feedback/NotificationPanel.jsx`
 - **Variants:** `State` = Unread, Read
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Bell`
@@ -1496,6 +1591,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3420](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3420), formerly `Feedback / Inline Alert`
+- **React:** `InlineAlert` in `design-system/src/components/Feedback/InlineAlert.jsx`
 - **Variants:** none
 - **Properties:**
   - `Message` (text), default `04 duplicate records have also been found.`
@@ -1509,6 +1605,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3744](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3744), formerly `Feedback / Tooltip`
+- **React:** `Tooltip` in `design-system/src/components/Feedback/Tooltip.jsx`
 - **Variants:** none
 - **Properties:**
   - `Text` (text), default `Tooltip text`
@@ -1522,6 +1619,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3754](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3754), formerly `Feedback / Trial Banner`
+- **React:** `TrialBanner` in `design-system/src/components/Feedback/TrialBanner.jsx`
 - **Variants:** none
 - **Properties:**
   - `Message` (text), default `Your trial ends in 7 days.`
@@ -1536,6 +1634,7 @@ The icons are also Figma only.
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [48938:3764](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3764), formerly `Feedback / Recommendation Popover`
+- **React:** `RecommendationPopover` in `design-system/src/components/Feedback/RecommendationPopover.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Recommendation title`
@@ -1552,6 +1651,7 @@ The icons are also Figma only.
 - **Category:** States
 - **Figma section:** G. UI States
 - **Figma node:** [48938:3427](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3427), formerly `States / Spinner`
+- **React:** `Spinner` in `design-system/src/components/States/Spinner.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -1564,6 +1664,7 @@ The icons are also Figma only.
 - **Category:** States
 - **Figma section:** G. UI States
 - **Figma node:** [48938:3857](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3857), formerly `States / Empty State`
+- **React:** `EmptyState` in `design-system/src/components/States/EmptyState.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `No Records Available`
@@ -1578,6 +1679,7 @@ The icons are also Figma only.
 - **Category:** States
 - **Figma section:** G. UI States
 - **Figma node:** [48938:4007](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-4007), formerly `States / Locked State`
+- **React:** `LockedState` in `design-system/src/components/States/LockedState.jsx`
 - **Variants:** none
 - **Properties:**
   - `Message` (text), default `You don't have access to this feature in your current subscription tier. Upgrade to use it in Cattlytics.`

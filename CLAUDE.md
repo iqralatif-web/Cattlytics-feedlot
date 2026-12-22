@@ -1,6 +1,6 @@
 # Cattlytics Feedlot
 
-This repository documents the existing Cattlytics design system. It holds no frontend code. Don't add frontend implementations here unless the user asks for one.
+This repository holds the Cattlytics design system: the component registry in [COMPONENTS.md](COMPONENTS.md) and the React components in [design-system/](design-system/README.md). Figma is the source of truth for how components look.
 
 ## Building screens and UI
 
@@ -18,8 +18,9 @@ These rules are mandatory for every screen, page or UI change.
 
 1. List the components the request names or implies, and match each one to its exact entry in COMPONENTS.md.
 2. For each match, check its status in the Frontend mapping table:
-   - **Implemented:** import it from the listed path.
-   - **Figma only:** open its Figma node and reuse that design exactly. In the Cattlytics Main Figma file, place an instance of it. Don't work from memory or guess values. If you can't reach Figma, say so.
+   - **Implemented:** import it from `design-system/src/components`. Read the file at the listed path for its props.
+   - **Figma only:** open its Figma node and reuse that design exactly. Don't work from memory or guess values. If you can't reach Figma, say so.
+   - **Designing in Figma:** place an instance of the component in the Cattlytics Main file.
 3. Include the dependencies listed in the entry, and reuse those too.
 4. If a needed state or component is under Known gaps, ask before designing it.
 5. Tell the user which components you used, and which were missing.
