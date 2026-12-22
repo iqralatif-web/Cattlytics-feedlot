@@ -3,7 +3,7 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 94 UI components and 137 icons.
+- **Contents:** 96 UI components and 138 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
 - **Frontend status:** this repository holds documentation only. Every entry is **Figma only**.
 - **Last checked against Figma:** 22 December 2026.
@@ -46,6 +46,7 @@ In the Figma plugin API, text, true/false and icon property names carry a suffix
 | back button | `Actions/Utility Button` |
 | icon button | `Actions/Icon Button` |
 | link, view all | `Actions/Text Link` |
+| filter dropdown, filter row | `Forms/Dropdown/Filter` |
 | filter button | `Actions/Filter Button` |
 | filter panel, drawer | `Feedback/Filter Drawer/Default` |
 | card and table toggle | `Actions/View Switch` |
@@ -119,6 +120,8 @@ Figma component → frontend component → file path. A dash means that no imple
 | `Forms/Dropdown/Multi-select` | – | – | Figma only |
 | `Forms/Dropdown/Menu` | – | – | Figma only |
 | `Forms/Dropdown/Option` | – | – | Figma only |
+| `Forms/Dropdown/Filter` | – | – | Figma only |
+| `Forms/Dropdown/Filter Option` | – | – | Figma only |
 | `Forms/Checkbox` | – | – | Figma only |
 | `Forms/Checkbox/Field` | – | – | Figma only |
 | `Forms/Radio` | – | – | Figma only |
@@ -463,17 +466,18 @@ The icons are also Figma only.
 
 #### Actions/View Switch
 
-**Purpose and usage:** Switches a list between two layouts, for example cards and table.
+**Purpose and usage:** Switches a list between two layouts, for example cards and table. The black style is the list and card view switch.
 
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3056](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3056), formerly `Buttons / View Switch`
-- **Variants:** `Selected` = Left, Right
+- **Variants:** `Style` = Green, Black; `Selected` = Left, Right
 - **Properties:**
   - `Left icon` (icon or component swap), default `Icons/Cards`
   - `Right icon` (icon or component swap), default `Icons/List`
 - **States:** Left, Right (`Selected`)
-- **Dependencies:** `Icons/Cards`, `Icons/List`
+- **Note:** left is cards and right is list. The icons are fixed in the Black style, so `Left icon` and `Right icon` affect only Green.
+- **Dependencies:** `Icons/Cards`, `Icons/List`, `Icons/Grid View`
 
 #### Actions/Segmented Control
 
@@ -682,6 +686,33 @@ The icons are also Figma only.
   - `Label` (text), default `Option`
 - **States:** No, Yes (`Selected`)
 - **Dependencies:** `Forms/Checkbox`
+
+#### Forms/Dropdown/Filter
+
+**Purpose and usage:** Compact dropdown for filter rows above a list, such as location, group or status. Open includes the list of options.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48976:3907](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48976-3907)
+- **Variants:** `State` = Default, Open, Filled
+- **Properties:**
+  - `Placeholder` (text), default `Select location`
+  - `Value` (text), default `Demo Pasture`
+- **States:** Default, Open, Filled (`State`)
+- **Dependencies:** `Forms/Dropdown/Filter Option`
+
+#### Forms/Dropdown/Filter Option
+
+**Purpose and usage:** Row in the open list of a filter dropdown.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48976:3881](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48976-3881)
+- **Variants:** `State` = Default, Highlighted
+- **Properties:**
+  - `Label` (text), default `Option`
+- **States:** Default, Highlighted (`State`)
+- **Dependencies:** none
 
 #### Forms/Checkbox
 
@@ -1617,6 +1648,7 @@ All icons are in section A. Foundations. Every icon is a single component with n
 | `Icons/Finances` | `Icons/Expense Management` | [48926:191568](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191568) |
 | `Icons/Gallery Library` |  | [48926:191607](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191607) |
 | `Icons/Gate` |  | [48926:191611](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191611) |
+| `Icons/Grid View` |  | [48976:3776](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48976-3776) |
 | `Icons/Groups` |  | [48961:3728](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3728) |
 | `Icons/Headset` | `Icons/Contact Us` | [48926:191361](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191361) |
 | `Icons/Help` |  | [48926:191923](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191923) |

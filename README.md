@@ -8,7 +8,7 @@ The components themselves are in Figma, on the [Cattlytics – Design System](ht
 
 | File | Purpose |
 |---|---|
-| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 94 UI components and 137 icons, with names, variants, properties, states, Figma sections and links |
+| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 96 UI components and 138 icons, with names, variants, properties, states, Figma sections and links |
 | [CLAUDE.md](CLAUDE.md) | The rules Claude Code follows when it builds a screen |
 
 ## Build a screen with Claude Code
