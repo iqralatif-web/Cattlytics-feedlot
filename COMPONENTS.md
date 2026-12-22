@@ -466,18 +466,15 @@ The icons are also Figma only.
 
 #### Actions/View Switch
 
-**Purpose and usage:** Switches a list between two layouts, for example cards and table. The black style is the list and card view switch.
+**Purpose and usage:** Switches a list between card view (left) and list view (right).
 
 - **Category:** Actions
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:3056](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3056), formerly `Buttons / View Switch`
-- **Variants:** `Style` = Green, Black; `Selected` = Left, Right
-- **Properties:**
-  - `Left icon` (icon or component swap), default `Icons/Cards`
-  - `Right icon` (icon or component swap), default `Icons/List`
+- **Variants:** `Selected` = Left, Right
+- **Properties:** none
 - **States:** Left, Right (`Selected`)
-- **Note:** left is cards and right is list. The icons are fixed in the Black style, so `Left icon` and `Right icon` affect only Green.
-- **Dependencies:** `Icons/Cards`, `Icons/List`, `Icons/Grid View`
+- **Dependencies:** `Icons/Grid View`, `Icons/List`
 
 #### Actions/Segmented Control
 
