@@ -3,7 +3,7 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 94 UI components and 127 icons.
+- **Contents:** 94 UI components and 137 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
 - **Frontend status:** this repository holds documentation only. Every entry is **Figma only**.
 - **Last checked against Figma:** 22 December 2026.
@@ -25,7 +25,7 @@ Names follow `Category/Component/Variant`.
 - **Component with variants:** named `Category/Component`. The variant gives the third level, so `Actions/Button/Primary` means `Actions/Button` with `Type=Primary`, and `Navigation/Sidebar/Collapsed` means `Navigation/Sidebar` with `State=Collapsed`.
 - **Single component:** ends in `/Default`, such as `Data Display/Table/Default`.
 - **Part or family member:** sits under its parent, such as `Data Display/Table/Row`. It can have variants of its own.
-- **Icon:** `Icons/Name`, such as `Icons/Add Group`.
+- **Icon:** `Icons/Name`, such as `Icons/Cattle`.
 
 In the Figma plugin API, text, true/false and icon property names carry a suffix, such as `Label#48931:44`. Read the exact key from `componentPropertyDefinitions`.
 
@@ -241,7 +241,7 @@ The icons are also Figma only.
 
 #### Navigation/Sidebar
 
-**Purpose and usage:** Main navigation, expanded and collapsed. Each entry is an exposed Navigation Item instance.
+**Purpose and usage:** Main menu with 27 entries, expanded and collapsed. Each entry is an exposed Navigation/Sidebar/Item instance.
 
 - **Category:** Navigation
 - **Figma section:** B. Navigation
@@ -249,11 +249,11 @@ The icons are also Figma only.
 - **Variants:** `State` = Expanded, Collapsed
 - **Properties:** none
 - **States:** Expanded, Collapsed (`State`)
-- **Dependencies:** `Navigation/Sidebar/Item`, `Icons/Dashboard`, `Icons/Bull`, `Icons/Activities`, `Icons/Pasture Movement`, `Icons/Add Group`, `Icons/Report`, `Icons/Expense Management`, `Icons/User Management`, `Icons/History`, `Icons/Subscription`, `Icons/User`, `Icons/Email`, `Icons/Collapse`
+- **Dependencies:** `Navigation/Sidebar/Item`, `Icons/Dashboard`, `Icons/Scheduler`, `Icons/Purchase Order`, `Icons/Lots`, `Icons/Cattle`, `Icons/Locations`, `Icons/Activities`, `Icons/Inventory`, `Icons/Protocols`, `Icons/Ration`, `Icons/Feed Plan`, `Icons/Feed Call`, `Icons/Media Library`, `Icons/Ingestion Monitoring`, `Icons/Scales`, `Icons/Feeding Data`, `Icons/Weight Data`, `Icons/Shipping`, `Icons/Groups`, `Icons/Analytics`, `Icons/Cattle Counting`, `Icons/Reports`, `Icons/Finances`, `Icons/Users`, `Icons/Contact Us`, `Icons/Menus Planner`, `Icons/Dropdown Configuration`, `Icons/Collapse`
 
 #### Navigation/Sidebar/Item
 
-**Purpose and usage:** Sidebar entry. The file defines default and active only; hover, disabled and nested are not designed.
+**Purpose and usage:** Side menu entry with an icon and label. Long labels are cut with an ellipsis. Only default and active are designed.
 
 - **Category:** Navigation
 - **Figma section:** B. Navigation
@@ -584,7 +584,7 @@ The icons are also Figma only.
   - `Start` (text), default `Start date`
   - `End` (text), default `End Date`
 - **States:** default only
-- **Dependencies:** `Icons/Calendar`, `Icons/Back`
+- **Dependencies:** `Icons/Scheduler`, `Icons/Back`
 
 #### Forms/Input/Text Area
 
@@ -828,7 +828,7 @@ The icons are also Figma only.
   - `Title` (text), default `Drag and drop your file here`
   - `Supported files` (text), default `Files Supported: XLSX, CSV`
 - **States:** default only
-- **Dependencies:** `Actions/Button`, `Icons/Upload`
+- **Dependencies:** `Actions/Button`, `Icons/Media Library`
 
 ### Data Display
 
@@ -938,13 +938,13 @@ The icons are also Figma only.
 - **Figma node:** [48940:3609](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-3609), formerly `Data Display / Fact Chip`
 - **Variants:** `Surface` = Tint, White
 - **Properties:**
-  - `Icon` (icon or component swap), default `Icons/Calendar`
+  - `Icon` (icon or component swap), default `Icons/Scheduler`
   - `Show icon` (true/false), default `true`
   - `Label` (text), default `Label`
   - `Show value` (true/false), default `true`
   - `Value` (text), default `Value`
 - **States:** default only
-- **Dependencies:** `Icons/Calendar`
+- **Dependencies:** `Icons/Scheduler`
 
 #### Data Display/Detail Item/Default
 
@@ -1040,12 +1040,12 @@ The icons are also Figma only.
 - **Figma node:** [48936:3650](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3650), formerly `Data Display / Activity Card`
 - **Variants:** `State` = Default, Selected, Locked
 - **Properties:**
-  - `Icon` (icon or component swap), default `Icons/New Treatment`
+  - `Icon` (icon or component swap), default `Icons/Scales`
   - `Title` (text), default `Activity title`
   - `Show new badge` (true/false), default `false`
   - `Description` (text), default `What this activity records and when to use it.`
 - **States:** Default, Selected, Locked (`State`)
-- **Dependencies:** `Icons/New Treatment`, `Data Display/Tag`, `Icons/Lock`
+- **Dependencies:** `Icons/Scales`, `Data Display/Tag`, `Icons/Lock`
 
 #### Data Display/Latest Activity Card/Default
 
@@ -1088,7 +1088,7 @@ The icons are also Figma only.
 - **Properties:**
   - `Name` (text), default `North field`
 - **States:** Default, Locked (`State`)
-- **Dependencies:** `Icons/Pasture Movement`, `Data Display/Chip`, `Icons/Area`, `Icons/Cow`, `Data Display/Progress Bar`, `Icons/Lock`, `Actions/Text Link`
+- **Dependencies:** `Icons/Locations`, `Data Display/Chip`, `Icons/Purchase Order`, `Icons/Cow`, `Data Display/Progress Bar`, `Icons/Lock`, `Actions/Text Link`
 
 #### Data Display/Inventory Card/Default
 
@@ -1201,7 +1201,7 @@ The icons are also Figma only.
 - **Properties:**
   - `Ear tag` (text), default `Ear-7546798`
 - **States:** default only
-- **Dependencies:** `Icons/Tag Filled`, `Icons/Right Caret`, `Data Display/Fact Chip`, `Icons/Breeding`, `Icons/Calendar`
+- **Dependencies:** `Icons/Tag Filled`, `Icons/Right Caret`, `Data Display/Fact Chip`, `Icons/Feed Plan`, `Icons/Scheduler`
 
 #### Data Display/Widget/Pasture Alert Item
 
@@ -1246,10 +1246,10 @@ The icons are also Figma only.
 - **Properties:**
   - `Title` (text), default `Breed`
   - `Assignee` (text), default `Assigned to Ranch Owner`
-  - `Activity icon` (icon or component swap), default `Icons/Breeding`
+  - `Activity icon` (icon or component swap), default `Icons/Feed Plan`
   - `Activity` (text), default `Breeding`
 - **States:** default only
-- **Dependencies:** `Icons/Task`, `Icons/Breeding`, `Data Display/Fact Chip`, `Icons/Calendar`, `Icons/Clock`, `Data Display/Chip`, `Icons/Tag Filled`
+- **Dependencies:** `Icons/Menus Planner`, `Icons/Feed Plan`, `Data Display/Fact Chip`, `Icons/Scheduler`, `Icons/Clock`, `Data Display/Chip`, `Icons/Tag Filled`
 
 #### Data Display/Widget/Activity Alert Item
 
@@ -1265,7 +1265,7 @@ The icons are also Figma only.
   - `Activity` (text), default `Pregnancy Check`
   - `Description` (text), default `Alert detail`
 - **States:** default only
-- **Dependencies:** `Icons/Tag Filled`, `Icons/Pregnancy Check`, `Data Display/Fact Chip`, `Icons/Breeding`, `Actions/Button`
+- **Dependencies:** `Icons/Tag Filled`, `Icons/Pregnancy Check`, `Data Display/Fact Chip`, `Icons/Feed Plan`, `Actions/Button`
 
 #### Data Display/Widget/Worker Item
 
@@ -1558,137 +1558,147 @@ The icons are also Figma only.
 
 ### Icons
 
-All icons are in section A. Foundations. Every icon is a single component with no variants. Swap one in through the `Icon` property of a component.
+All icons are in section A. Foundations. Every icon is a single component with no variants. Swap one in through the `Icon` property of a component. Some icons were renamed to match the side menu, so their former names are listed. `Icons/Contact Us` is now the envelope, and the headset is `Icons/Headset`.
 
-| Icon | Node |
-|---|---|
-| `Icons/Activities` | [48926:191437](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191437) |
-| `Icons/Add Group` | [48926:191445](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191445) |
-| `Icons/Add Structure` | [48926:191441](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191441) |
-| `Icons/Age` | [48926:191449](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191449) |
-| `Icons/Alarm` | [48926:191690](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191690) |
-| `Icons/All Cattle` | [48926:191453](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191453) |
-| `Icons/Area` | [48926:191457](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191457) |
-| `Icons/Arrow Down` | [48926:191936](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191936) |
-| `Icons/Back` | [48926:191461](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191461) |
-| `Icons/Bell` | [48927:2797](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2797) |
-| `Icons/Bell Filled` | [48927:2801](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2801) |
-| `Icons/Breeding` | [48926:191465](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191465) |
-| `Icons/Breeding Soundness Exam` | [48926:191339](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191339) |
-| `Icons/Building` | [48926:191469](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191469) |
-| `Icons/Bull` | [48926:191473](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191473) |
-| `Icons/Calendar` | [48926:191477](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191477) |
-| `Icons/Calving` | [48926:191481](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191481) |
-| `Icons/Camera` | [48926:191492](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191492) |
-| `Icons/Cards` | [48927:2827](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2827) |
-| `Icons/Caret Small` | [48926:191911](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191911) |
-| `Icons/Castration` | [48926:191496](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191496) |
-| `Icons/Change` | [48926:191503](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191503) |
-| `Icons/Chart Pie` | [48927:2819](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2819) |
-| `Icons/Clock` | [48926:191355](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191355) |
-| `Icons/Close` | [48926:191507](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191507) |
-| `Icons/Collapse` | [48927:2811](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2811) |
-| `Icons/Contact Us` | [48926:191361](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191361) |
-| `Icons/Cow` | [48926:191512](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191512) |
-| `Icons/Dashboard` | [48926:191517](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191517) |
-| `Icons/Dead Animal` | [48926:191365](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191365) |
-| `Icons/Delete` | [48926:191521](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191521) |
-| `Icons/Down Caret` | [48926:191525](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191525) |
-| `Icons/Down Chevron` | [48926:191530](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191530) |
-| `Icons/Download` | [48926:191534](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191534) |
-| `Icons/Draw` | [48926:191538](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191538) |
-| `Icons/Eartag Reader` | [48926:191542](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191542) |
-| `Icons/Edit` | [48926:191546](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191546) |
-| `Icons/Edit Line` | [48926:191668](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191668) |
-| `Icons/Email` | [48926:191552](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191552) |
-| `Icons/Excel` | [48926:191556](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191556) |
-| `Icons/Expand` | [48926:191560](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191560) |
-| `Icons/Expense` | [48926:191564](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191564) |
-| `Icons/Expense Management` | [48926:191568](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191568) |
-| `Icons/Eye Closed` | [48926:191572](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191572) |
-| `Icons/Eye Open` | [48926:191576](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191576) |
-| `Icons/Facebook` | [48926:191682](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191682) |
-| `Icons/Feed Lot` | [48926:191580](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191580) |
-| `Icons/Feeder Heifer` | [48926:191584](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191584) |
-| `Icons/Feeding Shed` | [48926:191590](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191590) |
-| `Icons/Filter` | [48926:191594](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191594) |
-| `Icons/Filter Applied` | [48926:191598](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191598) |
-| `Icons/Finance Management` | [48926:191603](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191603) |
-| `Icons/Gallery Library` | [48926:191607](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191607) |
-| `Icons/Gate` | [48926:191611](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191611) |
-| `Icons/Help` | [48926:191923](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191923) |
-| `Icons/History` | [48926:191370](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191370) |
-| `Icons/Image` | [48926:191615](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191615) |
-| `Icons/Income` | [48926:191619](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191619) |
-| `Icons/Ineligible` | [48926:191623](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191623) |
-| `Icons/Info` | [48926:191627](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191627) |
-| `Icons/Instagram` | [48926:191686](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191686) |
-| `Icons/Inventory` | [48926:191631](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191631) |
-| `Icons/Key` | [48926:191674](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191674) |
-| `Icons/Knowledge Base` | [48926:191374](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191374) |
-| `Icons/Left Caret` | [48926:191635](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191635) |
-| `Icons/List` | [48927:2831](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2831) |
-| `Icons/Loading` | [48926:191639](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191639) |
-| `Icons/Lock` | [48926:191378](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191378) |
-| `Icons/Logout` | [48926:191382](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191382) |
-| `Icons/Mating` | [48926:191643](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191643) |
-| `Icons/Menu` | [48926:191647](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191647) |
-| `Icons/Microphone` | [48926:191919](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191919) |
-| `Icons/Minus` | [48926:191651](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191651) |
-| `Icons/More` | [48926:191656](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191656) |
-| `Icons/Move` | [48926:191664](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191664) |
-| `Icons/New Treatment` | [48926:191694](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191694) |
-| `Icons/Notification Option` | [48926:191698](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191698) |
-| `Icons/Observation` | [48926:191705](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191705) |
-| `Icons/Observation Activity` | [48926:191712](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191712) |
-| `Icons/PDF` | [48926:191745](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191745) |
-| `Icons/Password` | [48926:191718](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191718) |
-| `Icons/Pasture Maintenance` | [48926:191723](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191723) |
-| `Icons/Pasture Movement` | [48926:191727](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191727) |
-| `Icons/Pens` | [48926:191749](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191749) |
-| `Icons/Plus` | [48926:191754](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191754) |
-| `Icons/Preference` | [48926:191760](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191760) |
-| `Icons/Pregnancy Check` | [48926:191764](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191764) |
-| `Icons/Pregnant Cows` | [48926:191768](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191768) |
-| `Icons/Promote Bull` | [48926:191386](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191386) |
-| `Icons/Promote Cow` | [48926:191391](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191391) |
-| `Icons/Rainfall` | [48926:191772](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191772) |
-| `Icons/Ranch Management` | [48926:191395](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191395) |
-| `Icons/Ration` | [48926:191776](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191776) |
-| `Icons/Record Heat` | [48926:191780](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191780) |
-| `Icons/Record Milking` | [48926:191399](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191399) |
-| `Icons/Reference Animals` | [48926:191784](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191784) |
-| `Icons/Replacement Heifer` | [48926:191792](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191792) |
-| `Icons/Report` | [48926:191403](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191403) |
-| `Icons/Right Caret` | [48926:191796](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191796) |
-| `Icons/Sale` | [48926:191800](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191800) |
-| `Icons/Save` | [48926:191804](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191804) |
-| `Icons/Search` | [48926:191808](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191808) |
-| `Icons/Semen Collection` | [48926:191812](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191812) |
-| `Icons/Send` | [48926:191941](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191941) |
-| `Icons/Set to Reference` | [48926:191414](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191414) |
-| `Icons/Settings` | [48926:191816](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191816) |
-| `Icons/Sort` | [48931:2797](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2797) |
-| `Icons/Sort Ascending` | [48927:2835](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2835) |
-| `Icons/Steer` | [48926:191820](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191820) |
-| `Icons/Subscription` | [48926:191824](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191824) |
-| `Icons/Table` | [48927:2815](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2815) |
-| `Icons/Tag` | [48926:191828](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191828) |
-| `Icons/Tag Filled` | [48926:191832](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191832) |
-| `Icons/Task` | [48926:191836](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191836) |
-| `Icons/Terms of Use` | [48926:191840](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191840) |
-| `Icons/Tick` | [48926:191844](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191844) |
-| `Icons/Transfer` | [48926:191848](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191848) |
-| `Icons/Unlock` | [48926:191852](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191852) |
-| `Icons/Up Caret` | [48926:191856](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191856) |
-| `Icons/Upload` | [48926:191419](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191419) |
-| `Icons/User` | [48926:191860](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191860) |
-| `Icons/User Management` | [48926:191423](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191423) |
-| `Icons/Warning` | [48926:191930](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191930) |
-| `Icons/Weaning` | [48926:191864](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191864) |
-| `Icons/Weight Measurement` | [48926:191868](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191868) |
-| `Icons/Yearling` | [48926:191431](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191431) |
-| `Icons/Youtube` | [48926:191678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191678) |
+| Icon | Former name | Node |
+|---|---|---|
+| `Icons/Activities` |  | [48926:191437](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191437) |
+| `Icons/Add Structure` |  | [48926:191441](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191441) |
+| `Icons/Age` |  | [48926:191449](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191449) |
+| `Icons/Alarm` |  | [48926:191690](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191690) |
+| `Icons/All Cattle` |  | [48926:191453](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191453) |
+| `Icons/Analytics` |  | [48961:3736](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3736) |
+| `Icons/Arrow Down` |  | [48926:191936](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191936) |
+| `Icons/Back` |  | [48926:191461](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191461) |
+| `Icons/Bell` |  | [48927:2797](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2797) |
+| `Icons/Bell Filled` |  | [48927:2801](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2801) |
+| `Icons/Breeding Soundness Exam` |  | [48926:191339](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191339) |
+| `Icons/Building` |  | [48926:191469](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191469) |
+| `Icons/Calving` |  | [48926:191481](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191481) |
+| `Icons/Camera` |  | [48926:191492](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191492) |
+| `Icons/Cards` |  | [48927:2827](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2827) |
+| `Icons/Caret Small` |  | [48926:191911](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191911) |
+| `Icons/Castration` |  | [48926:191496](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191496) |
+| `Icons/Cattle` | `Icons/Add Group` | [48926:191445](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191445) |
+| `Icons/Cattle Counting` |  | [48961:3732](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3732) |
+| `Icons/Change` |  | [48926:191503](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191503) |
+| `Icons/Chart Pie` |  | [48927:2819](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2819) |
+| `Icons/Clock` |  | [48926:191355](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191355) |
+| `Icons/Close` |  | [48926:191507](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191507) |
+| `Icons/Collapse` |  | [48927:2811](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2811) |
+| `Icons/Contact Us` | `Icons/Email` | [48926:191552](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191552) |
+| `Icons/Cow` |  | [48926:191512](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191512) |
+| `Icons/Dashboard` |  | [48926:191517](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191517) |
+| `Icons/Dead Animal` |  | [48926:191365](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191365) |
+| `Icons/Delete` |  | [48926:191521](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191521) |
+| `Icons/Down Caret` |  | [48926:191525](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191525) |
+| `Icons/Down Chevron` |  | [48926:191530](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191530) |
+| `Icons/Download` |  | [48926:191534](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191534) |
+| `Icons/Draw` |  | [48926:191538](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191538) |
+| `Icons/Dropdown Configuration` |  | [48961:3752](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3752) |
+| `Icons/Eartag Reader` |  | [48926:191542](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191542) |
+| `Icons/Edit` |  | [48926:191546](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191546) |
+| `Icons/Edit Line` |  | [48926:191668](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191668) |
+| `Icons/Excel` |  | [48926:191556](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191556) |
+| `Icons/Expand` |  | [48926:191560](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191560) |
+| `Icons/Expense` |  | [48926:191564](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191564) |
+| `Icons/Eye Closed` |  | [48926:191572](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191572) |
+| `Icons/Eye Open` |  | [48926:191576](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191576) |
+| `Icons/Facebook` |  | [48926:191682](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191682) |
+| `Icons/Feed Call` |  | [48961:3771](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3771) |
+| `Icons/Feed Lot` |  | [48926:191580](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191580) |
+| `Icons/Feed Plan` | `Icons/Breeding` | [48926:191465](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191465) |
+| `Icons/Feeder Heifer` |  | [48926:191584](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191584) |
+| `Icons/Feeding Data` |  | [48961:3740](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3740) |
+| `Icons/Feeding Shed` |  | [48926:191590](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191590) |
+| `Icons/Filter` |  | [48926:191594](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191594) |
+| `Icons/Filter Applied` |  | [48926:191598](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191598) |
+| `Icons/Finance Management` |  | [48926:191603](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191603) |
+| `Icons/Finances` | `Icons/Expense Management` | [48926:191568](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191568) |
+| `Icons/Gallery Library` |  | [48926:191607](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191607) |
+| `Icons/Gate` |  | [48926:191611](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191611) |
+| `Icons/Groups` |  | [48961:3728](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3728) |
+| `Icons/Headset` | `Icons/Contact Us` | [48926:191361](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191361) |
+| `Icons/Help` |  | [48926:191923](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191923) |
+| `Icons/History` |  | [48926:191370](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191370) |
+| `Icons/Image` |  | [48926:191615](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191615) |
+| `Icons/Income` |  | [48926:191619](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191619) |
+| `Icons/Ineligible` |  | [48926:191623](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191623) |
+| `Icons/Info` |  | [48926:191627](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191627) |
+| `Icons/Ingestion Monitoring` |  | [48961:3796](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3796) |
+| `Icons/Instagram` |  | [48926:191686](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191686) |
+| `Icons/Inventory` |  | [48926:191631](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191631) |
+| `Icons/Key` |  | [48926:191674](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191674) |
+| `Icons/Knowledge Base` |  | [48926:191374](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191374) |
+| `Icons/Left Caret` |  | [48926:191635](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191635) |
+| `Icons/List` |  | [48927:2831](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2831) |
+| `Icons/Loading` |  | [48926:191639](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191639) |
+| `Icons/Locations` | `Icons/Pasture Movement` | [48926:191727](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191727) |
+| `Icons/Lock` |  | [48926:191378](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191378) |
+| `Icons/Logout` |  | [48926:191382](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191382) |
+| `Icons/Lots` | `Icons/Bull` | [48926:191473](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191473) |
+| `Icons/Mating` |  | [48926:191643](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191643) |
+| `Icons/Media Library` | `Icons/Upload` | [48926:191419](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191419) |
+| `Icons/Menu` |  | [48926:191647](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191647) |
+| `Icons/Menus Planner` | `Icons/Task` | [48926:191836](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191836) |
+| `Icons/Microphone` |  | [48926:191919](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191919) |
+| `Icons/Minus` |  | [48926:191651](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191651) |
+| `Icons/More` |  | [48926:191656](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191656) |
+| `Icons/Move` |  | [48926:191664](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191664) |
+| `Icons/Notification Option` |  | [48926:191698](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191698) |
+| `Icons/Observation` |  | [48926:191705](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191705) |
+| `Icons/Observation Activity` |  | [48926:191712](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191712) |
+| `Icons/PDF` |  | [48926:191745](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191745) |
+| `Icons/Password` |  | [48926:191718](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191718) |
+| `Icons/Pasture Maintenance` |  | [48926:191723](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191723) |
+| `Icons/Pens` |  | [48926:191749](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191749) |
+| `Icons/Plus` |  | [48926:191754](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191754) |
+| `Icons/Preference` |  | [48926:191760](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191760) |
+| `Icons/Pregnancy Check` |  | [48926:191764](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191764) |
+| `Icons/Pregnant Cows` |  | [48926:191768](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191768) |
+| `Icons/Promote Bull` |  | [48926:191386](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191386) |
+| `Icons/Promote Cow` |  | [48926:191391](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191391) |
+| `Icons/Protocols` |  | [48961:3756](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3756) |
+| `Icons/Purchase Order` | `Icons/Area` | [48926:191457](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191457) |
+| `Icons/Rainfall` |  | [48926:191772](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191772) |
+| `Icons/Ranch Management` |  | [48926:191395](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191395) |
+| `Icons/Ration` |  | [48926:191776](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191776) |
+| `Icons/Record Heat` |  | [48926:191780](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191780) |
+| `Icons/Record Milking` |  | [48926:191399](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191399) |
+| `Icons/Reference Animals` |  | [48926:191784](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191784) |
+| `Icons/Replacement Heifer` |  | [48926:191792](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191792) |
+| `Icons/Reports` | `Icons/Report` | [48926:191403](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191403) |
+| `Icons/Right Caret` |  | [48926:191796](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191796) |
+| `Icons/Sale` |  | [48926:191800](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191800) |
+| `Icons/Save` |  | [48926:191804](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191804) |
+| `Icons/Scales` | `Icons/New Treatment` | [48926:191694](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191694) |
+| `Icons/Scheduler` | `Icons/Calendar` | [48926:191477](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191477) |
+| `Icons/Search` |  | [48926:191808](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191808) |
+| `Icons/Semen Collection` |  | [48926:191812](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191812) |
+| `Icons/Send` |  | [48926:191941](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191941) |
+| `Icons/Set to Reference` |  | [48926:191414](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191414) |
+| `Icons/Settings` |  | [48926:191816](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191816) |
+| `Icons/Shipping` |  | [48961:3748](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3748) |
+| `Icons/Sort` |  | [48931:2797](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2797) |
+| `Icons/Sort Ascending` |  | [48927:2835](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2835) |
+| `Icons/Steer` |  | [48926:191820](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191820) |
+| `Icons/Subscription` |  | [48926:191824](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191824) |
+| `Icons/Table` |  | [48927:2815](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2815) |
+| `Icons/Tag` |  | [48926:191828](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191828) |
+| `Icons/Tag Filled` |  | [48926:191832](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191832) |
+| `Icons/Terms of Use` |  | [48926:191840](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191840) |
+| `Icons/Tick` |  | [48926:191844](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191844) |
+| `Icons/Transfer` |  | [48926:191848](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191848) |
+| `Icons/Unlock` |  | [48926:191852](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191852) |
+| `Icons/Up Caret` |  | [48926:191856](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191856) |
+| `Icons/User` |  | [48926:191860](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191860) |
+| `Icons/Users` | `Icons/User Management` | [48926:191423](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191423) |
+| `Icons/Warning` |  | [48926:191930](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191930) |
+| `Icons/Weaning` |  | [48926:191864](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191864) |
+| `Icons/Weight Data` |  | [48961:3744](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3744) |
+| `Icons/Weight Measurement` |  | [48926:191868](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191868) |
+| `Icons/Yearling` |  | [48926:191431](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191431) |
+| `Icons/Youtube` |  | [48926:191678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191678) |
 
 ## Styles
 
