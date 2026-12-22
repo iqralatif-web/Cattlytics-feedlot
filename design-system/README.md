@@ -1,6 +1,13 @@
 # Cattlytics Design System in React
 
-The page that browses the Cattlytics Figma library. Figma is the source of truth: component names, variants and previews come from the "Cattlytics – Design System" page and are not edited here.
+The 96 Cattlytics components and 138 icons as React components, and the page that browses them. Figma is the source of truth: names, variants and looks come from the "Cattlytics – Design System" page.
+
+```jsx
+import { Button, LineChart, Icons } from './src/components';
+
+<Button icon={Icons.Plus} onClick={add}>Add Cattle</Button>
+<LineChart title="Rainfall" value="18 mm" data={[{ label: 'Mon', value: 12 }, { label: 'Tue', value: 21 }]} />
+```
 
 ```
 npm install
@@ -9,6 +16,23 @@ npm test         # checks the library data and the variant, search and prompt lo
 npm run build    # writes dist/index.html and dist/library.json
 ```
 
-- `public/library.json` holds every component's name, variants, properties and exported SVG previews, one component per line.
-- `src/browser` is the page: sidebar, lists and component pages.
+- `src/components` has one folder per Figma category, each with its styles. `tokens.css` holds the Figma colours and `motion.css` holds every animation.
+- `src/browser` is the page: sidebar, lists and component pages. `demos.jsx` maps each Figma component name to its React component, file and example.
+- `public/library.json` holds every component's name, variants and properties, and pictures of the 7 reference panels.
+- `check` compares every variant with its Figma export. With `npm run dev` running and Playwright installed globally: `NODE_PATH=$(npm root -g) node check/compare.mjs [name]`. Pictures land in `check/out`.
 - The published page is the two files in `dist`. Scripts and styles are placed inside `index.html` by `vite.config.js`.
+
+## Animation
+
+Figma has no motion designs, so the animations were chosen here. Each one ends on the Figma design, and none run for people who ask their device for reduced motion.
+
+## Not designed in Figma
+
+These states have no Figma design, so they are left out or fall back to the browser:
+
+- the open profile menu, and the header search when focused or expanded
+- hover and loading for Button; hover, disabled and nested for Sidebar Item
+- disabled and error for checkbox, radio and toggle
+- a finished stepper step, a chosen file in File Upload, a calendar event popover and a toast
+- an open date calendar (Input Date opens the browser's own)
+- components made for phones

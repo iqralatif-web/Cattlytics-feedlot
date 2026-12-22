@@ -54,13 +54,8 @@ export function closestVariant(options, current, key, value) {
   return best;
 }
 
-// Points to the existing Figma component. No file link, because the published page is public.
-export function promptFor(item, variant) {
+// Points to the existing component in code and in Figma. No file link, because the published page is public.
+export function promptFor(item, variant, { name, file }) {
   const named = variant.name ? `, variant "${variant.name}"` : '';
-  return `Use the existing Cattlytics Figma component "${item.name}"${named} (Cattlytics Main file, node ${variant.node}). Reuse it exactly, don't redraw it.`;
-}
-
-export function svgSize(svg) {
-  const m = svg.match(/^<svg width="([\d.]+)" height="([\d.]+)"/);
-  return [+m[1], +m[2]];
+  return `Use the existing Cattlytics component "${item.name}"${named}: the React component ${name} in design-system/${file} (Figma: Cattlytics Main file, node ${variant.node}). Reuse it exactly, don't redraw it.`;
 }

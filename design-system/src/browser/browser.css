@@ -1,10 +1,15 @@
-/* Light theme only, as requested. Every colour is an existing Cattlytics style. */
+/* Light theme only, as requested. Every colour is an existing Cattlytics style.
+   The layer keeps these page styles from overriding the components shown in it. */
+@layer page{
 :root{color-scheme:light;--ink:#1B1C1E;--ink2:#3B3C3F;--mute:#6E6F71;--line:#E9EAED;--line2:#D9DADD;--soft:#F2F3F6;--tint:#F8F9FC;--g50:#E5F4EC;--g100:#C1E4D1;--g600:#1F9A63;--g800:#14774A;--side:320px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body,#root{height:100%}
-/* wrapper around each exported SVG */
+/* wrapper around the exported reference panels */
 .fig{display:contents}
+/* a live component keeps its Figma width and is scaled as a whole */
+.live{position:relative;flex:none;text-align:left}
+.live>div{transform-origin:0 0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
@@ -33,7 +38,7 @@ aside{display:flex;flex-direction:column;height:100%;min-height:0;background:var
 .field svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;opacity:.6}
 .field input{width:100%;height:44px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:0 14px 0 42px;outline-offset:0}
 .field input::placeholder{color:var(--mute)}
-nav{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 32px;overscroll-behavior:contain}
+aside nav{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 32px;overscroll-behavior:contain}
 .cat{display:flex;align-items:center;margin-top:8px;border-radius:8px}
 .cat>a{flex:1;padding:8px 10px;font-weight:500}
 .cat .n{margin-left:8px}
@@ -94,14 +99,17 @@ h2+.grid,h2+.icons{margin-top:0}
 .zoom{margin-left:auto}
 .stage{background:#F6F9FC;overflow:auto;max-height:76vh;padding:48px 32px;display:flex}
 .stage>div{margin:auto;flex:none}
+/* room for a list that opens */
+.stage.roomy{min-height:420px}.stage.roomy>div{margin-top:0}
 .vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 .v{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;width:100%}
 .v:hover{border-color:#99D3B4}.v[aria-pressed=true]{border-color:var(--g600);box-shadow:0 0 0 1px var(--g600)}
 .v .pv{margin:0;border-radius:0;height:150px;width:100%;padding:16px}
 .v span.t{padding:10px 14px;font-size:14px;color:var(--ink2);line-height:1.4}
-dl{margin:0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--line)}dt,dd{margin:0;padding:12px 0;font-size:15px}dt{color:var(--mute)}
-dd ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.wrap>dl{margin:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--line)}.row dt,.row dd{margin:0;padding:12px 0;font-size:15px}.row dt{color:var(--mute)}
+.row code{font-size:14px;overflow-wrap:anywhere}
+.row ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .deps{display:flex;flex-wrap:wrap;gap:8px}.deps a{padding:4px 12px;border-radius:50px;background:var(--soft);font-size:14px;overflow-wrap:anywhere}.deps a:hover{background:var(--g50);color:var(--g800)}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:40px}.pn a{border:1px solid var(--line);border-radius:12px;padding:12px 18px;max-width:48%;overflow-wrap:anywhere;font-weight:500;font-size:15px}.pn a:hover{border-color:#99D3B4}.pn small{display:block;color:var(--mute);font-weight:400;font-size:13px}.pn .next{margin-left:auto;text-align:right}
 /* narrow */
@@ -117,5 +125,6 @@ dd ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
  .open #shade{display:block;position:fixed;inset:0;background:#1b1c1e66;z-index:19}
  .wrap{padding-top:28px}
 }
-@media(max-width:620px){.tools{flex-wrap:wrap}.tools .field{flex:1 0 100%}.stage{padding:28px 16px}.row{grid-template-columns:minmax(0,1fr)}dt{padding-bottom:0}dd{padding-top:4px}.zoom{margin-left:0}}
+@media(max-width:620px){.tools{flex-wrap:wrap}.tools .field{flex:1 0 100%}.stage{padding:28px 16px}.row{grid-template-columns:minmax(0,1fr)}.row dt{padding-bottom:0}.row dd{padding-top:4px}.zoom{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+}

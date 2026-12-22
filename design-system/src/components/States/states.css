@@ -1,0 +1,8 @@
+.cl-spinner { display: block; flex: none; fill: var(--cl-primary-600); }
+.cl-empty { width: 100%; display: flex; flex-direction: column; align-items: center; color: var(--cl-black-700); text-align: center; }
+.cl-empty svg { max-width: 100%; overflow: visible; }
+.cl-empty b { margin: 24px 0 8px; font-size: 24px; line-height: 32px; font-weight: 500; }
+.cl-empty p { font-size: 15px; line-height: 24px; }
+.cl-locked { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; color: var(--cl-black-900); text-align: center; }
+.cl-locked p { font-size: 15px; line-height: 32px; }
+.cl-locked > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }

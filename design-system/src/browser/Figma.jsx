@@ -1,43 +1,69 @@
-import { createContext, useContext, useId, useMemo } from 'react';
-import { svgSize } from './library.js';
+import { createContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+import * as Icons from '../components/Icons';
+import { demoFor, iconExport } from './demos.jsx';
+import { parseVariant } from './library.js';
+
+export { Logo } from '../components/Foundations/Logo.jsx';
 
 export const LibraryContext = createContext(null);
 
-// Draws an SVG exported from Figma. Exports share internal ids, so each copy gets its own prefix.
-export function FigmaSvg({ svg, scale = 1 }) {
+// Draws a reference panel exported from Figma. Exports share internal ids, so each copy gets its own prefix.
+function FigmaSvg({ svg, width, height }) {
   const prefix = useId().replace(/[^a-zA-Z0-9]/g, '') + '_';
-  const html = useMemo(() => {
-    const [w, h] = svgSize(svg);
-    return svg
-      .replace(/ id="/g, ` id="${prefix}`)
-      .replace(/url\(#/g, `url(#${prefix}`)
-      .replace(/href="#/g, `href="#${prefix}`)
-      .replace(/^<svg width="[\d.]+" height="[\d.]+"/, `<svg aria-hidden="true" width="${+(w * scale).toFixed(2)}" height="${+(h * scale).toFixed(2)}"`);
-  }, [svg, scale, prefix]);
+  const html = useMemo(
+    () =>
+      svg
+        .replace(/ id="/g, ` id="${prefix}`)
+        .replace(/url\(#/g, `url(#${prefix}`)
+        .replace(/href="#/g, `href="#${prefix}`)
+        .replace(/^<svg width="[\d.]+" height="[\d.]+"/, `<svg aria-hidden="true" width="${width}" height="${height}"`),
+    [svg, width, height, prefix],
+  );
   return <span className="fig" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-export function Icon({ name }) {
-  const { byName } = useContext(LibraryContext);
-  return <FigmaSvg svg={byName['Icons/' + name].variants[0].svg} />;
+// The React component for a variant, at its Figma size. Only the reference panels are still pictures.
+export function Live({ item, variant, scale = 1 }) {
+  const { w, h, svg } = variant;
+  if (svg) return <FigmaSvg svg={svg} width={+(w * scale).toFixed(2)} height={+(h * scale).toFixed(2)} />;
+  return (
+    <div className="live" style={{ width: w * scale, minHeight: h * scale, height: scale < 1 ? h * scale : undefined }}>
+      <div style={{ width: w, transform: scale === 1 ? undefined : `scale(${scale})` }}>{demoFor(item).render(parseVariant(variant.name))}</div>
+    </div>
+  );
 }
 
-export function Logo() {
-  const { byName } = useContext(LibraryContext);
-  return <FigmaSvg svg={byName['Foundations/Logo/Default'].variants[0].svg} />;
+export function Icon({ name }) {
+  const Drawing = Icons[iconExport('Icons/' + name)];
+  return <Drawing />;
+}
+
+// Components mount when they scroll into view, so their entrance is seen and long lists stay light.
+function useSeen() {
+  const box = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && (setSeen(true), observer.disconnect()), { rootMargin: '40px' });
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, []);
+  return [box, seen];
 }
 
 // Small sets show as many variants as fit. Oversized ones keep a readable scale and fade at the edge.
-export function Preview({ variants, width = 300, height = 190 }) {
-  const sizes = variants.map((v) => svgSize(v.svg));
-  if (variants.length > 1 && sizes.every(([w, h]) => w <= 170 && h <= 64)) {
+export function Preview({ item, variants, width = 300, height = 190 }) {
+  const [box, seen] = useSeen();
+  let shown = 1;
+  let scale = 1;
+  let edges = '';
+  if (variants.length > 1 && variants.every(({ w, h }) => w <= 170 && h <= 64)) {
     const gap = 14;
-    const rowHeight = Math.max(...sizes.map(([, h]) => h)) + gap;
+    const rowHeight = Math.max(...variants.map(({ h }) => h)) + gap;
     const maxRows = Math.max(1, Math.floor((height + gap) / rowHeight));
-    let shown = 0;
     let x = 0;
     let row = 0;
-    for (const [w] of sizes) {
+    shown = 0;
+    for (const { w } of variants) {
       if (x + w + gap > width + gap) {
         row++;
         x = 0;
@@ -46,20 +72,14 @@ export function Preview({ variants, width = 300, height = 190 }) {
       x += w + gap;
       shown++;
     }
-    return (
-      <div className="pv">
-        {variants.slice(0, shown).map((v) => (
-          <FigmaSvg key={v.node} svg={v.svg} />
-        ))}
-      </div>
-    );
+  } else {
+    const { w, h } = variants[0];
+    scale = Math.max(Math.min(1, width / w, height / h), 0.5);
+    edges = (w * scale > width + 4 ? ' x' : '') + (h * scale > height + 4 ? ' y' : '');
   }
-  const [w, h] = sizes[0];
-  const scale = Math.max(Math.min(1, width / w, height / h), 0.5);
-  const edges = (w * scale > width + 4 ? ' x' : '') + (h * scale > height + 4 ? ' y' : '');
   return (
-    <div className={'pv' + edges}>
-      <FigmaSvg svg={variants[0].svg} scale={scale} />
+    <div className={'pv' + edges} ref={box} inert>
+      {seen && variants.slice(0, shown).map((v) => <Live key={v.node} item={item} variant={v} scale={scale} />)}
     </div>
   );
 }

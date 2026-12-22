@@ -1,11 +1,11 @@
 import { useContext, useRef } from 'react';
 import { componentsIn, matchesAll } from './library.js';
-import { FigmaSvg, Icon, LibraryContext, Preview } from './Figma.jsx';
+import { Icon, LibraryContext, Preview } from './Figma.jsx';
 
 function Card({ item }) {
   return (
     <div className="card">
-      <Preview variants={item.variants} />
+      <Preview item={item} variants={item.variants} />
       <div className="meta">
         <h3>
           <a className="go" href={'#' + item.id}>
@@ -22,7 +22,7 @@ function Card({ item }) {
 function IconTile({ item }) {
   return (
     <div>
-      <FigmaSvg svg={item.variants[0].svg} />
+      <Icon name={item.name.slice('Icons/'.length)} />
       <a className="go" href={'#' + item.id}>
         Icons/
         <wbr />

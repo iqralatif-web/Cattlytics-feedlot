@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './browser/App.jsx';
 import { indexLibrary } from './browser/library.js';
+import './components';
 import './browser/browser.css';
 
 const root = createRoot(document.getElementById('root'));

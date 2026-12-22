@@ -1,6 +1,7 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { closestVariant, parseVariant, promptFor, slug, svgSize } from './library.js';
-import { FigmaSvg, LibraryContext, Preview } from './Figma.jsx';
+import { closestVariant, parseVariant, promptFor, slug } from './library.js';
+import { demoFor } from './demos.jsx';
+import { LibraryContext, Live, Preview } from './Figma.jsx';
 
 async function copyText(text) {
   try {
@@ -85,7 +86,8 @@ export function DetailPage({ item }) {
   const options = variants.map((v) => parseVariant(v.name));
   const keys = Object.keys(options[0]);
   const values = (key) => [...new Set(options.map((o) => o[key]))];
-  const [width] = svgSize(variant.svg);
+  const width = variant.w;
+  const source = item.ref ? null : demoFor(item);
   const tooWide = width > room;
   const scale = item.category === 'Icons' ? 4 : zoom === 'fit' ? Math.min(1, room / width) : 1;
   const usedIn = item.ref ? [] : items.filter((o) => o.deps.includes(item.name)).map((o) => o.name);
@@ -94,6 +96,7 @@ export function DetailPage({ item }) {
   const next = siblings[siblings.indexOf(item) + 1];
 
   const details = [
+    source && ['React component', <code>{`${source.name} in design-system/${source.file}`}</code>],
     ['Figma section', `${item.section} / ${item.group}`],
     ['Figma node', item.node],
     keys.length > 0 && ['Variants', <ul>{keys.map((k) => <li key={k}>{k}: {values(k).join(', ')}</li>)}</ul>],
@@ -135,13 +138,13 @@ export function DetailPage({ item }) {
             </span>
           )}
         </div>
-        <div className="stage" id="stage" ref={stage} tabIndex={0} role="region" aria-label="Preview">
+        <div className={/^Forms\/Dropdown(\/(Multi-select|Filter))?$/.test(item.name) ? 'stage roomy' : 'stage'} id="stage" ref={stage} tabIndex={0} role="region" aria-label="Preview">
           <div>
-            <FigmaSvg svg={variant.svg} scale={scale} />
+            <Live key={variant.node} item={item} variant={variant} scale={scale} />
           </div>
         </div>
       </div>
-      {!item.ref && <CopyPrompt key={variant.node} item={item} text={promptFor(item, variant)} />}
+      {!item.ref && <CopyPrompt key={variant.node} item={item} text={promptFor(item, variant, source)} />}
 
       {variants.length > 1 && (
         <>
@@ -157,7 +160,7 @@ export function DetailPage({ item }) {
                   stage.current.scrollIntoView({ block: 'nearest' });
                 }}
               >
-                <Preview variants={[v]} width={240} height={118} />
+                <Preview item={item} variants={[v]} width={240} height={118} />
                 <span className="t">{v.name}</span>
               </button>
             ))}
