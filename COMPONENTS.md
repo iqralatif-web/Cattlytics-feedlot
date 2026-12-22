@@ -1,0 +1,1742 @@
+# Cattlytics component registry
+
+The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
+
+- **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
+- **Contents:** 94 UI components and 127 icons.
+- **Location:** every component is on that one Figma page. Each entry names its section, A to G.
+- **Frontend status:** this repository holds documentation only. Every entry is **Figma only**.
+- **Last checked against Figma:** 22 December 2026.
+
+## How to use this file
+
+1. Find the component in [Quick lookup](#quick-lookup) or search this file by its name. Former names are listed too.
+2. Read its entry for variants, properties, states and dependencies.
+3. Check [Frontend mapping](#frontend-mapping). If a file path is listed, import that component.
+4. If the status is Figma only, open the node ID in Figma and build from that design. If a frontend implementation is added later, record its name and path in the mapping.
+5. In Figma, place an instance of the component by its node ID. The library isn't published, so instances work only inside the Cattlytics Main file.
+
+If you can't reach Figma, say so. Don't guess the measurements or colours of a Figma-only component.
+
+## Naming
+
+Names follow `Category/Component/Variant`.
+
+- **Component with variants:** named `Category/Component`. The variant gives the third level, so `Actions/Button/Primary` means `Actions/Button` with `Type=Primary`, and `Navigation/Sidebar/Collapsed` means `Navigation/Sidebar` with `State=Collapsed`.
+- **Single component:** ends in `/Default`, such as `Data Display/Table/Default`.
+- **Part or family member:** sits under its parent, such as `Data Display/Table/Row`. It can have variants of its own.
+- **Icon:** `Icons/Name`, such as `Icons/Add Group`.
+
+In the Figma plugin API, text, true/false and icon property names carry a suffix, such as `Label#48931:44`. Read the exact key from `componentPropertyDefinitions`.
+
+## Quick lookup
+
+| When asked for | Use |
+|---|---|
+| header, top bar, app bar | `Navigation/Header` |
+| sidebar, side menu, navigation | `Navigation/Sidebar` |
+| search, search bar | `Forms/Input/Search` |
+| table, list, grid of records | `Data Display/Table/Default` |
+| page title, title bar | `Navigation/Page Header` |
+| pagination | `Navigation/Pagination/Default` |
+| tabs | `Navigation/Tabs/Default` |
+| breadcrumb | `Navigation/Breadcrumb/Default` |
+| stepper, wizard steps | `Navigation/Stepper/Default` |
+| button, CTA | `Actions/Button` |
+| back button | `Actions/Utility Button` |
+| icon button | `Actions/Icon Button` |
+| link, view all | `Actions/Text Link` |
+| filter button | `Actions/Filter Button` |
+| filter panel, drawer | `Feedback/Filter Drawer/Default` |
+| card and table toggle | `Actions/View Switch` |
+| sort | `Actions/Sort Control` |
+| text field, input | `Forms/Input/Text` |
+| select, dropdown | `Forms/Dropdown` |
+| date picker, date field (no open calendar is designed) | `Forms/Input/Date` |
+| status, status pill | `Data Display/Status Badge` |
+| tag, label | `Data Display/Tag` |
+| dashboard widget | `Data Display/Widget/Default` |
+| stat, KPI, count | `Data Display/KPI Card/Default` |
+| animal card, cattle card | `Data Display/Cattle Card` |
+| pasture, pen, building card | `Data Display/Location Card` |
+| dialog, popup, confirmation | `Feedback/Modal` |
+| notifications panel | `Feedback/Notification Panel/Default` |
+| tooltip | `Feedback/Tooltip/Default` |
+| empty state | `States/Empty State/Default` |
+| spinner, loading | `States/Spinner/Default` |
+| locked, upgrade | `States/Locked State/Default` |
+
+### Example
+
+"Build this screen using the existing Cattlytics Header, Sidebar, Search, and Table components."
+
+| Asked for | Component | Node | Usual setting |
+|---|---|---|---|
+| Header | `Navigation/Header` | [48933:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3219) | `State=Default` |
+| Sidebar | `Navigation/Sidebar` | [48933:3142](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3142) | `State=Expanded`, with the current page item set to `State=Active` |
+| Search | `Forms/Input/Search` | [48934:3250](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3250) | `Placeholder` text |
+| Table | `Data Display/Table/Default` | [48936:3290](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3290) | Add `Navigation/Pagination/Default` below it |
+
+The header design has no search field, so place Search in the page content.
+
+## Frontend mapping
+
+Figma component → frontend component → file path. A dash means that no implementation exists. When you implement a component, replace the dashes and change the status to **Implemented**.
+
+| Figma component | Frontend component | File path | Status |
+|---|---|---|---|
+| `Foundations/Logo/Default` | – | – | Figma only |
+| `Navigation/Header` | – | – | Figma only |
+| `Navigation/Header/Notification Button` | – | – | Figma only |
+| `Navigation/Header/Profile` | – | – | Figma only |
+| `Navigation/Sidebar` | – | – | Figma only |
+| `Navigation/Sidebar/Item` | – | – | Figma only |
+| `Navigation/Tabs/Default` | – | – | Figma only |
+| `Navigation/Tabs/Item` | – | – | Figma only |
+| `Navigation/Pagination/Default` | – | – | Figma only |
+| `Navigation/Pagination/Item` | – | – | Figma only |
+| `Navigation/Stepper/Default` | – | – | Figma only |
+| `Navigation/Stepper/Item` | – | – | Figma only |
+| `Navigation/Breadcrumb/Default` | – | – | Figma only |
+| `Navigation/Page Header` | – | – | Figma only |
+| `Navigation/Bulk Action Bar/Default` | – | – | Figma only |
+| `Actions/Button` | – | – | Figma only |
+| `Actions/Utility Button` | – | – | Figma only |
+| `Actions/Icon Button` | – | – | Figma only |
+| `Actions/Filter Button` | – | – | Figma only |
+| `Actions/Text Link` | – | – | Figma only |
+| `Actions/View Switch` | – | – | Figma only |
+| `Actions/Segmented Control` | – | – | Figma only |
+| `Actions/Sort Control` | – | – | Figma only |
+| `Actions/Sort Order/Default` | – | – | Figma only |
+| `Forms/Input/Text` | – | – | Figma only |
+| `Forms/Input/Search` | – | – | Figma only |
+| `Forms/Input/Password` | – | – | Figma only |
+| `Forms/Input/Date` | – | – | Figma only |
+| `Forms/Input/Text Area` | – | – | Figma only |
+| `Forms/Input/Compact` | – | – | Figma only |
+| `Forms/Dropdown` | – | – | Figma only |
+| `Forms/Dropdown/Multi-select` | – | – | Figma only |
+| `Forms/Dropdown/Menu` | – | – | Figma only |
+| `Forms/Dropdown/Option` | – | – | Figma only |
+| `Forms/Checkbox` | – | – | Figma only |
+| `Forms/Checkbox/Field` | – | – | Figma only |
+| `Forms/Radio` | – | – | Figma only |
+| `Forms/Radio/Field` | – | – | Figma only |
+| `Forms/Radio/Card` | – | – | Figma only |
+| `Forms/Choice Pill` | – | – | Figma only |
+| `Forms/Filter Chip` | – | – | Figma only |
+| `Forms/Toggle` | – | – | Figma only |
+| `Forms/Range Slider/Default` | – | – | Figma only |
+| `Forms/Section Label/Default` | – | – | Figma only |
+| `Forms/File Upload/Default` | – | – | Figma only |
+| `Data Display/Table/Default` | – | – | Figma only |
+| `Data Display/Table/Row` | – | – | Figma only |
+| `Data Display/Table/Cell` | – | – | Figma only |
+| `Data Display/Table/Header Cell` | – | – | Figma only |
+| `Data Display/Status Badge` | – | – | Figma only |
+| `Data Display/Tag` | – | – | Figma only |
+| `Data Display/Chip` | – | – | Figma only |
+| `Data Display/Fact Chip` | – | – | Figma only |
+| `Data Display/Detail Item/Default` | – | – | Figma only |
+| `Data Display/Cattle Card` | – | – | Figma only |
+| `Data Display/Summary Card/Default` | – | – | Figma only |
+| `Data Display/KPI Card/Default` | – | – | Figma only |
+| `Data Display/Metric Tile/Default` | – | – | Figma only |
+| `Data Display/Tracker Tile` | – | – | Figma only |
+| `Data Display/Activity Card` | – | – | Figma only |
+| `Data Display/Latest Activity Card/Default` | – | – | Figma only |
+| `Data Display/User Card/Default` | – | – | Figma only |
+| `Data Display/Location Card` | – | – | Figma only |
+| `Data Display/Inventory Card/Default` | – | – | Figma only |
+| `Data Display/Import Status Card` | – | – | Figma only |
+| `Data Display/Set-up Step Card` | – | – | Figma only |
+| `Data Display/Progress Bar` | – | – | Figma only |
+| `Data Display/History Row` | – | – | Figma only |
+| `Data Display/Widget/Default` | – | – | Figma only |
+| `Data Display/Widget/Calving Item` | – | – | Figma only |
+| `Data Display/Widget/Pasture Alert Item` | – | – | Figma only |
+| `Data Display/Widget/Animal Alert Item` | – | – | Figma only |
+| `Data Display/Widget/Task Item` | – | – | Figma only |
+| `Data Display/Widget/Activity Alert Item` | – | – | Figma only |
+| `Data Display/Widget/Worker Item` | – | – | Figma only |
+| `Data Display/Chart/Bar` | – | – | Figma only |
+| `Data Display/Chart/Line` | – | – | Figma only |
+| `Data Display/Chart/Donut` | – | – | Figma only |
+| `Data Display/Calendar/Day` | – | – | Figma only |
+| `Data Display/Calendar/Event` | – | – | Figma only |
+| `Data Display/Chat/Bubble` | – | – | Figma only |
+| `Data Display/Chat/Input` | – | – | Figma only |
+| `Feedback/Modal` | – | – | Figma only |
+| `Feedback/Backdrop/Default` | – | – | Figma only |
+| `Feedback/Filter Drawer/Default` | – | – | Figma only |
+| `Feedback/Notification Panel/Default` | – | – | Figma only |
+| `Feedback/Notification Panel/Item` | – | – | Figma only |
+| `Feedback/Inline Alert/Default` | – | – | Figma only |
+| `Feedback/Tooltip/Default` | – | – | Figma only |
+| `Feedback/Trial Banner/Default` | – | – | Figma only |
+| `Feedback/Recommendation Popover/Default` | – | – | Figma only |
+| `States/Spinner/Default` | – | – | Figma only |
+| `States/Empty State/Default` | – | – | Figma only |
+| `States/Locked State/Default` | – | – | Figma only |
+
+The icons are also Figma only.
+
+## Components
+
+### Foundations
+
+#### Foundations/Logo/Default
+
+**Purpose and usage:** Cattlytics logo as used in the global header.
+
+- **Category:** Foundations
+- **Figma section:** A. Foundations
+- **Figma node:** [48926:191963](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191963), formerly `Foundations / Logo`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
+
+### Navigation
+
+#### Navigation/Header
+
+**Purpose and usage:** App header with logo, notifications and profile. Notifications open pairs with Feedback/Notification Panel/Default.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3219), formerly `Navigation / Header`
+- **Variants:** `State` = Default, Notifications open
+- **Properties:** none
+- **States:** Default, Notifications open (`State`)
+- **Dependencies:** `Foundations/Logo/Default`, `Navigation/Header/Notification Button`, `Icons/Bell`, `Navigation/Header/Profile`, `Icons/Caret Small`, `Icons/Bell Filled`
+
+#### Navigation/Header/Notification Button
+
+**Purpose and usage:** Bell in the header. Open uses the filled bell.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3160](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3160), formerly `Navigation / Notification Button`
+- **Variants:** `State` = Default, Unread, Open
+- **Properties:**
+  - `Count` (text), default `2`
+- **States:** Default, Unread, Open (`State`)
+- **Dependencies:** `Icons/Bell`, `Icons/Bell Filled`
+
+#### Navigation/Header/Profile
+
+**Purpose and usage:** Signed-in user in the header. No web profile menu is designed in the file.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3165](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3165), formerly `Navigation / Profile`
+- **Variants:** none
+- **Properties:**
+  - `Initials` (text), default `AJ`
+  - `Name` (text), default `Alex Johnson`
+- **States:** default only. Not designed: open profile menu
+- **Dependencies:** `Icons/Caret Small`
+
+#### Navigation/Sidebar
+
+**Purpose and usage:** Main navigation, expanded and collapsed. Each entry is an exposed Navigation Item instance.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3142](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3142), formerly `Navigation / Sidebar`
+- **Variants:** `State` = Expanded, Collapsed
+- **Properties:** none
+- **States:** Expanded, Collapsed (`State`)
+- **Dependencies:** `Navigation/Sidebar/Item`, `Icons/Dashboard`, `Icons/Bull`, `Icons/Activities`, `Icons/Pasture Movement`, `Icons/Add Group`, `Icons/Report`, `Icons/Expense Management`, `Icons/User Management`, `Icons/History`, `Icons/Subscription`, `Icons/User`, `Icons/Email`, `Icons/Collapse`
+
+#### Navigation/Sidebar/Item
+
+**Purpose and usage:** Sidebar entry. The file defines default and active only; hover, disabled and nested are not designed.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:2869](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-2869), formerly `Navigation / Navigation Item`
+- **Variants:** `Layout` = Expanded, Collapsed; `State` = Default, Active
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Dashboard`
+  - `Label` (text), default `Dashboard`
+- **States:** Default, Active (`State`). Not designed: hover, disabled, nested
+- **Dependencies:** `Icons/Dashboard`
+
+#### Navigation/Tabs/Default
+
+**Purpose and usage:** Tab row built from Tab instances.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3237](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3237), formerly `Navigation / Tabs`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Navigation/Tabs/Item`
+
+#### Navigation/Tabs/Item
+
+**Purpose and usage:** Single tab with an optional New badge.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3232](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3232), formerly `Navigation / Tab`
+- **Variants:** `State` = Default, Selected
+- **Properties:**
+  - `Label` (text), default `Tab label`
+  - `Show badge` (true/false), default `false`
+  - `Badge` (text), default `New`
+- **States:** Default, Selected (`State`)
+- **Dependencies:** none
+
+#### Navigation/Pagination/Default
+
+**Purpose and usage:** Full pagination row.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3272](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3272), formerly `Navigation / Pagination`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Icons/Left Caret`, `Navigation/Pagination/Item`, `Icons/Right Caret`
+
+#### Navigation/Pagination/Item
+
+**Purpose and usage:** Page number, current page and ellipsis.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3267](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3267), formerly `Navigation / Pagination Item`
+- **Variants:** `State` = Default, Current, Ellipsis
+- **Properties:**
+  - `Label` (text), default `1`
+- **States:** Default, Current, Ellipsis (`State`)
+- **Dependencies:** none
+
+#### Navigation/Stepper/Default
+
+**Purpose and usage:** Steps joined by a dotted connector.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3401](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3401), formerly `Navigation / Stepper`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Navigation/Stepper/Item`
+
+#### Navigation/Stepper/Item
+
+**Purpose and usage:** One step of the import and set-up stepper.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3396](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3396), formerly `Navigation / Step`
+- **Variants:** `State` = Active, Upcoming
+- **Properties:**
+  - `Label` (text), default `Step label`
+- **States:** Active, Upcoming (`State`)
+- **Dependencies:** none
+
+#### Navigation/Breadcrumb/Default
+
+**Purpose and usage:** Shows the parent page and the current page.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3299](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3299), formerly `Navigation / Breadcrumb`
+- **Variants:** none
+- **Properties:**
+  - `Parent` (text), default `Manage Cattle`
+  - `Current` (text), default `Add Animal`
+- **States:** default only
+- **Dependencies:** none
+
+#### Navigation/Page Header
+
+**Purpose and usage:** Title bar at the top of a page, with optional back icon, description and actions.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3358](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3358), formerly `Navigation / Page Header`
+- **Variants:** `Title` = Standard, Large
+- **Properties:**
+  - `Show back` (true/false), default `false`
+  - `Title` (text), default `Page title`
+  - `Description` (text), default `Short description of the page`
+  - `Show description` (true/false), default `true`
+  - `Show actions` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** `Icons/Back`, `Actions/Button`
+
+#### Navigation/Bulk Action Bar/Default
+
+**Purpose and usage:** Sticky bar shown when rows are selected.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [48933:3363](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3363), formerly `Navigation / Bulk Action Bar`
+- **Variants:** none
+- **Properties:**
+  - `Count label` (text), default `Cattle selected: 04`
+- **States:** default only
+- **Dependencies:** `Actions/Button`, `Icons/Activities`
+
+### Actions
+
+#### Actions/Button
+
+**Purpose and usage:** Main action button. Large is 48px, Medium 40px and Small 32px high. Unavailable is the plan-locked style.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:2889](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2889), formerly `Buttons / Button`
+- **Variants:** `Type` = Primary, Secondary, Tertiary, Destructive; `Size` = Large, Medium, Small; `State` = Default, Pressed, Disabled, Unavailable
+- **Only these combinations exist:**
+  - Primary: Large (Default, Pressed, Disabled, Unavailable), Medium (Default), Small (Default)
+  - Secondary: Large (Default, Pressed, Disabled), Medium (Default), Small (Default)
+  - Tertiary: Large (Default), Medium (Default)
+  - Destructive: Medium (Default)
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Plus`
+  - `Show icon` (true/false), default `false`
+  - `Label` (text), default `Button`
+- **States:** Default, Pressed, Disabled, Unavailable (`State`). Not designed: hover, loading; disabled for Medium and Small
+- **Dependencies:** `Icons/Plus`
+
+#### Actions/Utility Button
+
+**Purpose and usage:** Compact back and utility button with the only hover state defined in the file.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:2902](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2902), formerly `Buttons / Small Button`
+- **Variants:** `State` = Default, Hover
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Back`
+  - `Show icon` (true/false), default `true`
+  - `Label` (text), default `Back`
+- **States:** Default, Hover (`State`)
+- **Dependencies:** `Icons/Back`
+
+#### Actions/Icon Button
+
+**Purpose and usage:** Icon-only actions. Use the Icon property to swap the glyph. The second row shows the icons used in the product.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:2942](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2942), formerly `Buttons / Icon Button`
+- **Variants:** `Type` = Outline, Filled, Tint, Square, Dark, Plain, Plain Destructive
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Edit`
+- **States:** default only
+- **Dependencies:** `Icons/Edit`
+
+#### Actions/Filter Button
+
+**Purpose and usage:** Opens the filter drawer. The green dot shows that filters are applied.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:3024](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3024), formerly `Buttons / Filter Button`
+- **Variants:** `State` = Default, Applied
+- **Properties:** none
+- **States:** Default, Applied (`State`)
+- **Dependencies:** `Icons/Filter`, `Icons/Filter Applied`
+
+#### Actions/Text Link
+
+**Purpose and usage:** Inline text actions such as View all, Unlock, Add Row and Forgot Password.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:3037](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3037), formerly `Buttons / Text Link`
+- **Variants:** `Type` = Primary, Neutral; `Underline` = Yes, No
+- **Properties:**
+  - `Label` (text), default `Text link`
+- **States:** default only
+- **Dependencies:** none
+
+#### Actions/View Switch
+
+**Purpose and usage:** Switches a list between two layouts, for example cards and table.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:3056](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3056), formerly `Buttons / View Switch`
+- **Variants:** `Selected` = Left, Right
+- **Properties:**
+  - `Left icon` (icon or component swap), default `Icons/Cards`
+  - `Right icon` (icon or component swap), default `Icons/List`
+- **States:** Left, Right (`Selected`)
+- **Dependencies:** `Icons/Cards`, `Icons/List`
+
+#### Actions/Segmented Control
+
+**Purpose and usage:** Day, week and month switch in the calendar.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:3082](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3082), formerly `Buttons / Segmented Control`
+- **Variants:** `Selected` = Day, Week, Month
+- **Properties:** none
+- **States:** Day, Week, Month (`Selected`)
+- **Dependencies:** none
+
+#### Actions/Sort Control
+
+**Purpose and usage:** Sort field button. Selected shows the active sort.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:3097](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3097), formerly `Buttons / Sort Control`
+- **Variants:** `State` = Default, Selected
+- **Properties:**
+  - `Label` (text), default `Eartag`
+- **States:** Default, Selected (`State`)
+- **Dependencies:** `Icons/Sort`
+
+#### Actions/Sort Order/Default
+
+**Purpose and usage:** Toggles alphabetical order.
+
+- **Category:** Actions
+- **Figma section:** C. Buttons and Actions
+- **Figma node:** [48931:3102](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3102), formerly `Buttons / Sort Order`
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `A-Z`
+- **States:** default only
+- **Dependencies:** `Icons/Sort Ascending`
+
+### Forms
+
+#### Forms/Input/Text
+
+**Purpose and usage:** Outlined field with a label on its top border. Turn on Show unit for weights and other measures.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3108](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3108), formerly `Forms / Text Input`
+- **Variants:** `State` = Default, Filled, Focused, Error, Disabled
+- **Properties:**
+  - `Value` (text), default `Value`
+  - `Unit` (text), default `kgs`
+  - `Show unit` (true/false), default `false`
+  - `Helper text` (text), default `Helper text`
+  - `Show helper` (true/false), default `false`
+  - `Show label` (true/false), default `true`
+  - `Label` (text), default `Field label`
+  - `Required` (true/false), default `false`
+  - `Placeholder` (text), default `Placeholder`
+  - `Error message` (text), default `Error message`
+- **States:** Default, Filled, Focused, Error, Disabled (`State`)
+- **Dependencies:** none
+
+#### Forms/Input/Search
+
+**Purpose and usage:** Search field. An expanded search view is not designed in the file.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3250](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3250), formerly `Forms / Search`
+- **Variants:** none
+- **Properties:**
+  - `Placeholder` (text), default `Search`
+- **States:** default only. Not designed: focused, expanded, results
+- **Dependencies:** `Icons/Search`
+
+#### Forms/Input/Password
+
+**Purpose and usage:** Hidden or visible password.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3217](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3217), formerly `Forms / Password Input`
+- **Variants:** `Password` = Hidden, Visible
+- **Properties:**
+  - `Helper text` (text), default `Helper text`
+  - `Show helper` (true/false), default `false`
+  - `Show label` (true/false), default `true`
+  - `Label` (text), default `Password`
+  - `Required` (true/false), default `false`
+- **States:** Hidden, Visible (`Password`)
+- **Dependencies:** `Icons/Eye Closed`, `Icons/Eye Open`
+
+#### Forms/Input/Date
+
+**Purpose and usage:** Single date and date range.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3194](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3194), formerly `Forms / Date Field`
+- **Variants:** `Type` = Single, Range
+- **Properties:**
+  - `Value` (text), default `12/08/2024`
+  - `Helper text` (text), default `Helper text`
+  - `Show helper` (true/false), default `false`
+  - `Show label` (true/false), default `true`
+  - `Required` (true/false), default `false`
+  - `Start` (text), default `Start date`
+  - `End` (text), default `End Date`
+- **States:** default only
+- **Dependencies:** `Icons/Calendar`, `Icons/Back`
+
+#### Forms/Input/Text Area
+
+**Purpose and usage:** Multi-line note.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3236](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3236), formerly `Forms / Text Area`
+- **Variants:** `State` = Default, Filled
+- **Properties:**
+  - `Value` (text), default `Note text`
+  - `Helper text` (text), default `Helper text`
+  - `Show helper` (true/false), default `false`
+  - `Show label` (true/false), default `true`
+  - `Label` (text), default `Notes`
+  - `Required` (true/false), default `false`
+  - `Placeholder` (text), default `Add a note`
+- **States:** Default, Filled (`State`)
+- **Dependencies:** none
+
+#### Forms/Input/Compact
+
+**Purpose and usage:** 40px input used inside tables and drawers.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3245](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3245), formerly `Forms / Compact Input`
+- **Variants:** `State` = Default, Filled
+- **Properties:**
+  - `Value` (text), default `Value`
+  - `Placeholder` (text), default `Placeholder`
+- **States:** Default, Filled (`State`)
+- **Dependencies:** none
+
+#### Forms/Dropdown
+
+**Purpose and usage:** Select field. Pairs with Forms/Dropdown/Menu.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3149](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3149), formerly `Forms / Dropdown`
+- **Variants:** `State` = Default, Filled, Error, Disabled
+- **Properties:**
+  - `Value` (text), default `Selected value`
+  - `Helper text` (text), default `Helper text`
+  - `Show helper` (true/false), default `false`
+  - `Show label` (true/false), default `true`
+  - `Label` (text), default `Field label`
+  - `Required` (true/false), default `false`
+  - `Placeholder` (text), default `Select`
+  - `Error message` (text), default `Error message`
+- **States:** Default, Filled, Error, Disabled (`State`)
+- **Dependencies:** `Icons/Down Chevron`
+
+#### Forms/Dropdown/Multi-select
+
+**Purpose and usage:** Dropdown holding several values. Extra values collapse to a count.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3154](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3154), formerly `Forms / Multi-select`
+- **Variants:** none
+- **Properties:**
+  - `More count` (text), default `+3 more`
+  - `Helper text` (text), default `Helper text`
+  - `Show helper` (true/false), default `false`
+  - `Show label` (true/false), default `true`
+  - `Label` (text), default `Field label`
+  - `Required` (true/false), default `false`
+- **States:** default only
+- **Dependencies:** `Icons/Down Chevron`
+
+#### Forms/Dropdown/Menu
+
+**Purpose and usage:** Open list for Dropdown and Multi-select.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3414](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3414), formerly `Forms / Dropdown Menu`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Forms/Dropdown/Option`
+
+#### Forms/Dropdown/Option
+
+**Purpose and usage:** Row in a dropdown menu, with an optional checkbox.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3409](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3409), formerly `Forms / Dropdown Option`
+- **Variants:** `Selected` = No, Yes
+- **Properties:**
+  - `Show checkbox` (true/false), default `false`
+  - `Label` (text), default `Option`
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** `Forms/Checkbox`
+
+#### Forms/Checkbox
+
+**Purpose and usage:** Square for forms and tables, round for selecting cattle cards.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3267](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3267), formerly `Forms / Checkbox`
+- **Variants:** `Shape` = Square, Round; `Checked` = No, Yes
+- **Properties:** none
+- **States:** No, Yes (`Checked`). Not designed: disabled, error
+- **Dependencies:** `Icons/Tick`
+
+#### Forms/Checkbox/Field
+
+**Purpose and usage:** Checkbox with its label.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3288](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3288), formerly `Forms / Checkbox Field`
+- **Variants:** `Checked` = No, Yes
+- **Properties:**
+  - `Label` (text), default `Checkbox label`
+- **States:** No, Yes (`Checked`)
+- **Dependencies:** `Forms/Checkbox`, `Icons/Tick`
+
+#### Forms/Radio
+
+**Purpose and usage:** Radio control.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3275](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3275), formerly `Forms / Radio`
+- **Variants:** `Selected` = No, Yes
+- **Properties:** none
+- **States:** No, Yes (`Selected`). Not designed: disabled, error
+- **Dependencies:** none
+
+#### Forms/Radio/Field
+
+**Purpose and usage:** Radio with a title and optional description.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3304](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3304), formerly `Forms / Radio Field`
+- **Variants:** `Selected` = No, Yes
+- **Properties:**
+  - `Title` (text), default `Option title`
+  - `Description` (text), default `Option description`
+  - `Show description` (true/false), default `true`
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** `Forms/Radio`
+
+#### Forms/Radio/Card
+
+**Purpose and usage:** Full-width option such as a removal reason.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3316](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3316), formerly `Forms / Radio Card`
+- **Variants:** `Selected` = No, Yes
+- **Properties:**
+  - `Label` (text), default `Option title`
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** `Forms/Radio`
+
+#### Forms/Choice Pill
+
+**Purpose and usage:** Pill for multiple (Checkbox) or single (Radio) choice.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3336](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3336), formerly `Forms / Choice Pill`
+- **Variants:** `Control` = Checkbox, Radio; `State` = Default, Selected, Disabled
+- **Properties:**
+  - `Label` (text), default `Option`
+- **States:** Default, Selected, Disabled (`State`)
+- **Dependencies:** `Icons/Tick`
+
+#### Forms/Filter Chip
+
+**Purpose and usage:** Quick filter above a list.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3345](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3345), formerly `Forms / Filter Chip`
+- **Variants:** `Selected` = No, Yes
+- **Properties:**
+  - `Label` (text), default `Filter`
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** none
+
+#### Forms/Toggle
+
+**Purpose and usage:** On and off switch.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3354](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3354), formerly `Forms / Toggle`
+- **Variants:** `On` = No, Yes
+- **Properties:** none
+- **States:** No, Yes (`On`). Not designed: disabled, error
+- **Dependencies:** none
+
+#### Forms/Range Slider/Default
+
+**Purpose and usage:** Range filter with two handles.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3359](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3359), formerly `Forms / Range Slider`
+- **Variants:** none
+- **Properties:**
+  - `From` (text), default `20`
+  - `To` (text), default `66`
+  - `Min` (text), default `0`
+  - `Max` (text), default `100`
+- **States:** default only
+- **Dependencies:** none
+
+#### Forms/Section Label/Default
+
+**Purpose and usage:** Label above a group of options.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3374](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3374), formerly `Forms / Section Label`
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Section label`
+  - `Required` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** none
+
+#### Forms/File Upload/Default
+
+**Purpose and usage:** Drop area for imports.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [48934:3382](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3382), formerly `Forms / File Upload`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Drag and drop your file here`
+  - `Supported files` (text), default `Files Supported: XLSX, CSV`
+- **States:** default only
+- **Dependencies:** `Actions/Button`, `Icons/Upload`
+
+### Data Display
+
+#### Data Display/Table/Default
+
+**Purpose and usage:** List table with header and rows. Pair with Navigation/Pagination/Default.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3290](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3290), formerly `Data Display / Table`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Data Display/Table/Cell`, `Forms/Checkbox`, `Data Display/Table/Header Cell`, `Data Display/Table/Row`, `Icons/Tag Filled`, `Icons/Right Caret`
+
+#### Data Display/Table/Row
+
+**Purpose and usage:** Row built from Table Cell instances. Alternate rows are tinted.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3285](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3285), formerly `Data Display / Table Row`
+- **Variants:** `Style` = Default, Alternate
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Data Display/Table/Cell`, `Forms/Checkbox`, `Icons/Tag Filled`, `Icons/Right Caret`
+
+#### Data Display/Table/Cell
+
+**Purpose and usage:** Cell types used in cattle, activity and finance tables. Cells stretch with the column.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3214](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3214), formerly `Data Display / Table Cell`
+- **Variants:** `Type` = Text, Checkbox, Tag, Status, Action
+- **Properties:**
+  - `Value` (text), default `Value`
+  - `Detail` (text), default `Pregnant`
+- **States:** default only
+- **Dependencies:** `Forms/Checkbox`, `Icons/Tag Filled`, `Icons/Right Caret`
+
+#### Data Display/Table/Header Cell
+
+**Purpose and usage:** Column title.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3219), formerly `Data Display / Table Header Cell`
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Column`
+  - `Show sort` (true/false), default `false`
+- **States:** default only
+- **Dependencies:** `Icons/Sort`
+
+#### Data Display/Status Badge
+
+**Purpose and usage:** Coloured dot with a label. Show detail adds the second value after the divider.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3138](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3138), formerly `Data Display / Status Badge`
+- **Variants:** `Status` = Active, Sold, Dead, To Do, In Progress, Completed, Overdue, Reminder
+- **Properties:**
+  - `Show detail` (true/false), default `false`
+  - `Detail` (text), default `Detail`
+- **States:** Active, Sold, Dead, To Do, In Progress, Completed, Overdue, Reminder (`Status`)
+- **Dependencies:** none
+
+#### Data Display/Tag
+
+**Purpose and usage:** Labels for progress, completeness, priority, trend, category and counts.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3171](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3171), formerly `Data Display / Tag`
+- **Variants:** `Type` = Completed, In Progress, Not Started, Complete, Incomplete, Priority High, Priority Low, Trend Down, Category, Activity, Count, New, Received
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Icons/Arrow Down`
+
+#### Data Display/Chip
+
+**Purpose and usage:** Small fact with an icon, ear tag or a "+10" overflow count.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3186](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3186), formerly `Data Display / Chip`
+- **Variants:** `Type` = Icon, Ear Tag, Overflow; `Surface` = Tint, White, Green
+- **Only these combinations exist:**
+  - Tint and White: Icon, Ear Tag, Overflow
+  - Green: Overflow
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Age`
+  - `Label` (text), default `2 years`
+  - `Ear tag` (text), default `A-1024`
+  - `Count` (text), default `+10`
+- **States:** default only
+- **Dependencies:** `Icons/Age`, `Icons/Tag Filled`
+
+#### Data Display/Fact Chip
+
+**Purpose and usage:** Icon, label and value in one chip, used in the dashboard widgets.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:3609](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-3609), formerly `Data Display / Fact Chip`
+- **Variants:** `Surface` = Tint, White
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Calendar`
+  - `Show icon` (true/false), default `true`
+  - `Label` (text), default `Label`
+  - `Show value` (true/false), default `true`
+  - `Value` (text), default `Value`
+- **States:** default only
+- **Dependencies:** `Icons/Calendar`
+
+#### Data Display/Detail Item/Default
+
+**Purpose and usage:** Label and value pair on detail screens.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3191](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3191), formerly `Data Display / Detail Item`
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Label`
+  - `Value` (text), default `Value`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Cattle Card
+
+**Purpose and usage:** Animal in the card view of Manage Cattle.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3563](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3563), formerly `Data Display / Cattle Card`
+- **Variants:** `State` = Default, Selected, Locked
+- **Properties:**
+  - `Ear tag` (text), default `A-1024`
+- **States:** Default, Selected, Locked (`State`)
+- **Dependencies:** `Icons/Tag Filled`, `Forms/Checkbox`, `Data Display/Chip`, `Icons/Yearling`, `Data Display/Status Badge`, `Icons/Tick`, `Icons/Lock`
+
+#### Data Display/Summary Card/Default
+
+**Purpose and usage:** Headline figure with an icon, for example total income.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3568](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3568), formerly `Data Display / Summary Card`
+- **Variants:** none
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Income`
+  - `Value` (text), default `$300,000`
+  - `Label` (text), default `Total Income`
+- **States:** default only
+- **Dependencies:** `Icons/Income`
+
+#### Data Display/KPI Card/Default
+
+**Purpose and usage:** Compact count on the dashboard with the cattle illustration.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3580](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3580), formerly `Data Display / KPI Card`
+- **Variants:** none
+- **Properties:**
+  - `Value` (text), default `477`
+  - `Label` (text), default `Total Animals`
+- **States:** default only
+- **Dependencies:** `Icons/Right Caret`
+
+#### Data Display/Metric Tile/Default
+
+**Purpose and usage:** Small measure tile.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3592](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3592), formerly `Data Display / Metric Tile`
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Metric`
+  - `Value` (text), default `550 kgs`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Tracker Tile
+
+**Purpose and usage:** Activity tracker tile in four tints.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:4886](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-4886), formerly `Data Display / Tracker Tile`
+- **Variants:** `Tint` = Blue, Purple, Pink, Yellow
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Castration`
+  - `Caption` (text), default `Caption`
+  - `Value` (text), default `100`
+- **States:** default only
+- **Dependencies:** `Icons/Castration`
+
+#### Data Display/Activity Card
+
+**Purpose and usage:** Choice in Select Activity.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3650](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3650), formerly `Data Display / Activity Card`
+- **Variants:** `State` = Default, Selected, Locked
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/New Treatment`
+  - `Title` (text), default `Activity title`
+  - `Show new badge` (true/false), default `false`
+  - `Description` (text), default `What this activity records and when to use it.`
+- **States:** Default, Selected, Locked (`State`)
+- **Dependencies:** `Icons/New Treatment`, `Data Display/Tag`, `Icons/Lock`
+
+#### Data Display/Latest Activity Card/Default
+
+**Purpose and usage:** Recent activity with a suggestion for other animals.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:5216](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5216), formerly `Data Display / Latest Activity Card`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Activity Name`
+  - `Meta` (text), default `2hr ago by John Doe`
+  - `Suggestion` (text), default `Consider doing [Activity Name] on these animals`
+- **States:** default only
+- **Dependencies:** `Icons/Activities`, `Data Display/Chip`, `Icons/Tag Filled`
+
+#### Data Display/User Card/Default
+
+**Purpose and usage:** Worker or contact summary.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3655](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3655), formerly `Data Display / User Card`
+- **Variants:** none
+- **Properties:**
+  - `Initials` (text), default `AJ`
+  - `Name` (text), default `Alex Johnson`
+  - `Role` (text), default `Ranch hand`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Location Card
+
+**Purpose and usage:** Pasture, pen or building with capacity.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3747](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3747), formerly `Data Display / Location Card`
+- **Variants:** `State` = Default, Locked
+- **Properties:**
+  - `Name` (text), default `North field`
+- **States:** Default, Locked (`State`)
+- **Dependencies:** `Icons/Pasture Movement`, `Data Display/Chip`, `Icons/Area`, `Icons/Cow`, `Data Display/Progress Bar`, `Icons/Lock`, `Actions/Text Link`
+
+#### Data Display/Inventory Card/Default
+
+**Purpose and usage:** Stock item with facts and a donut chart.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3704](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3704), formerly `Data Display / Inventory Card`
+- **Variants:** none
+- **Properties:**
+  - `Name` (text), default `Silage`
+  - `Fact 1 label` (text), default `Total Quantity`
+  - `Fact 1 value` (text), default `100 kg`
+  - `Fact 2 label` (text), default `Last Purchased`
+  - `Fact 2 value` (text), default `11 Jan, 2025`
+  - `Fact 3 label` (text), default `Purchased by`
+  - `Fact 3 value` (text), default `John Doe`
+- **States:** default only
+- **Dependencies:** `Icons/Edit`, `Icons/Delete`, `Actions/Text Link`, `Data Display/Chart/Donut`
+
+#### Data Display/Import Status Card
+
+**Purpose and usage:** Result groups after an import.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3782](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3782), formerly `Data Display / Import Status Card`
+- **Variants:** `Status` = Ready, Duplicate, Failed; `Selected` = No, Yes
+- **Properties:**
+  - `Count` (text), default `24`
+  - `Description` (text), default `Short explanation of this group.`
+- **States:** Ready, Duplicate, Failed (`Status`); No, Yes (`Selected`)
+- **Dependencies:** none
+
+#### Data Display/Set-up Step Card
+
+**Purpose and usage:** Onboarding step for ranch, pastures and cattle.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48938:3852](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3852), formerly `Data Display / Set-up Step Card`
+- **Variants:** `Status` = Completed, In Progress, Not Started
+- **Properties:**
+  - `Step` (text), default `STEP 01`
+  - `Icon` (icon or component swap), default `Icons/Ranch Management`
+  - `Title` (text), default `Step title`
+  - `Description` (text), default `What this step sets up and why it matters.`
+  - `Summary` (text), default `Ranch Added`
+- **States:** Completed, In Progress, Not Started (`Status`)
+- **Dependencies:** `Icons/Ranch Management`, `Data Display/Tag`, `Actions/Button`
+
+#### Data Display/Progress Bar
+
+**Purpose and usage:** Capacity bar. Orange marks a location close to its limit.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48936:3678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3678), formerly `Data Display / Progress Bar`
+- **Variants:** `Tone` = Primary, Warning
+- **Properties:**
+  - `Current` (text), default `56 animals`
+  - `Capacity` (text), default `100 capacity`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/History Row
+
+**Purpose and usage:** Accordion row on History and animal detail pages.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3533](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3533), formerly `Data Display / History Row`
+- **Variants:** `Expanded` = No, Yes
+- **Properties:**
+  - `Day` (text), default `12`
+  - `Month` (text), default `Aug`
+  - `Title` (text), default `Entry title`
+  - `Meta` (text), default `Entry meta`
+- **States:** No, Yes (`Expanded`)
+- **Dependencies:** `Icons/Down Caret`, `Icons/Up Caret`, `Data Display/Detail Item/Default`
+
+#### Data Display/Widget/Default
+
+**Purpose and usage:** Dashboard container. Swap Item 1 to 3 for any widget item, or hide them.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:5285](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5285), formerly `Data Display / Widget`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Widget title`
+  - `Show help` (true/false), default `true`
+  - `Show item 1` (true/false), default `true`
+  - `Item 1` (icon or component swap), default `Data Display/Widget/Pasture Alert Item`
+  - `Show item 2` (true/false), default `true`
+  - `Item 2` (icon or component swap), default `Data Display/Widget/Pasture Alert Item`
+  - `Show item 3` (true/false), default `false`
+  - `Item 3` (icon or component swap), default `Data Display/Widget/Pasture Alert Item`
+- **States:** default only
+- **Dependencies:** `Icons/Help`, `Actions/Text Link`, `Data Display/Widget/Pasture Alert Item`, `Icons/Warning`, `Icons/Arrow Down`
+
+#### Data Display/Widget/Calving Item
+
+**Purpose and usage:** Cow ready for calving, coloured by priority.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:4987](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-4987), formerly `Data Display / Calving Item`
+- **Variants:** `Priority` = Low, Medium
+- **Properties:**
+  - `Ear tag` (text), default `Ear-7546798`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`, `Icons/Right Caret`, `Data Display/Fact Chip`, `Icons/Breeding`, `Icons/Calendar`
+
+#### Data Display/Widget/Pasture Alert Item
+
+**Purpose and usage:** Grazing days and forage left. Orange is a warning, red needs action.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:5030](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5030), formerly `Data Display / Pasture Alert Item`
+- **Variants:** `Level` = Warning, Urgent
+- **Properties:**
+  - `Name` (text), default `Prairie Pasture`
+  - `Animals` (text), default `50 Animals`
+  - `Value` (text), default `2,500 lbs`
+  - `Value label` (text), default `Forage Available`
+  - `Show trend` (true/false), default `true`
+  - `Trend` (text), default `5% less than yesterday`
+- **States:** Warning, Urgent (`Level`)
+- **Dependencies:** `Icons/Warning`, `Icons/Arrow Down`
+
+#### Data Display/Widget/Animal Alert Item
+
+**Purpose and usage:** Animal to keep an eye on.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:5035](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5035), formerly `Data Display / Animal Alert Item`
+- **Variants:** none
+- **Properties:**
+  - `Ear tag` (text), default `Ear-76546`
+  - `Note` (text), default `Calving performed 1 day ago.`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`
+
+#### Data Display/Widget/Task Item
+
+**Purpose and usage:** Upcoming task with activity, time and animals.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:5048](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5048), formerly `Data Display / Task Item`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Breed`
+  - `Assignee` (text), default `Assigned to Ranch Owner`
+  - `Activity icon` (icon or component swap), default `Icons/Breeding`
+  - `Activity` (text), default `Breeding`
+- **States:** default only
+- **Dependencies:** `Icons/Task`, `Icons/Breeding`, `Data Display/Fact Chip`, `Icons/Calendar`, `Icons/Clock`, `Data Display/Chip`, `Icons/Tag Filled`
+
+#### Data Display/Widget/Activity Alert Item
+
+**Purpose and usage:** Recommended activity with ignore and perform actions.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:5119](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5119), formerly `Data Display / Activity Alert Item`
+- **Variants:** none
+- **Properties:**
+  - `Ear tag` (text), default `Ear-76546`
+  - `Activity icon` (icon or component swap), default `Icons/Pregnancy Check`
+  - `Activity` (text), default `Pregnancy Check`
+  - `Description` (text), default `Alert detail`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`, `Icons/Pregnancy Check`, `Data Display/Fact Chip`, `Icons/Breeding`, `Actions/Button`
+
+#### Data Display/Widget/Worker Item
+
+**Purpose and usage:** Worker with their last activity.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48940:5175](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5175), formerly `Data Display / Worker Item`
+- **Variants:** none
+- **Properties:**
+  - `Initials` (text), default `JD`
+  - `Name` (text), default `John Doe`
+  - `Last seen` (text), default `Active 2d ago`
+  - `Last activity` (text), default `Last Activity | Weight Measurement | 2d ago`
+- **States:** default only
+- **Dependencies:** `Data Display/Chip`, `Icons/Tag Filled`
+
+#### Data Display/Chart/Bar
+
+**Purpose and usage:** Income and expenses by month. Resize the bars to match the data.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3538](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3538), formerly `Data Display / Bar Chart`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Chart title`
+  - `Series 1` (text), default `Income`
+  - `Series 2` (text), default `Expenses`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Chart/Line
+
+**Purpose and usage:** Rainfall trend with a threshold. Values above it turn red.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3582](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3582), formerly `Data Display / Line Chart`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Weekly Average`
+  - `Value` (text), default `5.6 mm / day`
+  - `Period` (text), default `Daily`
+  - `Location` (text), default `All Locations`
+- **States:** default only
+- **Dependencies:** `Icons/Down Caret`
+
+#### Data Display/Chart/Donut
+
+**Purpose and usage:** Share by category. Edit slice angles with the arc handles.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3676](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3676), formerly `Data Display / Donut Chart`
+- **Variants:** none
+- **Properties:**
+  - `Item 1` (text), default `Building A | 30 Kg`
+  - `Item 2` (text), default `Building B | 20 Kg`
+  - `Item 3` (text), default `Building C | 17 Kg`
+  - `Item 4` (text), default `Building D | 14 Kg`
+  - `Item 5` (text), default `Building E | 38 Kg`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Calendar/Day
+
+**Purpose and usage:** One day in the month view. Today has a green date.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3789](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3789), formerly `Data Display / Calendar Day`
+- **Variants:** `Today` = No, Yes
+- **Properties:**
+  - `Day` (text), default `12`
+  - `Show event 1` (true/false), default `true`
+  - `Show event 2` (true/false), default `true`
+  - `More label` (text), default `3 more`
+  - `Show more` (true/false), default `true`
+- **States:** No, Yes (`Today`)
+- **Dependencies:** `Data Display/Calendar/Event`
+
+#### Data Display/Calendar/Event
+
+**Purpose and usage:** Event bar on the calendar.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3766](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3766), formerly `Data Display / Calendar Event`
+- **Variants:** `Type` = Orange, Green, Blue, Cancelled, Pending
+- **Properties:**
+  - `Label` (text), default `Event name`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Chat/Bubble
+
+**Purpose and usage:** Message in the assistant chat.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3794](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3794), formerly `Data Display / Chat Bubble`
+- **Variants:** none
+- **Properties:**
+  - `Message` (text), default `Message text`
+- **States:** default only
+- **Dependencies:** none
+
+#### Data Display/Chat/Input
+
+**Purpose and usage:** Message box with microphone and send.
+
+- **Category:** Data Display
+- **Figma section:** E. Data Display
+- **Figma node:** [48937:3801](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3801), formerly `Data Display / Chat Input`
+- **Variants:** none
+- **Properties:**
+  - `Placeholder` (text), default `Type your message`
+- **States:** default only
+- **Dependencies:** `Icons/Microphone`, `Actions/Icon Button`, `Icons/Send`
+
+### Feedback
+
+#### Feedback/Modal
+
+**Purpose and usage:** Dialogs found in the product. Place on Feedback/Backdrop/Default. Confirm is for yes or no questions, Form holds fields, Import warns about duplicates.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3537](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3537), formerly `Feedback / Modal`
+- **Variants:** `Type` = Confirm, Success, Loading, Import, Form
+- **Properties:**
+  - `File name` (text), default `File02.xls`
+  - `File size` (text), default `245 KB`
+  - `Status` (text), default `Importing...`
+- **States:** default only
+- **Dependencies:** `Actions/Button`, `States/Spinner/Default`, `Feedback/Inline Alert/Default`, `Forms/Input/Text`, `Forms/Dropdown`, `Icons/Down Chevron`
+
+#### Feedback/Backdrop/Default
+
+**Purpose and usage:** Dimmed layer behind modals and drawers.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3542](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3542), formerly `Feedback / Backdrop`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
+
+#### Feedback/Filter Drawer/Default
+
+**Purpose and usage:** Right-hand panel with filters.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3548](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3548), formerly `Feedback / Filter Drawer`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Filters`
+- **States:** default only
+- **Dependencies:** `Icons/Close`, `Forms/Dropdown`, `Icons/Down Chevron`, `Forms/Section Label/Default`, `Forms/Range Slider/Default`, `Actions/Text Link`, `Actions/Button`
+
+#### Feedback/Notification Panel/Default
+
+**Purpose and usage:** Opens from the bell in the header.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3650](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3650), formerly `Feedback / Notification Panel`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Notifications`
+  - `Today label` (text), default `Today`
+  - `Earlier label` (text), default `Earlier`
+- **States:** default only
+- **Dependencies:** `Feedback/Notification Panel/Item`, `Icons/Bell`, `Data Display/Chip`, `Icons/Tag Filled`
+
+#### Feedback/Notification Panel/Item
+
+**Purpose and usage:** Unread items are tinted, read items are white.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3645](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3645), formerly `Feedback / Notification Item`
+- **Variants:** `State` = Unread, Read
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/Bell`
+  - `Title` (text), default `Notification title`
+  - `Show ear tag` (true/false), default `true`
+  - `Time` (text), default `2h ago`
+  - `Message` (text), default `What happened and which animal or task it concerns.`
+- **States:** Unread, Read (`State`)
+- **Dependencies:** `Icons/Bell`, `Data Display/Chip`, `Icons/Tag Filled`
+
+#### Feedback/Inline Alert/Default
+
+**Purpose and usage:** Warning strip inside dialogs.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3420](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3420), formerly `Feedback / Inline Alert`
+- **Variants:** none
+- **Properties:**
+  - `Message` (text), default `04 duplicate records have also been found.`
+- **States:** default only
+- **Dependencies:** none
+
+#### Feedback/Tooltip/Default
+
+**Purpose and usage:** Green tooltip with a pointer.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3744](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3744), formerly `Feedback / Tooltip`
+- **Variants:** none
+- **Properties:**
+  - `Text` (text), default `Tooltip text`
+- **States:** default only
+- **Dependencies:** none
+
+#### Feedback/Trial Banner/Default
+
+**Purpose and usage:** Plan notice at the top of the app.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3754](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3754), formerly `Feedback / Trial Banner`
+- **Variants:** none
+- **Properties:**
+  - `Message` (text), default `Your trial ends in 7 days.`
+  - `Show close` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** `Icons/Close`
+
+#### Feedback/Recommendation Popover/Default
+
+**Purpose and usage:** Suggested next step with two actions.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [48938:3764](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3764), formerly `Feedback / Recommendation Popover`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Recommendation title`
+  - `Body` (text), default `Why this is suggested and what will happen.`
+- **States:** default only
+- **Dependencies:** `Actions/Button`
+
+### States
+
+#### States/Spinner/Default
+
+**Purpose and usage:** Loading indicator used while importing.
+
+- **Category:** States
+- **Figma section:** G. UI States
+- **Figma node:** [48938:3427](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3427), formerly `States / Spinner`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
+
+#### States/Empty State/Default
+
+**Purpose and usage:** Shown when a list has no records.
+
+- **Category:** States
+- **Figma section:** G. UI States
+- **Figma node:** [48938:3857](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3857), formerly `States / Empty State`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `No Records Available`
+  - `Description` (text), default `Explain why the list is empty and what to do next.`
+- **States:** default only
+- **Dependencies:** none
+
+#### States/Locked State/Default
+
+**Purpose and usage:** Covers a page that the current plan does not include. Place it over the blurred content.
+
+- **Category:** States
+- **Figma section:** G. UI States
+- **Figma node:** [48938:4007](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-4007), formerly `States / Locked State`
+- **Variants:** none
+- **Properties:**
+  - `Message` (text), default `You don't have access to this feature in your current subscription tier. Upgrade to use it in Cattlytics.`
+- **States:** default only
+- **Dependencies:** `Actions/Button`
+
+### Icons
+
+All icons are in section A. Foundations. Every icon is a single component with no variants. Swap one in through the `Icon` property of a component.
+
+| Icon | Node |
+|---|---|
+| `Icons/Activities` | [48926:191437](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191437) |
+| `Icons/Add Group` | [48926:191445](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191445) |
+| `Icons/Add Structure` | [48926:191441](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191441) |
+| `Icons/Age` | [48926:191449](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191449) |
+| `Icons/Alarm` | [48926:191690](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191690) |
+| `Icons/All Cattle` | [48926:191453](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191453) |
+| `Icons/Area` | [48926:191457](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191457) |
+| `Icons/Arrow Down` | [48926:191936](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191936) |
+| `Icons/Back` | [48926:191461](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191461) |
+| `Icons/Bell` | [48927:2797](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2797) |
+| `Icons/Bell Filled` | [48927:2801](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2801) |
+| `Icons/Breeding` | [48926:191465](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191465) |
+| `Icons/Breeding Soundness Exam` | [48926:191339](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191339) |
+| `Icons/Building` | [48926:191469](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191469) |
+| `Icons/Bull` | [48926:191473](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191473) |
+| `Icons/Calendar` | [48926:191477](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191477) |
+| `Icons/Calving` | [48926:191481](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191481) |
+| `Icons/Camera` | [48926:191492](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191492) |
+| `Icons/Cards` | [48927:2827](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2827) |
+| `Icons/Caret Small` | [48926:191911](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191911) |
+| `Icons/Castration` | [48926:191496](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191496) |
+| `Icons/Change` | [48926:191503](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191503) |
+| `Icons/Chart Pie` | [48927:2819](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2819) |
+| `Icons/Clock` | [48926:191355](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191355) |
+| `Icons/Close` | [48926:191507](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191507) |
+| `Icons/Collapse` | [48927:2811](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2811) |
+| `Icons/Contact Us` | [48926:191361](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191361) |
+| `Icons/Cow` | [48926:191512](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191512) |
+| `Icons/Dashboard` | [48926:191517](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191517) |
+| `Icons/Dead Animal` | [48926:191365](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191365) |
+| `Icons/Delete` | [48926:191521](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191521) |
+| `Icons/Down Caret` | [48926:191525](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191525) |
+| `Icons/Down Chevron` | [48926:191530](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191530) |
+| `Icons/Download` | [48926:191534](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191534) |
+| `Icons/Draw` | [48926:191538](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191538) |
+| `Icons/Eartag Reader` | [48926:191542](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191542) |
+| `Icons/Edit` | [48926:191546](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191546) |
+| `Icons/Edit Line` | [48926:191668](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191668) |
+| `Icons/Email` | [48926:191552](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191552) |
+| `Icons/Excel` | [48926:191556](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191556) |
+| `Icons/Expand` | [48926:191560](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191560) |
+| `Icons/Expense` | [48926:191564](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191564) |
+| `Icons/Expense Management` | [48926:191568](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191568) |
+| `Icons/Eye Closed` | [48926:191572](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191572) |
+| `Icons/Eye Open` | [48926:191576](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191576) |
+| `Icons/Facebook` | [48926:191682](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191682) |
+| `Icons/Feed Lot` | [48926:191580](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191580) |
+| `Icons/Feeder Heifer` | [48926:191584](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191584) |
+| `Icons/Feeding Shed` | [48926:191590](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191590) |
+| `Icons/Filter` | [48926:191594](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191594) |
+| `Icons/Filter Applied` | [48926:191598](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191598) |
+| `Icons/Finance Management` | [48926:191603](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191603) |
+| `Icons/Gallery Library` | [48926:191607](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191607) |
+| `Icons/Gate` | [48926:191611](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191611) |
+| `Icons/Help` | [48926:191923](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191923) |
+| `Icons/History` | [48926:191370](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191370) |
+| `Icons/Image` | [48926:191615](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191615) |
+| `Icons/Income` | [48926:191619](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191619) |
+| `Icons/Ineligible` | [48926:191623](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191623) |
+| `Icons/Info` | [48926:191627](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191627) |
+| `Icons/Instagram` | [48926:191686](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191686) |
+| `Icons/Inventory` | [48926:191631](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191631) |
+| `Icons/Key` | [48926:191674](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191674) |
+| `Icons/Knowledge Base` | [48926:191374](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191374) |
+| `Icons/Left Caret` | [48926:191635](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191635) |
+| `Icons/List` | [48927:2831](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2831) |
+| `Icons/Loading` | [48926:191639](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191639) |
+| `Icons/Lock` | [48926:191378](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191378) |
+| `Icons/Logout` | [48926:191382](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191382) |
+| `Icons/Mating` | [48926:191643](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191643) |
+| `Icons/Menu` | [48926:191647](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191647) |
+| `Icons/Microphone` | [48926:191919](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191919) |
+| `Icons/Minus` | [48926:191651](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191651) |
+| `Icons/More` | [48926:191656](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191656) |
+| `Icons/Move` | [48926:191664](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191664) |
+| `Icons/New Treatment` | [48926:191694](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191694) |
+| `Icons/Notification Option` | [48926:191698](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191698) |
+| `Icons/Observation` | [48926:191705](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191705) |
+| `Icons/Observation Activity` | [48926:191712](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191712) |
+| `Icons/PDF` | [48926:191745](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191745) |
+| `Icons/Password` | [48926:191718](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191718) |
+| `Icons/Pasture Maintenance` | [48926:191723](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191723) |
+| `Icons/Pasture Movement` | [48926:191727](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191727) |
+| `Icons/Pens` | [48926:191749](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191749) |
+| `Icons/Plus` | [48926:191754](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191754) |
+| `Icons/Preference` | [48926:191760](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191760) |
+| `Icons/Pregnancy Check` | [48926:191764](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191764) |
+| `Icons/Pregnant Cows` | [48926:191768](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191768) |
+| `Icons/Promote Bull` | [48926:191386](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191386) |
+| `Icons/Promote Cow` | [48926:191391](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191391) |
+| `Icons/Rainfall` | [48926:191772](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191772) |
+| `Icons/Ranch Management` | [48926:191395](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191395) |
+| `Icons/Ration` | [48926:191776](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191776) |
+| `Icons/Record Heat` | [48926:191780](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191780) |
+| `Icons/Record Milking` | [48926:191399](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191399) |
+| `Icons/Reference Animals` | [48926:191784](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191784) |
+| `Icons/Replacement Heifer` | [48926:191792](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191792) |
+| `Icons/Report` | [48926:191403](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191403) |
+| `Icons/Right Caret` | [48926:191796](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191796) |
+| `Icons/Sale` | [48926:191800](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191800) |
+| `Icons/Save` | [48926:191804](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191804) |
+| `Icons/Search` | [48926:191808](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191808) |
+| `Icons/Semen Collection` | [48926:191812](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191812) |
+| `Icons/Send` | [48926:191941](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191941) |
+| `Icons/Set to Reference` | [48926:191414](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191414) |
+| `Icons/Settings` | [48926:191816](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191816) |
+| `Icons/Sort` | [48931:2797](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2797) |
+| `Icons/Sort Ascending` | [48927:2835](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2835) |
+| `Icons/Steer` | [48926:191820](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191820) |
+| `Icons/Subscription` | [48926:191824](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191824) |
+| `Icons/Table` | [48927:2815](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2815) |
+| `Icons/Tag` | [48926:191828](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191828) |
+| `Icons/Tag Filled` | [48926:191832](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191832) |
+| `Icons/Task` | [48926:191836](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191836) |
+| `Icons/Terms of Use` | [48926:191840](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191840) |
+| `Icons/Tick` | [48926:191844](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191844) |
+| `Icons/Transfer` | [48926:191848](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191848) |
+| `Icons/Unlock` | [48926:191852](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191852) |
+| `Icons/Up Caret` | [48926:191856](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191856) |
+| `Icons/Upload` | [48926:191419](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191419) |
+| `Icons/User` | [48926:191860](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191860) |
+| `Icons/User Management` | [48926:191423](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191423) |
+| `Icons/Warning` | [48926:191930](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191930) |
+| `Icons/Weaning` | [48926:191864](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191864) |
+| `Icons/Weight Measurement` | [48926:191868](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191868) |
+| `Icons/Yearling` | [48926:191431](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191431) |
+| `Icons/Youtube` | [48926:191678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191678) |
+
+## Styles
+
+Use these existing styles. Don't add new ones.
+
+### Colours
+
+| Style | Values |
+|---|---|
+| `Primary/primary-*` | 900 `#0E5736`, 800 `#14774A`, 700 `#188856`, 600 `#1F9A63`, 500 `#25A96D`, 400 `#4DB682`, 300 `#6EC297`, 200 `#99D3B4`, 100 `#C1E4D1`, 50 `#E5F4EC` |
+| `Secondary/secondary-*` | 900 `#EF7424`, 800 `#F1902C`, 700 `#F2A02F`, 600 `#F4B133`, 500 `#F5BE38`, 400 `#F7C744`, 300 `#F8D25F`, 200 `#FADE8B`, 100 `#FCEBB8`, 50 `#FEF7E3` |
+| `Tertiary/tertiary-*` | 900 `#443DC3`, 800 `#4561E4`, 700 `#4474F7`, 600 `#4287FF`, 500 `#3D97FF`, 400 `#4CA7FF`, 300 `#69B8FF`, 200 `#95CCFF`, 100 `#BFDFFF`, 50 `#E4F3FF` |
+| `Black/black-*` | 900 `#1B1C1E`, 800 `#3B3C3F`, 700 `#5A5B5D`, 600 `#6E6F71`, 500 `#96979A`, 400 `#B6B7B9`, 300 `#D9DADD`, 200 `#E9EAED`, 100 `#F2F3F6`, 50 `#F8F9FC` |
+| `white` | `#FFFFFF` |
+
+Some product colours have no style, such as the page tint `#EFF4FA`, destructive red `#EF2424` and field error `#FF4D4F`. The full list is in section A of the Figma page. Use the values as they are.
+
+### Typography
+
+The typeface is Rubik. Sizes are font size/line height in pixels.
+
+| Style | Weight | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| `h/h1` to `h/h5` | Regular | 30/40 | 24/40 | 20/32 | 17/32 | 16/24 |
+| `h-med/h1-med` to `h-med/h5-med` | Medium | 30/40 | 24/32 | 20/32 | 17/24 | 16/24 |
+| `p/p1` to `p/p5` | Regular | 15/32 | 14/32 | 13/24 | 12/24 | 11/24 |
+| `p-med/p1-med` to `p-med/p5-med` | Medium | 15/32 | 14/32 | 13/24 | 12/24 | 11/24 |
+
+Spacing, radii, borders and shadows have no Figma styles. Section A of the Figma page lists the values used in the product.
+
+## Known gaps
+
+These are not in the library. Don't invent them. Ask before designing one.
+
+- Open profile menu for the web header
+- Expanded, focused and results views for search
+- Toast or snackbar
+- Hover and loading states for `Actions/Button`
+- Hover, disabled and nested states for `Navigation/Sidebar/Item`
+- Disabled and error states for checkbox, radio and toggle
+- Calendar event popover, which exists in the product screens but hasn't been added to the library
+- Mobile-only components
+
+## Property names to watch
+
+These differ between components. They were left as they are, so that existing instances keep working.
+
+- `Navigation/Page Header` has both a variant and a text property called `Title`. The variant key is `Title`, and the text key has a suffix.
+- Expanded and collapsed is `State` on `Navigation/Sidebar`, `Layout` on `Navigation/Sidebar/Item` and `Expanded` on `Data Display/History Row`.
+- The chosen option is `Selected`, `Checked`, `On`, `State=Selected`, `State=Active` or `State=Current`, depending on the component.
+- `Data Display/Tag` has fixed text for each type and no text property.
