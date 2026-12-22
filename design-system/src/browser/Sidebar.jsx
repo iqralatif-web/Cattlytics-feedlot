@@ -1,0 +1,179 @@
+import { useContext, useEffect, useRef, useState } from 'react';
+import { CATEGORIES, componentsIn, matchesName, slug } from './library.js';
+import { Icon, LibraryContext, Logo } from './Figma.jsx';
+
+const CATEGORY_ICONS = {
+  Foundations: 'Draw',
+  Navigation: 'Menu',
+  Actions: 'Plus',
+  Forms: 'Edit Line',
+  'Data Display': 'Table',
+  Feedback: 'Bell',
+  States: 'Loading',
+  Icons: 'Image',
+};
+
+function IconRail({ category }) {
+  const { items } = useContext(LibraryContext);
+  const [tip, setTip] = useState(null);
+  const show = (c) => (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    setTip({ c, top: box.bottom + 8, left: Math.max(72, box.left + box.width / 2) });
+  };
+  return (
+    <div className="rail" role="navigation" aria-label="Categories">
+      {['', ...CATEGORIES].map((c) => (
+        <a
+          key={c}
+          href={'#' + (c ? slug(c) : 'all')}
+          aria-label={c || 'All Components'}
+          aria-current={c === category ? 'page' : undefined}
+          onMouseEnter={show(c)}
+          onMouseLeave={() => setTip(null)}
+          onFocus={show(c)}
+          onBlur={() => setTip(null)}
+        >
+          <Icon name={c ? CATEGORY_ICONS[c] : 'Grid View'} />
+        </a>
+      ))}
+      {tip && (
+        <div id="tip" role="tooltip" style={{ top: tip.top, left: tip.left }}>
+          {tip.c || 'All Components'}
+          <b>{componentsIn(items, tip.c).length}</b>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Highlight({ text, term }) {
+  const i = term ? text.toLowerCase().indexOf(term.toLowerCase()) : -1;
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark>{text.slice(i, i + term.length)}</mark>
+      {text.slice(i + term.length)}
+    </>
+  );
+}
+
+function Toggle({ open, label, onClick }) {
+  return (
+    <button className="tg" aria-expanded={open} aria-label={`${open ? 'Collapse' : 'Expand'} ${label}`} onClick={onClick}>
+      <Icon name="Down Caret" />
+    </button>
+  );
+}
+
+function Tree({ route, filter, open, onToggle, onNavigate }) {
+  const { items } = useContext(LibraryContext);
+  const nav = useRef(null);
+  const term = filter.trim();
+  const isOpen = (key) => !!term || open.has(key);
+
+  useEffect(() => {
+    nav.current.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }, [route.category, route.item]);
+
+  const link = (item, label) => (
+    <a key={item.id} className="lk" href={'#' + item.id} title={item.name} aria-current={route.item === item ? 'page' : undefined}>
+      <Highlight text={label} term={term} />
+    </a>
+  );
+
+  // Second level of the Figma name, such as Table in Data Display/Table/Row.
+  const families = (category, shown) => {
+    const groups = new Map();
+    for (const o of shown) {
+      const family = o.name.split('/')[1];
+      groups.set(family, [...(groups.get(family) || []), o]);
+    }
+    return [...groups].map(([family, members]) => {
+      const key = `${category}/${family}`;
+      const total = items.filter((o) => o.name === key || o.name.startsWith(key + '/')).length;
+      if (total === 1) return link(members[0], members[0].name.split('/').slice(1).join('/'));
+      const parent = members.find((o) => o.name === key);
+      return (
+        <div key={key}>
+          <div className="fam">
+            {parent ? (
+              link(parent, family)
+            ) : (
+              <button className="lk" onClick={() => onToggle(key)}>
+                <Highlight text={family} term={term} />
+              </button>
+            )}
+            <Toggle open={isOpen(key)} label={family} onClick={() => onToggle(key)} />
+          </div>
+          {isOpen(key) && (
+            <div className="kids">{members.filter((o) => o !== parent).map((o) => link(o, o.name.split('/').slice(2).join('/')))}</div>
+          )}
+        </div>
+      );
+    });
+  };
+
+  const sections = CATEGORIES.map((category) => {
+    const shown = items.filter((o) => o.category === category && (!term || matchesName(o, term)));
+    if (!shown.length) return null;
+    const components = shown.filter((o) => !o.ref);
+    const references = shown.filter((o) => o.ref);
+    return (
+      <div key={category}>
+        <div className="cat">
+          <a href={'#' + slug(category)} aria-current={route.category === category && !route.item ? 'page' : undefined}>
+            {category}
+            <span className="n">{components.length || ''}</span>
+          </a>
+          <Toggle open={isOpen(category)} label={category} onClick={() => onToggle(category)} />
+        </div>
+        {isOpen(category) && (
+          <div className="kids">
+            {category === 'Icons' ? components.map((o) => link(o, o.name.slice('Icons/'.length))) : families(category, components)}
+            {references.length > 0 && <div className="sub">References</div>}
+            {references.map((o) => link(o, o.name))}
+          </div>
+        )}
+      </div>
+    );
+  }).filter(Boolean);
+
+  return (
+    <nav id="tree" ref={nav} aria-label="Components" onClick={(e) => e.target.closest('a') && onNavigate()}>
+      {sections.length ? sections : <p className="none">Nothing matches “{filter}”.</p>}
+    </nav>
+  );
+}
+
+export function Sidebar({ route, filter, onFilter, filterRef, ...tree }) {
+  const { items } = useContext(LibraryContext);
+  return (
+    <aside id="side" aria-label="Design system navigation">
+      <div className="top">
+        <a className="brand" href="#all" aria-label="Cattlytics Design System, all components">
+          <Logo />
+          <b>Design System</b>
+        </a>
+        <IconRail category={route.category} />
+        <a className="all" href="#all" aria-current={route.category ? undefined : 'page'}>
+          All Components <span className="n">{componentsIn(items, '').length}</span>
+        </a>
+        <label className="field">
+          <Icon name="Search" />
+          <input
+            id="filter"
+            ref={filterRef}
+            type="search"
+            placeholder="Filter..."
+            aria-label="Filter the component list"
+            autoComplete="off"
+            value={filter}
+            onChange={(e) => onFilter(e.target.value)}
+          />
+        </label>
+      </div>
+      <Tree route={route} filter={filter} {...tree} />
+    </aside>
+  );
+}
