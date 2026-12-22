@@ -20,7 +20,24 @@ async function copyText(text) {
   }
 }
 
-function CopyPrompt({ item, text }) {
+// The icon as drawn in the preview, as a file of its own: Figma's colour, and ids that differ from other icons'.
+function iconSvg(drawn) {
+  const color = getComputedStyle(drawn).color.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('');
+  const svg = drawn.cloneNode(true);
+  svg.removeAttribute('aria-hidden');
+  // A few icons reach just past 24px, so the file grows with them like Figma's own export.
+  const { x, y, width, height } = drawn.getBBox();
+  const [w, h] = [x + width, y + height].map((end) => Math.max(24, Math.ceil(end - 0.01)));
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', h);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const prefix = drawn.querySelector('[id]')?.id.replace(/-\d+$/, '');
+  const code = new XMLSerializer().serializeToString(svg).replaceAll('currentColor', '#' + color.toUpperCase());
+  return prefix ? code.replaceAll(prefix, location.hash.slice(1)) : code;
+}
+
+// `text` can be a function, for code that is read only when it is copied.
+function CopyButton({ item, what, text }) {
   const [state, setState] = useState('');
   useEffect(() => {
     if (!state) return;
@@ -28,13 +45,12 @@ function CopyPrompt({ item, text }) {
     return () => clearTimeout(timer);
   }, [state]);
   return (
-    <div className="code">
-      <code id="snip">{text}</code>
-      <button className="copy" aria-label={`Copy prompt for ${item.name}`} onClick={async () => setState((await copyText(text)) ? 'Copied' : 'Copy failed')}>
-        {state || 'Copy prompt'}
+    <>
+      <button className="copy" aria-label={`Copy ${what} for ${item.name}`} onClick={async () => setState((await copyText(typeof text === 'function' ? text() : text)) ? 'Copied' : 'Copy failed')}>
+        {state || `Copy ${what}`}
       </button>
       <span className="sr" role="status">{state}</span>
-    </div>
+    </>
   );
 }
 
@@ -142,9 +158,15 @@ export function DetailPage({ item }) {
           <div>
             <Live key={variant.node} item={item} variant={variant} scale={scale} />
           </div>
+          {item.category === 'Icons' && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'))} />}
         </div>
       </div>
-      {!item.ref && <CopyPrompt key={variant.node} item={item} text={promptFor(item, variant, source)} />}
+      {!item.ref && (
+        <div className="code" key={variant.node}>
+          <code id="snip">{promptFor(item, variant, source)}</code>
+          <CopyButton item={item} what="prompt" text={promptFor(item, variant, source)} />
+        </div>
+      )}
 
       {variants.length > 1 && (
         <>

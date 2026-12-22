@@ -97,7 +97,8 @@ h2+.grid,h2+.icons{margin-top:0}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mute);border:0;padding:0;margin:0}
 .ctl .seg{flex-wrap:wrap;flex:0 1 auto}.ctl .seg button{font-size:14px;min-height:36px;padding:0 12px}
 .zoom{margin-left:auto}
-.stage{background:#F6F9FC;overflow:auto;max-height:76vh;padding:48px 32px;display:flex}
+.stage{background:#F6F9FC;overflow:auto;max-height:76vh;padding:48px 32px;display:flex;position:relative}
+.stage .copy{position:absolute;top:4px;right:12px;margin:0}
 .stage>div{margin:auto;flex:none}
 /* room for a list that opens */
 .stage.roomy{min-height:420px}.stage.roomy>div{margin-top:0}
