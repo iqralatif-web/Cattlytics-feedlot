@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { BuilderFrame, DeleteButton, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
 import { Live } from './Figma.jsx';
 import { SCREEN, snap } from './screen.js';
+import { EditText, TextLayer } from './TextLayer.jsx';
 
 // Templates from before page layouts: their components sit anywhere on the screen.
 export function FreeBuilder({ record, onSave, ...frame }) {
@@ -29,10 +30,10 @@ export function FreeBuilder({ record, onSave, ...frame }) {
     change(record.items.filter((o) => o.key !== key));
     setSelected(null);
   };
-  const place = (component, variant, x, y) => {
+  const place = (component, variant, x, y, extra) => {
     while (record.items.some((o) => o.x === x && o.y === y)) [x, y] = [x + 24, y + 24];
     const key = crypto.randomUUID();
-    change([...record.items, { key, component, variant, ...snap(x, y, byName[component].variants[0].w) }]);
+    change([...record.items, { key, component, variant, ...snap(x, y, byName[component].variants[0].w), ...extra }]);
     setSelected(key);
   };
   // The middle of what is on show, at the given point of the window or at the centre.
@@ -71,8 +72,9 @@ export function FreeBuilder({ record, onSave, ...frame }) {
     <>
       <b>{label(current.item)}</b>
       <VariantSelect item={current.item} shown={current.shown} onChange={(variant) => edit(current.key, { variant })} />
+      {current.item.category !== 'Icons' && <EditText />}
       <button onClick={() => change([...record.items.filter((o) => o.key === current.key), ...record.items.filter((o) => o.key !== current.key)])}>Send to back</button>
-      <button onClick={() => place(current.component, current.shown.name, current.x + 24, current.y + 24)}>Duplicate</button>
+      <button onClick={() => place(current.component, current.shown.name, current.x + 24, current.y + 24, current.texts && { texts: current.texts })}>Duplicate</button>
       <button className="del" onClick={() => drop(current.key)}>Delete</button>
     </>
   );
@@ -103,7 +105,7 @@ export function FreeBuilder({ record, onSave, ...frame }) {
               {pieces.map((o) => (
                 <div
                   key={o.key}
-                  className={'piece' + (o.key === selected ? ' on' : '')}
+                  className={'piece' + (o.shown.w < 200 ? ' small' : '') + (o.key === selected ? ' on' : '')}
                   role="group"
                   tabIndex={0}
                   aria-label={label(o.item)}
@@ -119,9 +121,9 @@ export function FreeBuilder({ record, onSave, ...frame }) {
                   onPointerUp={onPieceUp}
                   onPointerCancel={() => setDrag(null)}
                 >
-                  <div inert>
-                    <Live key={o.shown.node} item={o.item} variant={o.shown} />
-                  </div>
+                  <TextLayer key={o.shown.node} texts={o.texts} selected={o.key === selected} onChange={(texts) => edit(o.key, { texts })}>
+                    <Live item={o.item} variant={o.shown} />
+                  </TextLayer>
                   <DeleteButton name={label(o.item)} onDelete={() => drop(o.key)} />
                 </div>
               ))}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CATEGORIES, closestVariant, componentsIn, indexLibrary, matchesAll, parseVariant, promptFor, resolveRoute } from './library.js';
-import { addBelow, addBeside, cellsOf, merge, movePiece, removeCell, resizeCell, snap, startRows, stepPiece, tidy, withItems } from './screen.js';
+import { addBelow, addBeside, cellsOf, merge, movePiece, removeCell, resizeCell, snap, startRows, stepPiece, textOf, tidy, withItems, withText } from './screen.js';
 
 const library = indexLibrary(JSON.parse(readFileSync(new URL('../../public/library.json', import.meta.url))));
 
@@ -42,6 +42,7 @@ test('own templates: position, saved copies and broken data', () => {
   assert.deepEqual(merge([newer], [a, b]), [newer, b]);
   assert.deepEqual(tidy({ id: 'a', items: [null, { component: 'X', x: 'no', y: 1 }, { key: 'k', component: 'X', variant: 'V', x: 1, y: 2 }] }).items, [{ key: 'k', component: 'X', variant: 'V', x: 1, y: 2 }]);
   assert.deepEqual(tidy(null).items, []);
+  assert.equal(tidy(null).menu, 'Dashboard');
 });
 
 test('page layout: shares of a row, moving and removing', () => {
@@ -76,4 +77,14 @@ test('page layout: shares of a row, moving and removing', () => {
   assert.equal(cellsOf(tidy({ id: 'a' }).rows).length, 1);
   assert.deepEqual(shares(tidy({ id: 'a', rows: [{ cells: [{ f: 1 }, { f: 'x' }] }, null, {}] }).rows), [[0.909, 0.091]]);
   assert.equal(tidy({ id: 'a', items: [{ component: 'X', x: 0, y: 0 }] }).rows, undefined);
+});
+
+test('changed texts are kept, counted apart and put back', () => {
+  let texts = withText([], '192', 1, '250');
+  assert.deepEqual([textOf(texts, '192', 0), textOf(texts, '192', 1)], ['192', '250']);
+  texts = withText(texts, '192', 1, '');
+  assert.equal(textOf(texts, '192', 1), '');
+  const [saved] = tidy({ items: [{ key: 'k', component: 'X', variant: '', x: 1, y: 1, texts: [...texts, null, { from: 1 }] }] }).items;
+  assert.deepEqual(saved.texts, texts);
+  assert.deepEqual(withText(texts, '192', 1, '192'), []);
 });

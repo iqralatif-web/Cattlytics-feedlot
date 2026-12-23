@@ -8,7 +8,10 @@ export function snap(x, y, w) {
 }
 
 const list = (value) => (Array.isArray(value) ? value : []).filter((o) => o && typeof o === 'object');
-const piece = ({ key, component, variant }) => ({ key: String(key ?? crypto.randomUUID()), component, variant: String(variant ?? '') });
+const piece = ({ key, component, variant, texts }) => {
+  const own = list(texts).filter((t) => typeof t.from === 'string' && typeof t.to === 'string').map((t) => ({ from: t.from, at: Number(t.at) || 0, to: t.to.slice(0, MAX_TEXT) }));
+  return { key: String(key ?? crypto.randomUUID()), component, variant: String(variant ?? ''), ...(own.length && { texts: own }) };
+};
 const known = (o) => typeof o.component === 'string';
 
 function tidyRows(rows) {
@@ -24,8 +27,13 @@ function tidyRows(rows) {
 export function tidy(record) {
   const items = list(record?.items).filter((o) => known(o) && Number.isFinite(o.x) && Number.isFinite(o.y)).map((o) => ({ ...piece(o), x: o.x, y: o.y }));
   const rows = tidyRows(record?.rows);
-  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
+  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
 }
+
+// Texts someone changed: { from, at, to }. `from` is the component's own text, `at` counts the same text again.
+export const MAX_TEXT = 300;
+export const textOf = (texts, from, at) => texts.find((t) => t.from === from && t.at === at)?.to ?? from;
+export const withText = (texts, from, at, to) => [...texts.filter((t) => t.from !== from || t.at !== at), ...(to === from ? [] : [{ from, at, to }])];
 
 // The newest copy of each template, newest template first.
 export function merge(...lists) {

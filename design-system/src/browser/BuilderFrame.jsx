@@ -129,11 +129,11 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onDele
   useEffect(() => {
     const onKey = (e) => {
       // Also when the focus is elsewhere, such as in the list right after adding something.
-      if ((e.key === 'Delete' || e.key === 'Backspace') && onDelete && !e.defaultPrevented && !e.target.closest?.('input, select, dialog')) {
+      if ((e.key === 'Delete' || e.key === 'Backspace') && onDelete && !e.defaultPrevented && !e.target.closest?.('input, select, textarea, dialog')) {
         e.preventDefault();
         return onDelete();
       }
-      if (e.key.toLowerCase() !== 'z' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.target.closest?.('input, dialog')) return;
+      if (e.key.toLowerCase() !== 'z' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.target.closest?.('input, textarea, dialog')) return;
       e.preventDefault();
       undo?.();
     };

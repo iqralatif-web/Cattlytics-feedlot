@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Header, IconButton, Icons as I, RanchSwitcher, Sidebar } from '../components';
 import { RANCHES } from '../templates/data.js';
 import '../templates/templates.css';
@@ -7,6 +7,7 @@ import { Icon } from './Figma.jsx';
 import { FreeBuilder } from './FreeBuilder.jsx';
 import { demoFor } from './demos.jsx';
 import { parseVariant } from './library.js';
+import { EditText, TextLayer } from './TextLayer.jsx';
 import { addBelow, addBeside, cellOf, cellsOf, MAX_CELLS, movePiece, removeCell, resizeCell, SCREEN, stepPiece, withItems } from './screen.js';
 
 const PLACED = 'application/x-cattlytics-placed';
@@ -14,7 +15,12 @@ const PLACED = 'application/x-cattlytics-placed';
 export const Builder = (props) => (props.record.rows ? <LayoutBuilder {...props} /> : <FreeBuilder {...props} />);
 
 // The same top bar and side menu as in the screen templates.
-function Shell({ children }) {
+function Shell({ menu, onMenu, children }) {
+  const side = useRef(null);
+  useEffect(() => {
+    const top = side.current.querySelector('[aria-current]')?.offsetTop;
+    if (top > side.current.clientHeight - 100) side.current.scrollTop = top - side.current.clientHeight / 2;
+  }, []);
   return (
     <div className="tpl">
       <div className="tpl-header" inert>
@@ -22,7 +28,7 @@ function Shell({ children }) {
           <div className="tpl-ranches"><RanchSwitcher ranches={RANCHES} current={RANCHES[1]} /><IconButton type="Soft" icon={I.Plus} label="Add Ranch" /></div>
         </Header>
       </div>
-      <div className="tpl-side" inert><Sidebar /></div>
+      <div className="tpl-side" ref={side}><Sidebar active={menu} onSelect={onMenu} state="Expanded" /></div>
       <main className="tpl-main">{children}</main>
     </div>
   );
@@ -53,9 +59,9 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
   const part = piece && byName[piece.component];
   const cell = cellsOf(rows).find((c) => c.key === picked);
 
-  const insert = (to, item, variant = item.variants[0].name, index = Infinity) => {
+  const insert = (to, item, variant = item.variants[0].name, index = Infinity, extra) => {
     const key = crypto.randomUUID();
-    change(withItems(rows, to, (items) => items.toSpliced(index, 0, { key, component: item.name, variant })));
+    change(withItems(rows, to, (items) => items.toSpliced(index, 0, { key, component: item.name, variant, ...extra })));
     setPicked(key);
   };
   const addTo = () => (cell || holder || cellsOf(rows).find((c) => !c.items.length) || cellsOf(rows).at(-1)).key;
@@ -158,9 +164,10 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
     <>
       <b>{label(part)}</b>
       <VariantSelect item={part} shown={variantOf(part, piece.variant)} onChange={(variant) => change(withItems(rows, holder.key, (items) => items.map((o) => (o === piece ? { ...o, variant } : o))))} />
+      {part.category !== 'Icons' && <EditText />}
       <button onClick={() => change(stepPiece(rows, picked, -1))}>Move back</button>
       <button onClick={() => change(stepPiece(rows, picked, 1))}>Move forward</button>
-      <button onClick={() => insert(holder.key, part, piece.variant, holder.items.indexOf(piece) + 1)}>Duplicate</button>
+      <button onClick={() => insert(holder.key, part, piece.variant, holder.items.indexOf(piece) + 1, piece.texts && { texts: piece.texts })}>Duplicate</button>
       <button className="del" onClick={() => dropPiece(picked)}>Delete</button>
     </>
   );
@@ -171,7 +178,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
         <div ref={area}>
           <div className="board" style={{ width: SCREEN.w * scale, height: height * scale }}>
             <div ref={screen} style={{ width: SCREEN.w, transform: `scale(${scale})`, '--px': `${1 / scale}px` }}>
-              <Shell>
+              <Shell menu={record.menu} onMenu={(menu) => menu !== record.menu && save({ menu })}>
                 {rows.map((row, r) => (
                   <div key={row.key} className="lay-row" style={{ '--h': row.h && `${row.h}px` }}>
                     {row.cells.map((c, i) => (
@@ -201,7 +208,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                           return (
                             <div
                               key={o.key}
-                              className={'placed' + (o.key === picked ? ' on' : '') + (target?.cell === c.key && target.index === at ? ' before' : '')}
+                              className={'placed' + (!wide && shown.w < 200 && !item.line ? ' small' : '') + (o.key === picked ? ' on' : '') + (target?.cell === c.key && target.index === at ? ' before' : '')}
                               style={wide ? { width: '100%' } : { width: shown.w, flexGrow: item.line ? 1 : 0 }}
                               role="group"
                               tabIndex={0}
@@ -218,9 +225,9 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                               }}
                               onDragEnd={() => setTarget(null)}
                             >
-                              <div inert>
-                                <Fragment key={shown.node}>{(item.render || demoFor(item).render)(parseVariant(shown.name))}</Fragment>
-                              </div>
+                              <TextLayer key={shown.node} texts={o.texts} selected={o.key === picked} onChange={(texts) => change(withItems(rows, c.key, (items) => items.map((i) => (i === o ? { ...o, texts } : i))))}>
+                                {(item.render || demoFor(item).render)(parseVariant(shown.name))}
+                              </TextLayer>
                               <DeleteButton name={label(item)} onDelete={() => dropPiece(o.key)} />
                             </div>
                           );
