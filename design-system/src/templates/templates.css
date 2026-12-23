@@ -30,7 +30,7 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-kpis .cl-kpi { width: 100%; height: 72px; }
 .tpl-kpis .cl-kpi b { top: 10px; }
 .tpl-kpis .cl-kpi span { top: 44px; }
-.tpl-kpis .cl-kpi > svg:first-child { left: auto; right: 4px; top: 3px; }
+.tpl-kpis .cl-kpi > svg:first-child { left: auto; right: 2px; top: 1px; }
 .tpl-kpis .cl-kpi > svg:last-child { left: auto; right: 16px; top: 43px; }
 .tpl-kpis .cl-kpi[aria-pressed='true']::after { border-color: var(--cl-primary-600); }
 .tpl-panel { background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; }
