@@ -171,7 +171,7 @@ function Templates({ current, saved, onNavigate }) {
       {(saved.list.length > 0 || saved.loading || saved.failed) && <h3 className="sub">Your templates</h3>}
       {saved.list.map((t) => (
         <div key={t.id} className="own">
-          <a className="lk" href={'#' + t.id} onClick={onNavigate}>
+          <a className="lk" href={'#' + t.id} aria-current={t.id === current.id ? 'page' : undefined} onClick={onNavigate}>
             {t.name || UNNAMED}
           </a>
           <button title="Delete template" aria-label={`Delete ${t.name || UNNAMED}`} onClick={() => setAsking(t)}>
@@ -228,7 +228,7 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
           </>
         )}
       </div>
-      {route.template?.own ? (
+      {route.template?.edit ? (
         <div className="picker" ref={pickerRef} />
       ) : route.template ? (
         <Templates current={route.template} onNavigate={tree.onNavigate} saved={saved} />

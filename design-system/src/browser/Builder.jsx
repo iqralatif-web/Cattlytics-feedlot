@@ -170,7 +170,6 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
       <button onClick={() => change(stepPiece(rows, picked, -1))}>Move back</button>
       <button onClick={() => change(stepPiece(rows, picked, 1))}>Move forward</button>
       <button onClick={() => insert(holder.key, part, piece.variant, holder.items.indexOf(piece) + 1, piece.texts && { texts: piece.texts })}>Duplicate</button>
-      <button className="del" onClick={() => dropPiece(picked)}>Delete</button>
     </>
   );
 

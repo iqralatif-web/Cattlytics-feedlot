@@ -103,3 +103,15 @@ test('every component is in one folder of the builder', async () => {
   const folders = foldersOf(names.map((name) => ({ name })));
   assert.deepEqual(folders.map((f) => [f.name, f.items.length]), [['Cards', 2], ['Charts', 1], ['Tables', 1], ['Tags and details', 1], ['Icons and logo', 2]]);
 });
+
+test('editable copies of the ready-made screens survive being saved', async () => {
+  const { COPIES } = await import('./copies.js');
+  for (const copy of Object.values(COPIES)) {
+    const { menu, rows } = copy();
+    const kept = tidy({ id: 'my-1', menu, rows }).rows;
+    assert.deepEqual(kept.map((r) => r.cells.map((c) => c.items.map((o) => o.component))), rows.map((r) => r.cells.map((c) => c.items.map((o) => o.component))));
+  }
+});
+test('the address of a template says whether it is being edited', () => {
+  assert.deepEqual(['my-1', 'my-1.edit'].map((hash) => resolveRoute({ byId: {} }, hash).template).map(({ id, edit }) => [id, edit]), [['my-1', false], ['my-1', true]]);
+});

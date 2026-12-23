@@ -75,7 +75,6 @@ export function FreeBuilder({ record, onSave, ...frame }) {
       {current.item.category !== 'Icons' && <EditText />}
       <button onClick={() => change([...record.items.filter((o) => o.key === current.key), ...record.items.filter((o) => o.key !== current.key)])}>Send to back</button>
       <button onClick={() => place(current.component, current.shown.name, current.x + 24, current.y + 24, current.texts && { texts: current.texts })}>Duplicate</button>
-      <button className="del" onClick={() => drop(current.key)}>Delete</button>
     </>
   );
 

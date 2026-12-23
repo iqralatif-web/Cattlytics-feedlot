@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Backdrop, Button, EmptyState, Modal, Sidebar, Spinner } from '../components';
 import { Shell, sizeOf } from './Builder.jsx';
 import { useParts, useScale, variantOf } from './BuilderFrame.jsx';
@@ -8,9 +8,9 @@ import { Icon, Live } from './Figma.jsx';
 import { parseVariant, TEMPLATES } from './library.js';
 import { SCREEN, tidy } from './screen.js';
 import { drawing } from './SideMenu.jsx';
-import { FILE } from './TemplatePage.jsx';
 import { TextLayer } from './TextLayer.jsx';
 
+export const FILE = import.meta.env.DEV ? 'templates/index.html' : 'templates.html';
 // The page runs in a frame that cannot read its own public address.
 const PAGE = 'https://claude.ai/artifact/2poJJnM3dA1T4QYC5N1xty';
 export const sharedId = (hash) => /^shared-([\w-]{8,64})$/.exec(hash)?.[1];
@@ -41,10 +41,16 @@ function SharedCopy({ id }) {
 
 export function Page({ record, side = window.innerWidth < 1100 ? 'Collapsed' : 'Expanded' }) {
   const { byName } = useParts();
+  const menu = useRef(null);
+  // The menu can be longer than the window, so its highlighted item is brought into view.
+  useEffect(() => {
+    const top = menu.current.querySelector('[aria-current]')?.offsetTop;
+    if (top > menu.current.clientHeight - 120) menu.current.scrollTop = top - menu.current.clientHeight / 2;
+  }, []);
   const active = record.side?.find((o) => o.key === record.menu)?.label ?? (record.side ? '' : record.menu);
   const items = record.side?.map((o) => ({ label: o.label, icon: drawing(o.icon) }));
   return (
-    <Shell side={<div className="tpl-side"><Sidebar items={items} defaultActive={active} defaultState={side} /></div>}>
+    <Shell side={<div className="tpl-side" ref={menu}><Sidebar items={items} defaultActive={active} defaultState={side} /></div>}>
       {record.rows.map((row) => (
         <div key={row.key} className="lay-row" style={{ '--h': row.h && `${row.h}px` }}>
           {row.cells.map((c) => (
@@ -89,18 +95,20 @@ export function Screen({ record }) {
 }
 
 // `link` is what follows #shared- once there is one.
-export function ShareDialog({ link, failed, onClose }) {
+export function ShareDialog({ link, failed, onStop, onClose }) {
   const [state, copy] = useCopy();
+  const [problem, setProblem] = useState('');
   const url = `${PAGE}#shared-${link}`;
   return (
     <Backdrop label="Share template" onClose={onClose}>
-      <Modal title="Share template" alert={failed && 'The link could not be made. Close this and press Share again.'}>
+      <Modal title="Share template" alert={problem || (failed && 'The link could not be made. Close this and press Share again.')}>
         <button className="share-close" aria-label="Close" onClick={onClose}><Icon name="Close" /></button>
         {!failed && <p>Anyone with this link can view this template.</p>}
         {!failed && (
           <div className="share-link">
             <input aria-label="Link" readOnly placeholder="Getting the link" value={link ? url : ''} onFocus={(e) => e.target.select()} />
             <Button size="Small" disabled={!link} onClick={() => copy(url)}>{state || 'Copy'}</Button>
+            {link && onStop && <button onClick={async () => (await onStop()) || setProblem('A link could not be turned off and still works. Try again.')}>Stop sharing</button>}
           </div>
         )}
       </Modal>

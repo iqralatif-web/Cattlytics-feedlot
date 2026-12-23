@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Backdrop, InputText, Modal } from '../components';
 import { Icon, LibraryContext, Preview } from './Figma.jsx';
@@ -139,22 +139,17 @@ export const DeleteButton = ({ name, onDelete }) => (
   </button>
 );
 
-// `onDone` gives false when it did not work.
-function Ask({ title, action, failure, onDone, onClose, children }) {
+export function DeleteTemplate({ record, onDelete, onClose }) {
   const [failed, setFailed] = useState('');
-  const done = async () => (await onDone()) === false && setFailed(failure);
+  const done = async () => (await onDelete()) === false && setFailed('A shared link could not be turned off, so the template was kept. Try again.');
   return (
-    <Backdrop label={title} onClose={onClose}>
-      <Modal title={title} alert={failed} primaryAction={action} onPrimary={done} secondaryAction="Cancel" onSecondary={onClose}>{children}</Modal>
+    <Backdrop label="Delete template" onClose={onClose}>
+      <Modal title="Delete template?" alert={failed} primaryAction="Delete" onPrimary={done} secondaryAction="Cancel" onSecondary={onClose}>
+        {`"${record.name || UNNAMED}" will be deleted for good.${record.shares.length ? ' Its shared links stop working too.' : ''}`}
+      </Modal>
     </Backdrop>
   );
 }
-
-export const DeleteTemplate = ({ record, onDelete, onClose }) => (
-  <Ask title="Delete template?" action="Delete" failure="A shared link could not be turned off, so the template was kept. Try again." onDone={onDelete} onClose={onClose}>
-    {`"${record.name || UNNAMED}" will be deleted for good.${record.shares.length ? ' Its shared links stop working too.' : ''}`}
-  </Ask>
-);
 
 function NameTemplate({ onSave, onClose }) {
   const [name, setName] = useState('');
@@ -170,10 +165,35 @@ function NameTemplate({ onSave, onClose }) {
   );
 }
 
+// The buttons for what is selected, next to it. The screen scrolls, resizes and changes under them, so they follow it.
+function Tools({ children }) {
+  const bar = useRef(null);
+  useLayoutEffect(() => {
+    let frame;
+    const follow = () => {
+      frame = requestAnimationFrame(follow);
+      const { offsetParent: host, offsetWidth: w, offsetHeight: h, style } = bar.current;
+      const on = host?.querySelector(':is(.placed, .piece).on');
+      if (!on) return;
+      const area = host.querySelector('.canvas').getBoundingClientRect();
+      const box = on.getBoundingClientRect();
+      const { left, top } = host.getBoundingClientRect();
+      const x = Math.max(area.left + 8, Math.min(box.left, area.right - w - 20));
+      const others = [...host.querySelectorAll(':is(.placed, .piece):not(.on)')].map((o) => o.getBoundingClientRect());
+      const free = (y) => y >= area.top + 4 && y + h <= area.bottom - 4 && !others.some((o) => o.top < y + h && o.bottom > y && o.left < x + w && o.right > x);
+      // Above or below, where it hides no other component. Else at the bottom edge, out of the way.
+      const y = [box.top - h - 16, box.bottom + 20].find(free) ?? area.bottom - h - 12;
+      style.translate = `${x - left}px ${y - top}px`;
+      style.visibility = box.bottom < area.top || box.top > area.bottom ? 'hidden' : 'visible';
+    };
+    follow();
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return <div className="piece-bar" role="toolbar" aria-label="Selected component" ref={bar}>{children}</div>;
+}
+
 // The bar above the screen and the list beside it. `tools` are the buttons for what is selected.
-export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onSaved, onTell, onShare, onUnshare, onRemove, onBrowse, onAdded, children }) {
-  const [asking, setAsking] = useState(false);
-  const [stopping, setStopping] = useState(false);
+export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onSaved, onTell, onBrowse, onAdded, children }) {
   const [naming, setNaming] = useState(false);
   // Changes also save by themselves. The button saves at once and leads back to the list.
   const saveNow = async (name = record.name) => {
@@ -202,30 +222,14 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onDele
       {slot && createPortal(<Picker listed={listed} onAdd={(item) => { onAdd(item); onAdded(); }} />, slot)}
       <div className="view-bar">
         <input id="template-name" aria-label="Template name" placeholder="Template name" maxLength={60} value={record.name} onChange={(e) => onSave({ ...record, name: e.target.value })} />
-        <span className={'state' + (status === 'Not saved' ? ' bad' : '')} role="status">{status}</span>
-        <div className="piece-bar">
-          <button className="browse" onClick={onBrowse}>
-            <Icon name="Plus" />
-            Add component
-          </button>
-          {tools}
-        </div>
+        <span className="state" role="status">{status === 'Not saved' && status}</span>
         <button disabled={!undo} onClick={undo}>Undo</button>
-        {onShare && <button onClick={onShare}>Share</button>}
         <button className="save" onClick={() => saveNow()}>Save</button>
-        {onUnshare && !tools && record.shares.length > 0 && <button onClick={() => setStopping(true)}>Stop sharing</button>}
-        <button aria-label="Delete template" onClick={() => setAsking(true)}>
-          <Icon name="Delete" />
-        </button>
       </div>
       {children}
+      {tools && <Tools>{tools}</Tools>}
+      <button className="browse" onClick={onBrowse}><Icon name="Plus" />Add component</button>
       {naming && <NameTemplate onSave={saveNow} onClose={() => setNaming(false)} />}
-      {stopping && (
-        <Ask title="Stop sharing?" action="Stop sharing" failure="A link could not be turned off and still works. Try again." onDone={async () => ((await onUnshare()) ? setStopping(false) : false)} onClose={() => setStopping(false)}>
-          Every link you shared to this template stops working.
-        </Ask>
-      )}
-      {asking && <DeleteTemplate record={record} onDelete={onRemove} onClose={() => setAsking(false)} />}
     </section>
   );
 }

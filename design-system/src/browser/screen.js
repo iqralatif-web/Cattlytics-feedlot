@@ -53,7 +53,7 @@ export function merge(...lists) {
 
 // A page layout is a list of rows: { key, h, cells: [{ key, f, items }] }. f is the container's share of the row,
 // and the shares may add up to less than 1. h is the row's height, left out until someone sets it.
-export const MAX_CELLS = 6;
+export const MAX_CELLS = 7;
 const MIN = 0.1;
 const STEP = 48;
 const cell = (f = 1) => ({ key: crypto.randomUUID(), f, items: [] });

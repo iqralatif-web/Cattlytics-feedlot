@@ -7,6 +7,9 @@ export const TEMPLATES = [
   { id: 't-analytics', name: 'Analytics', page: 'Analytics' },
 ];
 
+// Ends the address of an own template that is open for editing.
+export const EDIT = '.edit';
+
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export function indexLibrary(entries) {
@@ -28,7 +31,7 @@ export function resolveRoute(library, hash) {
   const template = TEMPLATES.find((t) => t.id === hash);
   if (template) return { template, category: 'Templates' };
   if (hash === 'templates') return { template: { id: hash, all: true }, category: 'Templates' };
-  if (hash.startsWith('my-')) return { template: { id: hash, own: true }, category: 'Templates' };
+  if (hash.startsWith('my-')) return { template: { id: hash.replace(EDIT, ''), own: true, edit: hash.endsWith(EDIT) }, category: 'Templates' };
   return { category: CATEGORIES.find((c) => slug(c) === hash) || '' };
 }
 

@@ -2,8 +2,7 @@ import { UNNAMED, useScale } from './BuilderFrame.jsx';
 import { Icon } from './Figma.jsx';
 import { TEMPLATES } from './library.js';
 import { SCREEN } from './screen.js';
-import { Page, Screen } from './Shared.jsx';
-import { FILE } from './TemplatePage.jsx';
+import { FILE, Page, Screen } from './Shared.jsx';
 
 // A template at its own size, scaled down to the card.
 function Thumb({ children }) {

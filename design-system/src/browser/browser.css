@@ -80,16 +80,14 @@ main{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .view-bar.is-slim{height:30px;justify-content:flex-end}.view-bar.is-slim button{height:26px;padding:0 8px;font-size:13px}.view-bar.is-slim svg{width:15px;height:15px}
 .view-bar button{height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;font-weight:500;white-space:nowrap}.view-bar button:hover{background:var(--soft)}.view-bar svg{width:18px;height:18px}
 #template-name{flex:0 9 260px;min-width:120px;height:32px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:none;font-weight:500}#template-name:hover,#template-name:focus{border-color:var(--line2)}
-.view-bar .state{flex:1;padding-left:8px;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-bar .state{flex:1;padding-left:8px;color:#C8102E;font-size:13px}.view-bar>b{flex:1;min-width:0;padding-left:10px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.view-bar .is-delete{color:#C8102E}
 .view-bar button:disabled{opacity:.4;cursor:default;background:none}
 .view-bar .save{height:32px;margin:0 6px;padding:0 16px}.save{background:var(--g600);color:#fff}.view-bar .save:hover,.save:hover{background:var(--g800)}
-.view-bar .state:has(+.piece-bar){flex:0 1 auto}.piece-bar{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;font-size:14px;overflow-x:auto;white-space:nowrap}
-.piece-bar>*{flex:none}.piece-bar b{font-weight:500;margin-right:8px}.piece-bar::before{content:'';margin-left:auto}
-@media(min-width:621px) and (max-width:1500px){.piece-bar b{display:none}}
-@media(max-width:1500px){.view-bar:has(.piece-bar b) .state:not(.bad){display:none}}.view-bar .state.bad{color:#C8102E}
-.piece-bar button{height:32px;padding:0 10px;border-radius:8px}.piece-bar button:hover{background:var(--soft)}
-.piece-bar select{height:32px;max-width:240px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;background:#fff;font:inherit;color:inherit}
-.piece-bar :is(.browse,.del){display:none}
+.template{position:relative}.piece-bar{position:absolute;z-index:12;left:0;top:0;max-width:calc(100% - 16px);display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line2);border-radius:10px;background:#fff;box-shadow:0 4px 16px #0003;font-size:13px;white-space:nowrap;overflow-x:auto}
+.piece-bar>*{flex:none}.piece-bar b{font-weight:500;padding:0 8px}
+.piece-bar button{height:32px;padding:0 10px;border-radius:8px;font-weight:500}.piece-bar button:hover{background:var(--soft)}
+.piece-bar select{height:32px;max-width:200px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;background:#fff;font:inherit;color:inherit}
+.browse{display:none}
 .canvas{flex:1;min-height:0;overflow:auto;padding:20px;background:var(--soft);scrollbar-gutter:stable}
 .canvas.over .board{outline:2px dashed var(--g600)}
 .board{position:relative;margin:0 auto;background:#fff;box-shadow:0 1px 6px #0000001f;overflow:hidden}
@@ -213,7 +211,7 @@ h2+.grid,h2+.icons{margin-top:0}
 }
 @media(max-width:880px){
  .fold{display:none}
- .view-bar:has(.piece-bar){height:auto;flex-wrap:wrap}#template-name{flex:1 1 0;min-width:90px}.piece-bar{order:1;flex:1 0 100%;height:44px;border-top:1px solid var(--line)}.piece-bar .del{display:block}.piece-bar::before{display:none}.piece-bar>:not(.browse,b,.del){order:1}.piece-bar .browse{display:flex;align-items:center;gap:6px;font-weight:500}.browse svg{width:18px;height:18px}
+ .browse{position:absolute;z-index:11;right:16px;bottom:16px;height:44px;display:flex;align-items:center;gap:6px;padding:0 16px;border-radius:22px;background:var(--g600);color:#fff;font-weight:500;box-shadow:0 2px 10px #0004}.browse svg{width:18px;height:18px}
  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:60px minmax(0,1fr)}
  .mob{display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line)}
  .mob button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}.mob svg{height:auto;width:128px}.mob button svg{width:24px;height:24px}
@@ -247,10 +245,19 @@ h2+.grid,h2+.icons{margin-top:0}
 .side-add{position:sticky;bottom:0;z-index:7;flex:none;height:44px;margin-top:auto;padding:0 12px 0 20px;display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);background:#fff;color:var(--g800);font-size:14px;font-weight:500}.side-add:hover{background:var(--g50)}
 .icon-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;height:220px;overflow:auto;align-content:start}
 .icon-pick button{height:40px;display:grid;place-items:center;border-radius:8px}.icon-pick button:hover{background:var(--soft)}.icon-pick button[aria-pressed=true]{background:var(--g50);color:var(--g800);box-shadow:inset 0 0 0 2px var(--g600)}
-.shared{--px:1px;height:100%;overflow:auto;background:var(--cl-black-50)}.shared.is-note{display:grid;place-items:center;padding:24px}
+.shared{container-type:size;--px:1px;height:100%;overflow:auto;background:var(--cl-black-50)}.shared.is-note{display:grid;place-items:center;padding:24px}
 :is(.shared,.thumb) :is(.lay-cell,.placed,.piece){outline:0;cursor:auto;user-select:auto;touch-action:auto}
 .shared .tpl{min-height:100%}
 @media(max-width:799px){.shared .lay-row{flex-wrap:wrap}.shared .lay-cell{width:100%!important}}
 .share-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center}.share-link input{height:40px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;font:inherit;font-size:14px;color:inherit;text-overflow:ellipsis}
 .cl-modal:has(>.share-close){position:relative}.share-close{position:absolute;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:8px}.share-close:hover{background:var(--soft)}.share-close svg{width:20px;height:20px}
 iframe.shared{display:block;width:100%;border:0}
+.template>.shared{flex:1;height:auto;min-height:0}
+/* Only the list of the Manage Cattle screen; its copy has the header and the cards as widgets of their own. */
+.cattle-list .tpl-bulk{position:static;margin:0 -16px -16px}.cattle-list{display:flex;flex-direction:column;gap:8px}.cattle-list>:is(.cl-page-header,.tpl-kpis){display:none}
+.share-link>button:last-child:not(.cl-button){justify-self:start;font-size:13px;color:var(--mute);text-decoration:underline}
+/* The screen is not always as high as the window here. */
+.shared .tpl-side{height:calc(100cqh - var(--header))}
+/* As in the Analytics screen, the legend goes under a donut that has little room. */
+.placed:has(.cl-donut){container-type:inline-size}
+@container(max-width:380px){.placed .cl-donut{flex-direction:column;gap:12px}.placed .cl-donut svg{width:136px;height:136px}.placed .cl-donut ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin:0}.placed .cl-donut li{font-size:13px;line-height:22px;gap:6px}}

@@ -1,6 +1,7 @@
-import { Icons as I, KpiCard, LatestActivityCard, SummaryCard } from '../components';
-import { CATTLE, GROUPS, LOCATIONS, PERIODS } from '../templates/data.js';
+import { Icons as I, KpiCard, LatestActivityCard, LocationCard, PageHeader, SegmentedControl, SummaryCard } from '../components';
+import { CATTLE, GROUPS, LOCATIONS, PENS, PERIODS, RANCHES } from '../templates/data.js';
 import { filterCattle } from '../templates/filterCattle.js';
+import { ManageCattle } from '../templates/ManageCattle.jsx';
 import { ActivityAlerts, ActivityTracker, AnimalsToWatch, CattleByType, CowsReady, FeedUsage, Finances, KPIS, LATEST, PastureRotation, Rainfall, UpcomingTasks, useChartWidth, WeightChange, Workers } from '../templates/widgets.jsx';
 
 const { gain, conversion, cost } = PERIODS.Month.metrics;
@@ -50,6 +51,24 @@ const OWN = [
   widget('Cattle by Type', 391, 300, () => <CattleByType />),
   widget('Rainfall', 1218, 317, () => <Rainfall period="Month" />),
 ];
+const HEADERS = {
+  Dashboard: { title: RANCHES[1].name, description: "Welcome back. Here's what's happening on your ranch today.", secondaryAction: 'Request a Widget', primaryAction: 'Dashboard Settings' },
+  'Manage Cattle': { title: 'Manage Cattle', description: 'Open an animal to view its details. Add animals one by one or as a whole herd.', secondaryAction: 'Add Whole Herd', primaryAction: 'Add Animal' },
+  Analytics: { title: 'Feedlot Analytics', description: `Feed, growth and pen use across ${RANCHES[1].name}.`, primaryAction: 'Export Report' },
+};
+const nothing = () => {};
+// Parts of the ready-made screens that only their editable copies use. The list does not offer them.
+const PARTS = [
+  widget('Page Header', 1218, 86, ({ Show }) => <PageHeader titleSize="Large" {...HEADERS[Show]} />, { names: Object.keys(HEADERS) }),
+  widget('Heading', 1218, 32, ({ Show }) => <h2>{Show}</h2>, { names: ['Latest Activities', 'Needs Attention', 'Team and Finances', 'Pen Occupancy'] }),
+  widget('Period', 1218, 48, () => <SegmentedControl options={Object.keys(PERIODS)} selected="Month" onChange={nothing} />),
+  widget('Pen', 303, 140, ({ Show }) => {
+    const { name, area, max } = PENS.find((p) => p.name === Show);
+    const animals = CATTLE.filter((c) => c.location === name).length;
+    return <LocationCard name={name} area={area} animals={`${animals} animals`} value={animals} max={max} capacity={`${max} capacity`} />;
+  }, { names: PENS.map((p) => p.name), line: true }),
+  widget('Cattle List', 1218, 760, () => <div className="cattle-list"><ManageCattle cattle={CATTLE} setCattle={nothing} notify={nothing} /></div>),
+];
 const FROM_LIBRARY = { 'Data Display/Table/Default': false, 'Data Display/Chart/Area': false, 'Data Display/Location Card': true, 'Data Display/Inventory Card/Default': true };
 const REPLACED = ['Data Display/Summary Card/Default', 'Data Display/KPI Card/Default', 'Data Display/Latest Activity Card/Default'];
 
@@ -59,6 +78,6 @@ export function partsOf(items) {
   const rest = items.filter((o) => !o.ref && !(o.name in FROM_LIBRARY));
   return {
     listed: [...widgets, ...rest.filter((o) => !REPLACED.includes(o.name))],
-    byName: Object.fromEntries([...rest, ...widgets].map((o) => [o.name, o])),
+    byName: Object.fromEntries([...rest, ...widgets, ...PARTS].map((o) => [o.name, o])),
   };
 }
