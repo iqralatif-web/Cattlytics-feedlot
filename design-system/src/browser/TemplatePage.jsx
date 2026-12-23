@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from './Figma.jsx';
 import { TEMPLATES } from './library.js';
 
 const FILE = import.meta.env.DEV ? 'templates/index.html' : 'templates.html';
@@ -8,6 +9,8 @@ export function TemplatePage({ template }) {
   const { page } = template;
   const frame = useRef(null);
   const shown = useRef(page);
+  const section = useRef(null);
+  const [full, setFull] = useState(false);
   const [src] = useState(`${FILE}#${page.toLowerCase()}`);
 
   // Both directions replace the address, so Back is never needed twice.
@@ -19,6 +22,7 @@ export function TemplatePage({ template }) {
   useEffect(() => {
     const onMessage = (e) => {
       if (e.source !== frame.current.contentWindow) return;
+      if (e.data?.escape) leave();
       const next = TEMPLATES.find((t) => t.page === e.data?.template);
       if (!next || next.page === shown.current) return;
       shown.current = next.page;
@@ -28,5 +32,36 @@ export function TemplatePage({ template }) {
     return () => window.removeEventListener('message', onMessage);
   }, []);
 
-  return <iframe className="screen" ref={frame} src={src} title={`${template.name} template`} />;
+  // The template fills this page's window. The browser's own full screen comes on top where it is allowed.
+  const enter = () => {
+    setFull(true);
+    section.current.requestFullscreen?.()?.catch(() => {});
+  };
+  useEffect(() => {
+    const onChange = () => setFull(Boolean(document.fullscreenElement));
+    const onKey = (e) => e.key === 'Escape' && leave();
+    document.addEventListener('fullscreenchange', onChange);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
+  function leave() {
+    setFull(false);
+    if (document.fullscreenElement) document.exitFullscreen();
+  }
+
+  return (
+    <section className={'template' + (full ? ' full' : '')} ref={section}>
+      <div className="view-bar">
+        <b>{template.name}</b>
+        <button onClick={full ? leave : enter}>
+          <Icon name={full ? 'Close' : 'Expand'} />
+          {full ? 'Exit full screen' : 'Full screen'}
+        </button>
+      </div>
+      <iframe ref={frame} src={src} title={`${template.name} template`} />
+    </section>
+  );
 }

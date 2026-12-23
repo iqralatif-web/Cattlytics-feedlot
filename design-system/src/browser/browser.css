@@ -20,9 +20,11 @@ h1,h2,h3,p{margin:0}
 /* sidebar */
 aside{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--tint);border-right:1px solid var(--line)}
 .top{padding:20px 16px 12px;display:grid;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;padding:0 4px 6px}
-.brand svg{width:140px;height:auto;flex:none;display:block}
-.brand b{border-left:1px solid var(--line2);padding-left:12px;font-weight:500;font-size:15px;white-space:nowrap}
+.head{display:flex;align-items:center;justify-content:space-between;height:36px}
+.brand{display:flex;align-items:center;gap:8px;padding-left:4px}
+.fold{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:8px}.fold:hover{background:var(--soft)}.fold svg{width:20px;height:20px}
+.brand svg{width:112px;height:auto;flex:none;display:block}
+.brand b{border-left:1px solid var(--line2);padding-left:8px;font-weight:500;font-size:15px;white-space:nowrap}
 .rail{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}
 .rail a{flex:1;height:40px;display:grid;place-items:center;border-radius:8px}
 .rail svg{width:20px;height:20px;opacity:.62}
@@ -57,7 +59,12 @@ mark{background:#FCEBB8;color:inherit;border-radius:2px}
 /* main */
 main{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .wrap{padding:44px clamp(16px,3.6vw,56px) 72px;max-width:1720px}
-.screen{display:block;width:100%;height:100%;border:0}
+.template{height:100%;display:flex;flex-direction:column;background:#fff}
+.template iframe{display:block;width:100%;flex:1;border:0}
+.view-bar{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;border-bottom:1px solid var(--line);font-size:14px}.view-bar b{font-weight:500}
+.view-bar button{height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;font-weight:500;white-space:nowrap}.view-bar button:hover{background:var(--soft)}.view-bar svg{width:18px;height:18px}
+.template.full{position:fixed;inset:0;z-index:20}
+.app:has(.full)>:not(main){visibility:hidden}
 h1{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
 .lead{color:var(--mute);font-size:17px;margin-top:10px;max-width:72ch}
 .tools{display:flex;gap:12px;margin-top:28px}.tools .field{flex:1}.tools input{height:48px}
@@ -123,7 +130,20 @@ h2+.grid,h2+.icons{margin-top:0}
 /* narrow */
 .mob{display:none}
 #shade{display:none}
+/* folded side panel: a strip with the category icons */
+@media(min-width:881px){
+ .app.folded{--side:64px}
+ .folded aside{overflow:clip}
+ .folded .top{padding:20px 9px 12px}
+ .folded .head{justify-content:center}
+ .folded :is(.brand,.all,.field){display:none}
+ .folded .fold{width:44px;height:36px}.folded .fold svg{transform:rotate(180deg)}
+ .folded .rail{flex-direction:column}.folded .rail a{flex:none}
+ /* kept at full width out of sight, so it reopens at the same place */
+ .folded nav#tree{width:319px;visibility:hidden}
+}
 @media(max-width:880px){
+ .fold{display:none}
  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:60px minmax(0,1fr)}
  .mob{display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line)}
  .mob button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}.mob svg{height:auto;width:128px}.mob button svg{width:24px;height:24px}

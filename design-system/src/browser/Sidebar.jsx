@@ -13,12 +13,12 @@ const CATEGORY_ICONS = {
   Icons: 'Image',
 };
 
-function IconRail({ category }) {
+function IconRail({ category, folded }) {
   const { items } = useContext(LibraryContext);
   const [tip, setTip] = useState(null);
   const show = (c) => (e) => {
     const box = e.currentTarget.getBoundingClientRect();
-    setTip({ c, top: box.bottom + 8, left: Math.max(72, box.left + box.width / 2) });
+    setTip({ c, at: folded ? { top: box.top + box.height / 2, left: box.right + 12, transform: 'translateY(-50%)' } : { top: box.bottom + 8, left: Math.max(72, box.left + box.width / 2) } });
   };
   return (
     <div className="rail" role="navigation" aria-label="Categories">
@@ -37,7 +37,7 @@ function IconRail({ category }) {
         </a>
       ))}
       {tip && (
-        <div id="tip" role="tooltip" style={{ top: tip.top, left: tip.left }}>
+        <div id="tip" role="tooltip" style={tip.at}>
           {tip.c || 'All Components'}
           <b>{componentsIn(items, tip.c).length}</b>
         </div>
@@ -168,16 +168,21 @@ function Tree({ route, filter, open, onToggle, onNavigate }) {
   );
 }
 
-export function Sidebar({ route, filter, onFilter, filterRef, ...tree }) {
+export function Sidebar({ route, filter, onFilter, filterRef, folded, onFold, ...tree }) {
   const { items } = useContext(LibraryContext);
   return (
     <aside id="side" aria-label="Design system navigation">
       <div className="top">
-        <a className="brand" href="#all" aria-label="Cattlytics Design System, all components">
-          <Logo />
-          <b>Design System</b>
-        </a>
-        <IconRail category={route.category} />
+        <div className="head">
+          <a className="brand" href="#all" aria-label="Cattlytics Design System, all components">
+            <Logo />
+            <b>Design System</b>
+          </a>
+          <button className="fold" aria-expanded={!folded} aria-label="Side panel" title={folded ? 'Expand side panel' : 'Collapse side panel'} onClick={onFold}>
+            <Icon name="Collapse" />
+          </button>
+        </div>
+        <IconRail category={route.category} folded={folded} />
         <a className="all" href="#all" aria-current={route.category ? undefined : 'page'}>
           All Components <span className="n">{componentsIn(items, '').length}</span>
         </a>

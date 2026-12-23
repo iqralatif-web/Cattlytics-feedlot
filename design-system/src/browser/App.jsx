@@ -26,6 +26,7 @@ export function App({ library, saved }) {
   const [query, setQuery] = useState(saved.q || '');
   const [filter, setFilter] = useState(saved.f || '');
   const [open, setOpen] = useState(() => new Set(['Templates', 'Foundations', 'Navigation', 'Actions', ...ancestors(route)]));
+  const [folded, setFolded] = useState(Boolean(saved.c));
   const [menuOpen, setMenuOpen] = useState(false);
   const main = useRef(null);
   const menuButton = useRef(null);
@@ -44,7 +45,7 @@ export function App({ library, saved }) {
 
   // The claude.ai viewer reloads open pages on a new version; this keeps what was typed.
   const typed = useRef();
-  typed.current = { q: query, f: filter };
+  typed.current = { q: query, f: filter, c: folded };
   useEffect(() => window.claude?.hot?.snapshot?.(() => typed.current) && undefined, []);
 
   const wasOpen = useRef(false);
@@ -67,7 +68,7 @@ export function App({ library, saved }) {
 
   return (
     <LibraryContext.Provider value={library}>
-      <div className={'app' + (menuOpen ? ' open' : '')}>
+      <div className={'app' + (menuOpen ? ' open' : '') + (folded ? ' folded' : '')}>
         <header className="mob">
           <button id="menu" ref={menuButton} aria-label="Open navigation" aria-expanded={menuOpen} aria-controls="side" onClick={() => setMenuOpen(true)}>
             <Icon name="Menu" />
@@ -80,6 +81,8 @@ export function App({ library, saved }) {
           filter={filter}
           onFilter={setFilter}
           filterRef={filterInput}
+          folded={folded}
+          onFold={() => setFolded(!folded)}
           open={open}
           onToggle={toggle}
           onNavigate={() => setMenuOpen(false)}

@@ -37,6 +37,20 @@ export function App() {
     if (at < 0 || at > height - 120) side.current.scrollTop += at - height / 2;
   }, [page]);
   useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1100px)');
+    const fit = () => setSidebar(wide.matches ? 'Expanded' : 'Collapsed');
+    // The design system page leaves full screen on Escape, unless Escape closes something here first.
+    const escape = (e) => {
+      if (e.key === 'Escape' && window.parent !== window && !document.querySelector('dialog[open], [role=dialog], [aria-expanded=true]:not(.cl-side-collapse, .cl-history *)')) window.parent.postMessage({ escape: true }, '*');
+    };
+    wide.addEventListener('change', fit);
+    window.addEventListener('keydown', escape, true);
+    return () => {
+      wide.removeEventListener('change', fit);
+      window.removeEventListener('keydown', escape, true);
+    };
+  }, []);
+  useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(null), 4000);
     return () => clearTimeout(timer);
