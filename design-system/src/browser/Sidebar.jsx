@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { CATEGORIES, componentsIn, matchesName, slug, TEMPLATES } from './library.js';
 import { Icon, LibraryContext, Logo } from './Figma.jsx';
-import { DeleteTemplate } from './BuilderFrame.jsx';
+import { DeleteTemplate, UNNAMED } from './BuilderFrame.jsx';
 
 const CATEGORY_ICONS = {
   Foundations: 'Draw',
@@ -172,14 +172,14 @@ function Templates({ current, saved, onNavigate, onCreate }) {
       {saved.list.map((t) => (
         <div key={t.id} className="own">
           <a className="lk" href={'#' + t.id} onClick={onNavigate}>
-            {t.name || 'Untitled template'}
+            {t.name || UNNAMED}
           </a>
-          <button title="Delete template" aria-label={`Delete ${t.name || 'Untitled template'}`} onClick={() => setAsking(t)}>
+          <button title="Delete template" aria-label={`Delete ${t.name || UNNAMED}`} onClick={() => setAsking(t)}>
             <Icon name="Delete" />
           </button>
         </div>
       ))}
-      {asking && <DeleteTemplate name={asking.name} onClose={() => setAsking(null)} onDelete={() => { saved.remove(asking.id); setAsking(null); }} />}
+      {asking && <DeleteTemplate record={asking} onClose={() => setAsking(null)} onDelete={async () => ((await saved.remove(asking.id)) ? setAsking(null) : false)} />}
       {saved.loading && !saved.list.length && <p className="none">Loading...</p>}
       {saved.failed && <p className="none">The templates in your account could not be loaded. Reload the page to try again.</p>}
       <button className="new" title="Create new template" onClick={onCreate}>
@@ -190,8 +190,7 @@ function Templates({ current, saved, onNavigate, onCreate }) {
   );
 }
 
-// `components` is the address of the last component page, so its tab returns there. On a component page the tab opens the overview,
-// and from an own template the Templates tab goes back to the list.
+// `components` is the address of the last component page, so its tab returns there. On a component page the tab opens the overview.
 export function Sidebar({ route, components, filter, onFilter, filterRef, folded, onFold, onCreate, saved, pickerRef, ...tree }) {
   const tab = route.template ? 'Templates' : 'Components';
   return (
@@ -207,7 +206,7 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
           </button>
         </div>
         <div className="tabs" role="navigation" aria-label="Components or templates">
-          {Object.entries({ Components: (route.template && components) || 'all', Templates: (!route.template?.own && route.template?.id) || TEMPLATES[0].id }).map(([name, id]) => (
+          {Object.entries({ Components: (route.template && components) || 'all', Templates: 'templates' }).map(([name, id]) => (
             <a key={name} href={'#' + id} title={folded ? name : undefined} aria-current={name === tab ? 'true' : undefined}>
               <PageIcon name={name} />
               <span>{name}</span>

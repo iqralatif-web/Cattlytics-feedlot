@@ -1,12 +1,15 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { resolveRoute, TEMPLATES } from './library.js';
+import { Toast } from '../components';
+import { resolveRoute } from './library.js';
 import { Icon, LibraryContext, Logo } from './Figma.jsx';
 import { Sidebar } from './Sidebar.jsx';
 import { ListPage } from './ListPage.jsx';
 import { TemplatePage } from './TemplatePage.jsx';
+import { TemplatesPage } from './TemplatesPage.jsx';
 import { DetailPage } from './DetailPage.jsx';
 import { Builder } from './Builder.jsx';
 import { UNNAMED } from './BuilderFrame.jsx';
+import { SharedTemplate, ShareDialog, sharedId } from './Shared.jsx';
 import { tidy } from './screen.js';
 import { useSaved } from './useSaved.js';
 
@@ -24,8 +27,14 @@ function useHash() {
 
 const ancestors = ({ category, item }) => [category, item && !item.ref && item.name.split('/').slice(0, 2).join('/')].filter(Boolean);
 
-export function App({ library, saved }) {
+export function App(props) {
   const hash = useHash();
+  const shared = sharedId(hash);
+  if (!shared) return <Browser {...props} hash={hash} />;
+  return <LibraryContext.Provider value={props.library}><SharedTemplate key={shared} id={shared} /></LibraryContext.Provider>;
+}
+
+function Browser({ library, saved, hash }) {
   const route = useMemo(() => resolveRoute(library, hash), [library, hash]);
   const [query, setQuery] = useState(saved.q || '');
   const [filter, setFilter] = useState(saved.f || '');
@@ -34,6 +43,13 @@ export function App({ library, saved }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const templates = useSaved();
   const [created, setCreated] = useState(null);
+  // The template whose links are on show.
+  const [sharing, setSharing] = useState(null);
+  const [told, setTold] = useState(null);
+  useEffect(() => {
+    const timer = told && setTimeout(setTold, 4000, null);
+    return () => clearTimeout(timer);
+  }, [told]);
   const [picker, setPicker] = useState(null);
   const [components, setComponents] = useState(route.template ? '' : hash);
   const main = useRef(null);
@@ -74,7 +90,9 @@ export function App({ library, saved }) {
     setCreated(tidy({ id, name: UNNAMED }));
     window.location.hash = id;
   };
-  const own = route.template?.own && (templates.list.find((t) => t.id === hash) || (created?.id === hash && created));
+  const template = (id) => templates.list.find((t) => t.id === id) || (created?.id === id && created);
+  const own = route.template?.own && template(hash);
+  const shared = sharing && template(sharing);
 
   const toggle = (key) =>
     setOpen((o) => {
@@ -108,6 +126,8 @@ export function App({ library, saved }) {
           onToggle={toggle}
           onNavigate={() => setMenuOpen(false)}
         />
+        {shared && <ShareDialog record={shared} onShare={() => templates.share(shared)} onUnshare={(id) => templates.unshare(shared, id)} onClose={() => setSharing(null)} />}
+        <div className="toast">{told && <Toast type={told.type}>{told.text}</Toast>}</div>
         <main id="main" ref={main} tabIndex={-1}>
           {own ? (
             <Builder
@@ -117,10 +137,18 @@ export function App({ library, saved }) {
               slot={picker}
               onSave={templates.save}
               onSaveNow={templates.saveNow}
-              onRemove={() => {
+              isNew={created?.id === own.id}
+              kept={templates.kept[own.id]}
+              onTell={setTold}
+              onFirstSave={() => {
                 setCreated(null);
-                templates.remove(own.id);
-                window.location.replace('#' + TEMPLATES[0].id);
+                window.location.hash = 'templates';
+              }}
+              onShare={templates.share && (() => setSharing(own.id))}
+              onRemove={async () => {
+                if (!(await templates.remove(own.id))) return false;
+                setCreated(null);
+                window.location.replace('#templates');
               }}
               onBrowse={() => {
                 setFolded(false);
@@ -132,6 +160,10 @@ export function App({ library, saved }) {
             <div className="wrap">
               <h1>{templates.loading ? 'Loading template' : 'Template not found'}</h1>
               {!templates.loading && <p className="lead">It was deleted, or it belongs to someone else. Only the person who made a template can open it.</p>}
+            </div>
+          ) : route.template?.all ? (
+            <div className="wrap">
+              <TemplatesPage saved={templates} onCreate={create} onShare={templates.share && setSharing} />
             </div>
           ) : route.template ? (
             <TemplatePage template={route.template} />

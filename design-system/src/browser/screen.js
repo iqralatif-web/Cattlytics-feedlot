@@ -36,7 +36,7 @@ export function moveTo(items, from, to) {
 export function tidy(record) {
   const items = list(record?.items).filter((o) => known(o) && Number.isFinite(o.x) && Number.isFinite(o.y)).map((o) => ({ ...piece(o), x: o.x, y: o.y }));
   const rows = tidyRows(record?.rows);
-  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', side: tidySide(record?.side), items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
+  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', side: tidySide(record?.side), shares: list(record?.shares).filter((o) => typeof o.id === 'string').map((o) => ({ id: o.id, at: Number(o.at) || 0 })), items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
 }
 
 // Texts someone changed: { from, at, to }. `from` is the component's own text, `at` counts the same text again.

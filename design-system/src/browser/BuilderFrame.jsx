@@ -1,6 +1,6 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Backdrop, InputText, Modal, Toast } from '../components';
+import { Backdrop, InputText, Modal } from '../components';
 import { Icon, LibraryContext, Preview } from './Figma.jsx';
 import { CATEGORIES, matchesName } from './library.js';
 import { SCREEN } from './screen.js';
@@ -33,11 +33,11 @@ export function useSteps(record, onSave) {
 }
 
 // How much smaller than its real size the screen is shown.
-export function useScale() {
+export function useScale(least = 0.4) {
   const area = useRef(null);
   const [scale, setScale] = useState(0.6);
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setScale(Math.min(1, Math.max(0.4, entry.contentRect.width / SCREEN.w))));
+    const observer = new ResizeObserver(([entry]) => setScale(Math.min(1, Math.max(least, entry.contentRect.width / SCREEN.w))));
     observer.observe(area.current);
     return () => observer.disconnect();
   }, []);
@@ -116,13 +116,17 @@ export const DeleteButton = ({ name, onDelete }) => (
   </button>
 );
 
-export const DeleteTemplate = ({ name, onDelete, onClose }) => (
+export function DeleteTemplate({ record, onDelete, onClose }) {
+  const [failed, setFailed] = useState('');
+  const done = async () => (await onDelete()) === false && setFailed('A shared link could not be turned off, so the template was kept. Try again.');
+  return (
   <Backdrop label="Delete template" onClose={onClose}>
-    <Modal title="Delete template?" primaryAction="Delete" onPrimary={onDelete} secondaryAction="Cancel" onSecondary={onClose}>
-      {`"${name || UNNAMED}" will be deleted for good.`}
+    <Modal title="Delete template?" alert={failed} primaryAction="Delete" onPrimary={done} secondaryAction="Cancel" onSecondary={onClose}>
+      {`"${record.name || UNNAMED}" will be deleted for good.${record.shares.length ? ' Its shared links stop working too.' : ''}`}
     </Modal>
   </Backdrop>
-);
+  );
+}
 
 function NameTemplate({ onSave, onClose }) {
   const [name, setName] = useState('');
@@ -139,24 +143,19 @@ function NameTemplate({ onSave, onClose }) {
 }
 
 // The bar above the screen and the list beside it. `tools` are the buttons for what is selected.
-export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onRemove, onBrowse, onAdded, children }) {
+export function BuilderFrame({ record, isNew, kept, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onFirstSave, onTell, onShare, onRemove, onBrowse, onAdded, children }) {
   const [asking, setAsking] = useState(false);
   const [naming, setNaming] = useState(false);
-  const [told, setTold] = useState(null);
-  // The version that was last saved with the button, or that was opened. Changes also save by themselves.
-  const [kept, setKept] = useState(record.at);
-  const changed = !record.at || record.at !== kept;
+  // Compared with what was last saved with the button, or opened. Changes also save by themselves.
+  const [opened] = useState(record.at);
+  const changed = !record.at || record.at !== (kept ?? opened);
   const saveNow = async (name = record.name) => {
     if (!name.trim() || (name === UNNAMED && !naming)) return setNaming(true);
     setNaming(false);
-    const { ok, text, at } = await onSaveNow({ ...record, name: name.trim() });
-    if (ok) setKept(at);
-    setTold(ok ? { type: 'Success', text: 'Template saved' } : { type: 'Error', text: text === 'Not saved' ? 'Template not saved. Try again.' : 'Not saved to your account. This browser has a copy.' });
+    const { ok, text } = await onSaveNow({ ...record, name: name.trim() });
+    onTell(ok ? { type: 'Success', text: 'Template saved' } : { type: 'Error', text: text === 'Not saved' ? 'Template not saved. Try again.' : 'Not saved to your account. This browser has a copy.' });
+    if (ok && (isNew || naming)) onFirstSave();
   };
-  useEffect(() => {
-    const timer = told && setTimeout(setTold, 4000, null);
-    return () => clearTimeout(timer);
-  }, [told]);
   useEffect(() => {
     const onKey = (e) => {
       // Also when the focus is elsewhere, such as in the list right after adding something.
@@ -185,6 +184,7 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onDele
           {tools}
         </div>
         <button disabled={!undo} onClick={undo}>Undo</button>
+        {onShare && <button onClick={onShare}>Share</button>}
         <button className="save" disabled={!changed} title={changed ? undefined : 'Nothing new to save'} onClick={() => saveNow()}>{changed ? 'Save' : 'Saved'}</button>
         <button aria-label="Delete template" onClick={() => setAsking(true)}>
           <Icon name="Delete" />
@@ -192,8 +192,7 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onDele
       </div>
       {children}
       {naming && <NameTemplate onSave={saveNow} onClose={() => setNaming(false)} />}
-      <div className="toast">{told && <Toast type={told.type}>{told.text}</Toast>}</div>
-      {asking && <DeleteTemplate name={record.name} onDelete={onRemove} onClose={() => setAsking(false)} />}
+      {asking && <DeleteTemplate record={record} onDelete={onRemove} onClose={() => setAsking(false)} />}
     </section>
   );
 }

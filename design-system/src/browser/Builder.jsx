@@ -16,7 +16,7 @@ const PLACED = 'application/x-cattlytics-placed';
 export const Builder = (props) => (props.record.rows ? <LayoutBuilder {...props} /> : <FreeBuilder {...props} />);
 
 // The same top bar and side menu as in the screen templates.
-function Shell({ side, children }) {
+export function Shell({ side, children }) {
   return (
     <div className="tpl">
       <div className="tpl-header" inert>
@@ -28,6 +28,12 @@ function Shell({ side, children }) {
       <main className="tpl-main">{children}</main>
     </div>
   );
+}
+
+// Widgets fill their container. Smaller components keep their own width, or share the line.
+export function sizeOf(item, shown) {
+  const wide = item.line === false || (!item.line && shown.w >= 400);
+  return { small: !wide && shown.w < 200 && !item.line, style: wide ? { width: '100%' } : { width: shown.w, flexGrow: item.line ? 1 : 0 } };
 }
 
 function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
@@ -200,12 +206,12 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                           const item = byName[o.component];
                           if (!item) return null;
                           const shown = variantOf(item, o.variant);
-                          const wide = item.line === false || (!item.line && shown.w >= 400);
+                          const size = sizeOf(item, shown);
                           return (
                             <div
                               key={o.key}
-                              className={'placed' + (!wide && shown.w < 200 && !item.line ? ' small' : '') + (o.key === picked ? ' on' : '') + (target?.cell === c.key && target.index === at ? ' before' : '')}
-                              style={wide ? { width: '100%' } : { width: shown.w, flexGrow: item.line ? 1 : 0 }}
+                              className={'placed' + (size.small ? ' small' : '') + (o.key === picked ? ' on' : '') + (target?.cell === c.key && target.index === at ? ' before' : '')}
+                              style={size.style}
                               role="group"
                               tabIndex={0}
                               draggable

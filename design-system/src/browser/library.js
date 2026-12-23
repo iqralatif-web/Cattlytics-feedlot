@@ -27,6 +27,7 @@ export function resolveRoute(library, hash) {
   if (item) return { item, category: item.category };
   const template = TEMPLATES.find((t) => t.id === hash);
   if (template) return { template, category: 'Templates' };
+  if (hash === 'templates') return { template: { id: hash, all: true }, category: 'Templates' };
   if (hash.startsWith('my-')) return { template: { id: hash, own: true }, category: 'Templates' };
   return { category: CATEGORIES.find((c) => slug(c) === hash) || '' };
 }

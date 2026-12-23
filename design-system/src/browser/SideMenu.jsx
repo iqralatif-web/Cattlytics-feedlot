@@ -7,7 +7,7 @@ import { matchesName } from './library.js';
 import { MAX_TEXT, moveTo } from './screen.js';
 
 const MOVED = 'application/x-cattlytics-menu';
-const drawing = (name) => Icons[iconExport('Icons/' + name)] || Icons.Dashboard;
+export const drawing = (name) => Icons[iconExport('Icons/' + name)] || Icons.Dashboard;
 
 // The template's own side menu. Until someone changes it, it has the items of the library's Sidebar.
 export function SideMenu({ items, active, onChange }) {

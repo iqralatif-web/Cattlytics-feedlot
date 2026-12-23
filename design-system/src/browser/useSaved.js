@@ -31,6 +31,10 @@ export function useSaved() {
   const [status, setStatus] = useState({});
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  // When each template was last saved with the button.
+  const [kept, setKept] = useState({});
+  // Only people who can edit the page are given its file store, so only they can share.
+  const [files, setFiles] = useState(null);
   const account = useRef(null);
   const waiting = useRef({});
   const timers = useRef({});
@@ -62,7 +66,8 @@ export function useSaved() {
       }
       if (waiting.current[id]) continue;
       say(id, text);
-      asked.current[id]?.({ ok, text, at: record?.at });
+      if (asked.current[id] && ok) setKept((k) => ({ ...k, [id]: record?.at }));
+      asked.current[id]?.({ ok, text });
       delete asked.current[id];
     }
     busy.current[id] = false;
@@ -84,16 +89,48 @@ export function useSaved() {
       save(record, 0);
     });
 
-  function remove(id) {
+  // A shared template is a copy in a file of its own that anyone with its id can read. Nothing else is in it.
+  async function share(record) {
+    const { name, menu, side, items, rows } = record;
+    try {
+      const { id } = await files.upload(new Blob([JSON.stringify({ name, menu, side, items, rows })], { type: 'application/json' }));
+      const saved = await saveNow({ ...record, shares: [...record.shares, { id, at: Date.now() }] });
+      if (saved.ok) return saved;
+      await files.delete(id);
+    } catch (error) {
+      console.error(error);
+    }
+    return null;
+  }
+  async function unshare(record, id) {
+    try {
+      await files.delete(id);
+      return await saveNow({ ...record, shares: record.shares.filter((o) => o.id !== id) });
+    } catch (error) {
+      console.error(error);
+      return null;
+    }
+  }
+
+  // Gives false, and keeps the template, when one of its links could not be turned off.
+  async function remove(id) {
+    try {
+      for (const o of list.find((t) => t.id === id)?.shares ?? []) await files.delete(o.id);
+    } catch (error) {
+      console.error(error);
+      return false;
+    }
     setList((l) => l.filter((o) => o.id !== id));
     writeLocal(readLocal().filter((o) => o.id !== id));
     clearTimeout(timers.current[id]);
     waiting.current[id] = {};
     send(id);
+    return true;
   }
 
   useEffect(() => {
     let live = true;
+    window.claude?.use?.('assets').then((store) => live && setFiles(store), console.error);
     (async () => {
       try {
         const opened = await openAccount();
@@ -115,5 +152,5 @@ export function useSaved() {
     };
   }, []);
 
-  return { list, status, loading, failed, save, saveNow, remove };
+  return { list, status, kept, loading, failed, save, saveNow, remove, share: files && share, unshare };
 }

@@ -45,7 +45,7 @@ function runsIn(root, seen) {
 const within = (box, x, y, pad = 4) => box.width > 0 && x >= box.left - pad && x <= box.right + pad && y >= box.top - pad && y <= box.bottom + pad;
 
 // Shows a component with the texts someone gave it. In a selected one, a click on a text opens it for editing.
-export function TextLayer({ texts = [], selected, onChange, children }) {
+export function TextLayer({ texts = [], selected, usable, onChange, children }) {
   const content = useRef(null);
   const seen = useRef(new WeakMap());
   const latest = useRef({});
@@ -139,7 +139,7 @@ export function TextLayer({ texts = [], selected, onChange, children }) {
 
   return (
     <>
-      <div inert ref={content}>{children}</div>
+      <div inert={!usable} ref={content}>{children}</div>
       {open && <TextInput key={`${open.at} ${open.from}`} open={open} onClose={close} />}
     </>
   );

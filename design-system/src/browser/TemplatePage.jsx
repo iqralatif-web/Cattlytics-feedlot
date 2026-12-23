@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Figma.jsx';
 import { TEMPLATES } from './library.js';
 
-const FILE = import.meta.env.DEV ? 'templates/index.html' : 'templates.html';
+export const FILE = import.meta.env.DEV ? 'templates/index.html' : 'templates.html';
 
 // The screens are laid out for a whole window, so they run in a frame of their own.
 export function TemplatePage({ template }) {
@@ -54,14 +54,7 @@ export function TemplatePage({ template }) {
 
   return (
     <section className={'template' + (full ? ' full' : '')} ref={section}>
-      <div className="view-bar">
-        <nav aria-label="Templates">
-          {TEMPLATES.map((t) => (
-            <a key={t.id} href={'#' + t.id} aria-current={t === template ? 'page' : undefined}>
-              {t.name}
-            </a>
-          ))}
-        </nav>
+      <div className="view-bar is-slim">
         <button aria-label={full ? 'Exit full screen' : 'Full screen'} onClick={full ? leave : enter}>
           <Icon name={full ? 'Close' : 'Expand'} />
           <span>{full ? 'Exit full screen' : 'Full screen'}</span>
