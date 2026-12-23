@@ -38,6 +38,11 @@
 .cl-menu { width: 100%; overflow: hidden; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); }
 .cl-option { width: 100%; height: 47px; display: flex; align-items: center; gap: 8px; padding: 13px 16px; background: #fff; color: rgb(0 0 0 / .85); font-size: 16px; line-height: 21px; cursor: pointer; }
 .cl-option.is-selected { background: var(--cl-black-50); }
+.cl-option.is-item { gap: 12px; padding: 0 16px; color: var(--cl-black-900); line-height: 24px; text-align: left; }
+.cl-option.is-item svg { flex: none; color: var(--cl-black-600); }
+.cl-option.is-item:is(:hover, :focus-visible) { background: var(--cl-black-50); outline-offset: -2px; }
+.cl-option.is-danger, .cl-option.is-danger svg { color: #ff4d4f; }
+.cl-menu hr { height: 1px; margin: 0; border: 0; background: var(--cl-black-200); }
 .cl-option .cl-check { pointer-events: none; }
 .cl-filter { position: relative; width: 100%; }
 .cl-filter > button { width: 100%; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 11px 0 16px; background: #fff; border: 1px solid var(--cl-black-300); border-radius: 8px; color: var(--cl-black-900); font-size: 13px; line-height: 24px; }

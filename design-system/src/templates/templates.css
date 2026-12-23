@@ -4,13 +4,7 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl :focus-visible { outline: 2px solid var(--cl-primary-600); outline-offset: 2px; }
 .tpl-header { position: sticky; top: 0; z-index: 30; grid-column: 1 / -1; }
 .tpl-notices { position: absolute; top: 60px; right: 24px; width: min(440px, 100vw - 32px); }
-/* Open profile menu: the Forms/Dropdown/Menu look, with the items from the reference picture. */
-.tpl-profile { position: absolute; top: 60px; right: 24px; width: 240px; }
-.tpl-profile .cl-option { height: 40px; padding: 0 16px; gap: 12px; color: var(--cl-black-800); font-size: 14px; text-align: left; }
-.tpl-profile .cl-option svg { flex: none; color: var(--cl-black-600); }
-.tpl-profile .cl-option:is(:hover, :focus-visible) { background: var(--cl-black-50); outline-offset: -2px; }
-.tpl-profile .cl-option:last-child { height: 48px; border-top: 1px solid var(--cl-black-200); }
-.tpl-profile .cl-option:last-child, .tpl-profile .cl-option:last-child svg { color: #f5222d; }
+.tpl-profile { position: absolute; top: 60px; right: 24px; width: 280px; }
 .tpl-side { position: sticky; top: var(--header); z-index: 20; height: calc(100vh - var(--header)); overflow: hidden auto; scrollbar-width: none; background: #fff; box-shadow: 2px 0 4px rgb(0 0 0 / .15); }
 .tpl-side > .cl-sidebar { min-height: 100%; box-shadow: none; padding-bottom: 0; }
 .tpl-side .cl-side-collapse { position: sticky; bottom: 0; margin-top: auto; background: #fff; }

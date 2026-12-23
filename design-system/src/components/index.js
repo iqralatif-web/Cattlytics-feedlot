@@ -31,6 +31,7 @@ export * from './Forms/Field.jsx';
 export * from './Forms/FileUpload.jsx';
 export * from './Forms/FilterChip.jsx';
 export * from './Forms/FilterDropdown.jsx';
+export * from './Forms/ProfileMenu.jsx';
 export * from './Forms/InputCompact.jsx';
 export * from './Forms/InputDate.jsx';
 export * from './Forms/InputPassword.jsx';

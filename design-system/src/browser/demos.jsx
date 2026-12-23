@@ -96,6 +96,8 @@ export const DEMOS = {
   'Forms/Dropdown/Filter Option': demo('Forms/FilterDropdown', 'FilterOption', (v) => <C.FilterOption label="Option" state={v.State} />),
   'Forms/Dropdown/Option': demo('Forms/Menu', 'Option', (v) => <C.Option label="Option" selected={v.Selected === 'Yes'} />),
   'Forms/Dropdown/Menu': demo('Forms/Menu', 'Menu', () => <C.Menu>{OPTIONS.map((o) => <C.Option key={o} label={o} />)}</C.Menu>),
+  'Forms/Dropdown/Menu Item': demo('Forms/ProfileMenu', 'MenuItem', (v) => <C.Menu role="menu" aria-label="Menu" style={{ boxShadow: 'none', borderRadius: 0 }}><C.MenuItem icon={I.User} label="Menu item" type={v.Type} highlighted={v.State === 'Highlighted'} /></C.Menu>),
+  'Forms/Dropdown/Profile Menu': demo('Forms/ProfileMenu', 'ProfileMenu', () => <C.ProfileMenu />),
   'Forms/File Upload/Default': demo('Forms/FileUpload', 'FileUpload', () => <C.FileUpload title="Drag and drop your file here" supportedFiles="Files Supported: XLSX, CSV" accept=".xlsx,.csv" />),
   'Forms/Checkbox': demo('Forms/Checkbox', 'Checkbox', (v) => <C.Checkbox shape={v.Shape} defaultChecked={v.Checked === 'Yes'} aria-label="Checkbox" />),
   'Forms/Checkbox/Field': demo('Forms/Checkbox', 'CheckboxField', (v) => <C.CheckboxField label="Checkbox label" defaultChecked={v.Checked === 'Yes'} />),
