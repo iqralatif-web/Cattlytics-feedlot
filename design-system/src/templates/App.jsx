@@ -25,6 +25,8 @@ export function App() {
   }, []);
   useEffect(() => {
     window.scrollTo(0, 0);
+    // The design system page shows these screens in a frame and highlights the current one in its side panel.
+    if (window.parent !== window) window.parent.postMessage({ template: page }, '*');
     // The menu is longer than the screen, so bring the current page's item into view.
     const item = side.current.querySelector('[aria-current]');
     const { top: from, height } = side.current.getBoundingClientRect();

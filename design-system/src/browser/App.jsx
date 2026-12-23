@@ -3,6 +3,7 @@ import { resolveRoute } from './library.js';
 import { Icon, LibraryContext, Logo } from './Figma.jsx';
 import { Sidebar } from './Sidebar.jsx';
 import { ListPage } from './ListPage.jsx';
+import { TemplatePage } from './TemplatePage.jsx';
 import { DetailPage } from './DetailPage.jsx';
 
 const currentHash = () => window.location.hash.slice(1);
@@ -24,7 +25,7 @@ export function App({ library, saved }) {
   const route = useMemo(() => resolveRoute(library, hash), [library, hash]);
   const [query, setQuery] = useState(saved.q || '');
   const [filter, setFilter] = useState(saved.f || '');
-  const [open, setOpen] = useState(() => new Set(['Foundations', 'Navigation', 'Actions', ...ancestors(route)]));
+  const [open, setOpen] = useState(() => new Set(['Templates', 'Foundations', 'Navigation', 'Actions', ...ancestors(route)]));
   const [menuOpen, setMenuOpen] = useState(false);
   const main = useRef(null);
   const menuButton = useRef(null);
@@ -84,13 +85,17 @@ export function App({ library, saved }) {
           onNavigate={() => setMenuOpen(false)}
         />
         <main id="main" ref={main} tabIndex={-1}>
-          <div className="wrap" id="view">
-            {route.item ? (
-              <DetailPage key={route.item.id} item={route.item} />
-            ) : (
-              <ListPage category={route.category} query={query} onQuery={setQuery} />
-            )}
-          </div>
+          {route.template ? (
+            <TemplatePage template={route.template} />
+          ) : (
+            <div className="wrap" id="view">
+              {route.item ? (
+                <DetailPage key={route.item.id} item={route.item} />
+              ) : (
+                <ListPage category={route.category} query={query} onQuery={setQuery} />
+              )}
+            </div>
+          )}
         </main>
         <div id="shade" onClick={() => setMenuOpen(false)} />
       </div>

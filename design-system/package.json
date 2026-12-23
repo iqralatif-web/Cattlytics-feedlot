@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run build:templates && cp templates/dist/index.html dist/templates.html",
     "dev:templates": "vite templates --config vite.config.js",
     "build:templates": "vite build templates --config vite.config.js",
     "preview": "vite preview",

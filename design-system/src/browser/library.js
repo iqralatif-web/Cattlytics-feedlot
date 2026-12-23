@@ -1,5 +1,12 @@
 export const CATEGORIES = ['Foundations', 'Navigation', 'Actions', 'Forms', 'Data Display', 'Feedback', 'States', 'Icons'];
 
+// The screens in src/templates. `page` is the screen's name in their App.
+export const TEMPLATES = [
+  { id: 't-dashboard', name: 'Dashboard', page: 'Dashboard' },
+  { id: 't-cattle', name: 'Manage Cattle', page: 'Cattle' },
+  { id: 't-analytics', name: 'Analytics', page: 'Analytics' },
+];
+
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export function indexLibrary(entries) {
@@ -18,6 +25,8 @@ export function indexLibrary(entries) {
 export function resolveRoute(library, hash) {
   const item = library.byId[hash];
   if (item) return { item, category: item.category };
+  const template = TEMPLATES.find((t) => t.id === hash);
+  if (template) return { template, category: 'Templates' };
   return { category: CATEGORIES.find((c) => slug(c) === hash) || '' };
 }
 

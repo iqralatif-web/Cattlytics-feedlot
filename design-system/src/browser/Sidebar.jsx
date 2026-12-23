@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { CATEGORIES, componentsIn, matchesName, slug } from './library.js';
+import { CATEGORIES, componentsIn, matchesName, slug, TEMPLATES } from './library.js';
 import { Icon, LibraryContext, Logo } from './Figma.jsx';
 
 const CATEGORY_ICONS = {
@@ -74,7 +74,7 @@ function Tree({ route, filter, open, onToggle, onNavigate }) {
 
   useEffect(() => {
     nav.current.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
-  }, [route.category, route.item]);
+  }, [route]);
 
   const link = (item, label) => (
     <a key={item.id} className="lk" href={'#' + item.id} title={item.name} aria-current={route.item === item ? 'page' : undefined}>
@@ -114,6 +114,8 @@ function Tree({ route, filter, open, onToggle, onNavigate }) {
     });
   };
 
+  const templates = TEMPLATES.filter((t) => !term || matchesName({ name: `Templates/${t.name}` }, term));
+
   const sections = CATEGORIES.map((category) => {
     const shown = items.filter((o) => o.category === category && (!term || matchesName(o, term)));
     if (!shown.length) return null;
@@ -140,8 +142,28 @@ function Tree({ route, filter, open, onToggle, onNavigate }) {
   }).filter(Boolean);
 
   return (
-    <nav id="tree" ref={nav} aria-label="Components" onClick={(e) => e.target.closest('a') && onNavigate()}>
-      {sections.length ? sections : <p className="none">Nothing matches “{filter}”.</p>}
+    <nav id="tree" ref={nav} aria-label="Templates and components" onClick={(e) => e.target.closest('a') && onNavigate()}>
+      {templates.length > 0 && (
+        <div>
+          <div className="cat">
+            <button onClick={() => onToggle('Templates')}>
+              Templates
+              <span className="n">{templates.length}</span>
+            </button>
+            <Toggle open={isOpen('Templates')} label="Templates" onClick={() => onToggle('Templates')} />
+          </div>
+          {isOpen('Templates') && (
+            <div className="kids">
+              {templates.map((t) => (
+                <a key={t.id} className="lk" href={'#' + t.id} aria-current={route.template === t ? 'page' : undefined}>
+                  <Highlight text={t.name} term={term} />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      {sections.length || templates.length ? sections : <p className="none">Nothing matches “{filter}”.</p>}
     </nav>
   );
 }
