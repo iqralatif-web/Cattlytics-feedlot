@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Header, NotificationPanel, ProfileMenu, Sidebar, Toast } from '../components';
+import { AddRanch, Backdrop, Header, NotificationPanel, ProfileMenu, RanchSwitcher, Sidebar, Toast } from '../components';
 import { Analytics } from './Analytics.jsx';
 import { Dashboard } from './Dashboard.jsx';
-import { CATTLE, NOTICES, RANCHES } from './data.js';
+import { CATTLE, NOTICES, ORGANIZATIONS, RANCHES } from './data.js';
 import { ManageCattle } from './ManageCattle.jsx';
-import { AddRanch, RanchSwitcher } from './Ranches.jsx';
 
 const PAGES = { Dashboard, Cattle: ManageCattle, Analytics };
 const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() === window.location.hash.slice(1)) || 'Dashboard';
@@ -71,14 +70,14 @@ export function App() {
     <div className="tpl">
       <div className="tpl-header" ref={top}>
         <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')}>
-          <div className="tpl-ranches" onClickCapture={() => setHeader('Default')}><RanchSwitcher ranches={ranches} current={ranch} onChange={setRanch} onAdd={() => setAdding(true)} /></div>
+          <div onClickCapture={() => setHeader('Default')}><RanchSwitcher ranches={ranches} current={ranch} onChange={setRanch} onAdd={() => setAdding(true)} /></div>
         </Header>
         {header === 'Profile open' && <div className="tpl-profile"><ProfileMenu autoFocus onSelect={(name) => { setHeader('Default'); soon(name); }} /></div>}
         {header === 'Notifications open' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
       </div>
       <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
       <main className="tpl-main"><Page ranch={ranch.name} cattle={cattle} setCattle={setCattle} notify={notify} soon={soon} go={go} /></main>
-      {adding && <AddRanch ranches={ranches} onClose={() => setAdding(false)} onAdd={(added) => { setRanches([...ranches, added]); setRanch(added); setAdding(false); notify(`${added.name} added.`); }} />}
+      {adding && <Backdrop label="Add Ranch" onClose={() => setAdding(false)}><AddRanch ranches={ranches} organizations={ORGANIZATIONS} onClose={() => setAdding(false)} onAdd={(added) => { setRanches([...ranches, added]); setRanch(added); setAdding(false); notify(`${added.name} added.`); }} /></Backdrop>}
       {toast && <div className="tpl-toast"><Toast key={toast.key} type={toast.type} onClose={() => setToast(null)}>{toast.message}</Toast></div>}
     </div>
   );

@@ -102,3 +102,4 @@
 .cl-range b + b { left: calc(var(--to) - 7px); }
 .cl-range span { position: absolute; top: 44px; left: 0; color: rgb(0 0 0 / .45); }
 .cl-range span + span { left: auto; right: 0; }
+.cl-choices .cl-field-box { height: auto; min-height: 56px; flex-wrap: wrap; padding: 16px; }

@@ -49,3 +49,19 @@
 .cl-step.is-active i::after { background: var(--cl-primary-600); }
 .cl-step-dots { display: flex; gap: 3px; padding-top: 14.5px; }
 .cl-step-dots i { width: 3px; height: 3px; flex: none; border-radius: 50%; background: #a1aebe; }
+.cl-ranches { display: flex; align-items: center; gap: 8px; }
+.cl-ranches > .cl-icon-button.is-outline { background: var(--cl-black-100); border: 0; }
+.cl-ranches > .cl-icon-button.is-outline:hover, .cl-ranch > button:hover { background: var(--cl-black-200); }
+.cl-ranch { position: relative; }
+.cl-ranch > button { height: 40px; max-width: 220px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; background: #fff; border: 1px solid var(--cl-black-300); border-radius: 50px; color: #222; font: 400 14px/22px Rubik, sans-serif; cursor: pointer; }
+.cl-ranch > button svg { flex: none; }
+.cl-ranch > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-ranch .cl-menu { position: absolute; top: 48px; left: 0; width: 280px; max-height: 320px; padding: 4px; overflow-y: auto; }
+.cl-ranch-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+.cl-ranch-option.is-active { background: var(--cl-black-50); }
+.cl-ranch-option[aria-selected='true'] { background: var(--cl-primary-50); color: var(--cl-primary-600); }
+.cl-ranch-option > span { display: grid; justify-items: start; gap: 4px; }
+.cl-ranch-option b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 24px; font-weight: 500; }
+.cl-ranch-option small { padding: 2px 8px; border-radius: 50px; background: #eff4fa; color: var(--cl-black-700); font-size: 12px; line-height: 16px; }
+.cl-ranch-option[aria-selected='true'] small { background: #fff; }
+.cl-header .cl-ranches { margin-right: 8px; }
