@@ -23,8 +23,7 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-fill > .cl-widget { height: 100%; min-height: 300px; }
 .tpl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tpl-center { margin: auto; }
-.tpl-heading { display: flex; align-items: center; justify-content: space-between; }
-.tpl-heading > div { width: 104px; }
+.tpl-year { width: 104px; }
 
 /* The KPI card fills its column, with the drawing and caret held to the right edge. */
 .tpl-kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
@@ -32,10 +31,14 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-kpis .cl-kpi > svg:first-child { left: auto; right: 0; }
 .tpl-kpis .cl-kpi > svg:last-child { left: auto; right: 16px; }
 .tpl-kpis .cl-kpi[aria-pressed='true']::after { border-color: var(--cl-primary-600); }
-.tpl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tpl-panel { background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; }
+.tpl-panel > .cl-table { border-width: 1px 0 0; border-radius: 0 0 8px 8px; }
+.tpl-panel > .tpl-cards { padding: 0 12px 12px; }
+.tpl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
 .tpl-toolbar > div { width: 124px; }
-.tpl-toolbar > .tpl-search { width: 240px; }
-.tpl-toolbar > .is-wide { width: 160px; }
+.tpl-toolbar > .tpl-search { width: 200px; }
+.tpl-search input:focus-visible { outline: 0; }
+.tpl-toolbar > .is-wide { width: 144px; }
 .tpl-toolbar > span { flex: 1; }
 .tpl-toolbar > .cl-view-switch { width: 96px; }
 .tpl-toolbar > .tpl-columns { position: relative; width: auto; }
@@ -43,7 +46,7 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .tpl-pages p { margin: 0; color: var(--cl-black-600); font-size: 14px; line-height: 20px; }
 .tpl-bulk { position: sticky; bottom: 0; z-index: 10; margin: auto -16px -16px; }
-.tpl-empty { display: grid; justify-items: center; gap: 16px; padding: 40px 16px; background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; }
+.tpl-empty { display: grid; justify-items: center; gap: 16px; padding: 40px 16px; border-top: 1px solid var(--cl-black-200); }
 
 /* Compact spacing, asked for on these screens only. The components keep their Figma padding elsewhere. */
 .tpl .cl-page-header { min-height: 0; padding: 12px 16px; }

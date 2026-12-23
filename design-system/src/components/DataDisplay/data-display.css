@@ -173,6 +173,7 @@ i.cl-avatar { font-style: normal; }
 .cl-chart > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .cl-chart.is-bar { gap: 16px; }
 .cl-chart.is-bar b { color: var(--cl-black-900); font-size: 16px; line-height: 24px; font-weight: 500; }
+.cl-chart.is-bar header > b { margin-right: auto; }
 .cl-chart.is-bar header > span { display: flex; gap: 16px; }
 .cl-chart.is-bar header > span > span { display: flex; align-items: center; gap: 8px; color: var(--cl-black-800); font-size: 14px; line-height: 24px; }
 .cl-chart.is-bar header i, .cl-donut i { width: 12px; height: 12px; flex: none; border-radius: 50%; }

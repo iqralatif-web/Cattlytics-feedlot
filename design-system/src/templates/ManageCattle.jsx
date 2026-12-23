@@ -105,34 +105,35 @@ export function ManageCattle({ cattle, setCattle, notify, soon }) {
       <div className="tpl-kpis">
         {KPIS.map(([label, type]) => <KpiCard key={label} value={count(type)} label={label} aria-pressed={filters.type === type} onClick={() => filter({ type })} />)}
       </div>
-      <div className="tpl-toolbar">
-        <div className="tpl-search"><InputSearch placeholder={`Search by ${searchBy}`} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} /></div>
-        <div><FilterDropdown placeholder="Search by" options={Object.keys(SEARCH_BY)} value={searchBy} onChange={(v) => { setSearchBy(v); setPage(1); }} /></div>
-        <div className="is-wide"><Choice as={FilterDropdown} clear="All locations" placeholder="Select location" options={LOCATIONS} value={filters.location} onChange={(location) => filter({ location })} /></div>
-        <div className="is-wide"><Choice as={FilterDropdown} clear="All groups" placeholder="Select group" options={GROUPS} value={filters.group} onChange={(group) => filter({ group })} /></div>
-        <span />
-        <ViewSwitch selected={view} onChange={setView} />
-        <div className="tpl-columns" onKeyDown={(e) => e.key === 'Escape' && setChoosing(false)} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setChoosing(false)}>
-          <UtilityButton icon={I.Table} aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Columns ({columns.length})</UtilityButton>
-          {choosing && (
-            <div tabIndex={-1} role="group" aria-label="Columns">
-              {COLUMNS.slice(1).map((c) => <CheckboxField key={c.key} label={c.label} checked={!hidden.includes(c.key)} onChange={(e) => setHidden(e.target.checked ? hidden.filter((k) => k !== c.key) : [...hidden, c.key])} />)}
-            </div>
-          )}
+      <div className="tpl-panel">
+        <div className="tpl-toolbar">
+          <div className="tpl-search"><InputSearch placeholder={`Search by ${searchBy}`} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} /></div>
+          <div><FilterDropdown placeholder="Search by" options={Object.keys(SEARCH_BY)} value={searchBy} onChange={(v) => { setSearchBy(v); setPage(1); }} /></div>
+          <div className="is-wide"><Choice as={FilterDropdown} clear="All locations" placeholder="Select location" options={LOCATIONS} value={filters.location} onChange={(location) => filter({ location })} /></div>
+          <div className="is-wide"><Choice as={FilterDropdown} clear="All groups" placeholder="Select group" options={GROUPS} value={filters.group} onChange={(group) => filter({ group })} /></div>
+          <span />
+          <ViewSwitch selected={view} onChange={setView} />
+          <div className="tpl-columns" onKeyDown={(e) => e.key === 'Escape' && setChoosing(false)} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setChoosing(false)}>
+            <UtilityButton icon={I.Table} aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Columns ({columns.length})</UtilityButton>
+            {choosing && (
+              <div tabIndex={-1} role="group" aria-label="Columns">
+                {COLUMNS.slice(1).map((c) => <CheckboxField key={c.key} label={c.label} checked={!hidden.includes(c.key)} onChange={(e) => setHidden(e.target.checked ? hidden.filter((k) => k !== c.key) : [...hidden, c.key])} />)}
+              </div>
+            )}
+          </div>
+          <UtilityButton icon={I.EditLine} onClick={() => soon('Edit')}>Edit</UtilityButton>
+          <FilterButton state={filters.breed || filters.detail ? 'Applied' : 'Default'} onClick={() => setDraft(filters)} />
         </div>
-        <UtilityButton icon={I.EditLine} onClick={() => soon('Edit')}>Edit</UtilityButton>
-        <FilterButton state={filters.breed || filters.detail ? 'Applied' : 'Default'} onClick={() => setDraft(filters)} />
+        {!rows.length ? (
+          <div className="tpl-empty"><EmptyState title="No cattle found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={clear}>Clear search and filters</UtilityButton></div>
+        ) : view === 'Right' ? (
+          <Table label="Cattle" columns={columns} rows={rows} selected={picked.filter((id) => onPage.includes(id))} onSelect={(ids) => setPicked([...picked.filter((id) => !onPage.includes(id)), ...ids])} onOpen={(row) => soon(`The page for ${row.earTag}`)} />
+        ) : (
+          <div className="tpl-cards">
+            {rows.map((c) => <CattleCard key={c.id} earTag={c.earTag} type={c.type} typeIcon={TYPE_ICONS[c.type]} status={c.status} detail={c.detail} selected={picked.includes(c.id)} onSelect={(on) => setPicked(on ? [...picked, c.id] : picked.filter((id) => id !== c.id))} />)}
+          </div>
+        )}
       </div>
-
-      {!rows.length ? (
-        <div className="tpl-empty"><EmptyState title="No cattle found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={clear}>Clear search and filters</UtilityButton></div>
-      ) : view === 'Right' ? (
-        <Table label="Cattle" columns={columns} rows={rows} selected={picked.filter((id) => onPage.includes(id))} onSelect={(ids) => setPicked([...picked.filter((id) => !onPage.includes(id)), ...ids])} onOpen={(row) => soon(`The page for ${row.earTag}`)} />
-      ) : (
-        <div className="tpl-cards">
-          {rows.map((c) => <CattleCard key={c.id} earTag={c.earTag} type={c.type} typeIcon={TYPE_ICONS[c.type]} status={c.status} detail={c.detail} selected={picked.includes(c.id)} onSelect={(on) => setPicked(on ? [...picked, c.id] : picked.filter((id) => id !== c.id))} />)}
-        </div>
-      )}
       <div className="tpl-pages">
         <p>Showing page {current} of {pages}, {found.length} animals total</p>
         <Pagination count={pages} page={current} onChange={setPage} />

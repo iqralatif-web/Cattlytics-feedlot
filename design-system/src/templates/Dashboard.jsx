@@ -85,17 +85,16 @@ export function Dashboard({ ranch, cattle, notify, soon, go }) {
         </Widget>
       </div>
 
-      <div className="tpl-heading">
-        <h2>Team and Finances</h2>
-        <div><FilterDropdown placeholder="Year" options={Object.keys(FINANCES).reverse()} value={year} onChange={setYear} /></div>
-      </div>
+      <h2>Team and Finances</h2>
       <div className="tpl-thirds tpl-fill">
         <Widget title="Workers" onViewAll={() => go('Users')}>
           <WorkerItem initials="JD" name="John Doe" lastSeen="Active 2h ago" lastActivity="Last Activity | Weight Measurement | 2h ago" tags={steers.slice(0, 2)} more={10} />
           <WorkerItem initials="ML" name="Maria Lopez" lastSeen="Active 4h ago" lastActivity="Last Activity | Pregnancy Check | 4h ago" tags={exposed.slice(0, 2)} more={10} />
         </Widget>
         <div className="tpl-two">
-          <BarChart key={year} title={`Finances ${year}`} series={['Income', 'Expenses']} max={25000} steps={5} format={(v) => (v ? `${v / 1000}k` : '0')} data={FINANCES[year]} />
+          <BarChart title={`Finances ${year}`} series={['Income', 'Expenses']} max={25000} steps={5} format={(v) => (v ? `${v / 1000}k` : '0')} data={FINANCES[year]}>
+            <div className="tpl-year"><FilterDropdown placeholder="Year" options={Object.keys(FINANCES).reverse()} value={year} onChange={setYear} /></div>
+          </BarChart>
         </div>
       </div>
     </>

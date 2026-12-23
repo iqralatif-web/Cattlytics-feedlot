@@ -2,8 +2,8 @@ const COLORS = ['#25A96D', '#FFC069'];
 const TOP = 12;
 const BASE = 212;
 
-// Two series, as in Figma. A row is { label, values: [income, expenses] }. The axis runs from 0 to max.
-export function BarChart({ title, series, data, max, steps = 4, format = String }) {
+// Two series, as in Figma. A row is { label, values: [income, expenses] }. The axis runs from 0 to max. Children go after the legend, such as a year filter.
+export function BarChart({ title, series, data, max, steps = 4, format = String, children }) {
   // Figma draws six months with 16 px bars. More months get slimmer bars with a small gap, so the chart stays light.
   const slot = 492 / data.length;
   const bar = Math.min(16, 96 / data.length);
@@ -14,8 +14,10 @@ export function BarChart({ title, series, data, max, steps = 4, format = String 
       <header>
         <b>{title}</b>
         <span>{series.map((name, i) => <span key={name}><i style={{ background: COLORS[i] }} />{name}</span>)}</span>
+        {children}
       </header>
-      <svg viewBox="0 0 556 244" role="img" aria-label={`${title}. ${data.map((o) => `${o.label}: ${series.map((s, i) => `${s} ${format(o.values[i])}`).join(', ')}`).join('. ')}`}>
+      {/* the key replays the entrance animation when the title changes, such as for another year */}
+      <svg key={title} viewBox="0 0 556 244" role="img" aria-label={`${title}. ${data.map((o) => `${o.label}: ${series.map((s, i) => `${s} ${format(o.values[i])}`).join(', ')}`).join('. ')}`}>
         {Array.from({ length: steps + 1 }, (_, i) => {
           const y = TOP + (i * (BASE - TOP)) / steps;
           return (
