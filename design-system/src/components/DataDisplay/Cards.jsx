@@ -98,10 +98,11 @@ export function ImportStatusCard({ status, count, title, description, selected, 
   );
 }
 
-export function KpiCard({ value, label, ...props }) {
+// illustration replaces the cattle drawing in the corner.
+export function KpiCard({ value, label, illustration = <KpiIllustration />, ...props }) {
   return (
     <button type="button" className="cl-kpi" {...props}>
-      <KpiIllustration />
+      {illustration}
       <b>{value}</b>
       <span>{label}</span>
       <RightCaret size={16} />

@@ -28,7 +28,7 @@ body { margin: 0; background: var(--cl-black-50); }
 /* The KPI card fills its column, with the drawing and caret held to the right edge. */
 .tpl-kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .tpl-kpis .cl-kpi { width: 100%; }
-.tpl-kpis .cl-kpi > svg:first-child { left: auto; right: 0; }
+.tpl-kpis .cl-kpi > svg:first-child { left: auto; right: 2px; top: 2px; }
 .tpl-kpis .cl-kpi > svg:last-child { left: auto; right: 16px; }
 .tpl-kpis .cl-kpi[aria-pressed='true']::after { border-color: var(--cl-primary-600); }
 .tpl-panel { background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; }
@@ -53,7 +53,7 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl .cl-page-actions { gap: 8px; }
 .tpl .cl-summary { height: 68px; gap: 12px; padding: 8px 12px; }
 .tpl .cl-summary .cl-disc { width: 48px; height: 48px; }
-.tpl .cl-summary b { line-height: 28px; }
+.tpl .cl-summary b { font-size: 20px; line-height: 24px; }
 .tpl .cl-summary span { font-size: 16px; line-height: 20px; }
 .tpl .cl-latest, .tpl .cl-latest > div:first-child, .tpl .cl-location { gap: 8px; padding: 12px; }
 .tpl .cl-widget { gap: 12px; padding: 0 12px; }
