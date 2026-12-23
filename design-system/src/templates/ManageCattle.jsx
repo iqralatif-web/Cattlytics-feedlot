@@ -4,6 +4,7 @@ import {
 } from '../components';
 import { BREEDS, GROUPS, LOCATIONS, TYPE_ICONS } from './data.js';
 import { filterCattle } from './filterCattle.js';
+import { KPIS } from './widgets.jsx';
 
 const PAGE_SIZE = 12;
 const SEARCH_BY = { 'Ear Tag': 'earTag', Name: 'name', 'Electronic ID': 'electronicId' };
@@ -15,17 +16,6 @@ const COLUMNS = [
   { key: 'breed', label: 'Breed', width: 130 },
   { key: 'weight', label: 'Cattle Weights', width: 150 },
   { key: 'electronicId', label: 'Electronic ID', width: 160 },
-];
-// The view boxes cut the empty edges off the icons, so the drawings are about the same height.
-const art = (Icon, color, viewBox, style) => <Icon width={45} height={38} color={color} viewBox={viewBox} preserveAspectRatio="xMaxYMid meet" style={style} />;
-const KPIS = [
-  ['Total Animals', '', art(I.Cattle, '#e0e9c7', '0 3 24 18')],
-  ['Bulls', 'Bull', art(I.Lots, '#e6dac5', '0.9 3.5 22.2 17')],
-  ['Cows', 'Cow', art(I.Cow, '#cae8d0', '0.2 2.8 23.6 17.8')],
-  ['Calves', 'Calf', art(I.Calving, '#c9e0e8', '1.1 3.5 21.8 17', { transform: 'scaleX(-1)' })],
-  ['Repl. Heifers', 'Replacement Heifer', art(I.ReplacementHeifer, '#e3c4c4', '2 3 19.5 18')],
-  ['Steers', 'Steer', art(I.Steer, '#e3c4e5', '5 3 14 18')],
-  ['Pregnant Cows', 'Pregnant Cow', art(I.PregnantCows, '#c0c7e6', '3 5 18 14.4')],
 ];
 const NONE = { type: '', location: '', group: '', breed: '', detail: '' };
 const ANY = 'Any';

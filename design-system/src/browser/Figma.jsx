@@ -29,7 +29,7 @@ export function Live({ item, variant, scale = 1 }) {
   if (svg) return <FigmaSvg svg={svg} width={+(w * scale).toFixed(2)} height={+(h * scale).toFixed(2)} />;
   return (
     <div className="live" style={{ width: w * scale, minHeight: h * scale, height: scale < 1 ? h * scale : undefined }}>
-      <div style={{ width: w, transform: scale === 1 ? undefined : `scale(${scale})` }}>{demoFor(item).render(parseVariant(variant.name))}</div>
+      <div style={{ width: w, transform: scale === 1 ? undefined : `scale(${scale})` }}>{(item.render || demoFor(item).render)(parseVariant(variant.name))}</div>
     </div>
   );
 }

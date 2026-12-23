@@ -43,4 +43,4 @@ These states have no Figma design, so they are left out or fall back to the brow
 
 ## Own templates
 
-"Create new template" opens a blank screen (`src/browser/Builder.jsx`). `useSaved.js` keeps each template in the browser at once and then in `data/users/<id>` of the published page's database, which only that person can read. The published page must declare the `db` and `user` capabilities for that. Without them, templates stay in the browser.
+"Create new template" opens the page builder (`src/browser/Builder.jsx`): the top bar, the side menu and rows of containers. `src/browser/widgets.jsx` lists the widgets it offers, most of them the cards from `src/templates/widgets.jsx`. `FreeBuilder.jsx` opens templates saved before there were containers. `useSaved.js` keeps each template in the browser at once and then in `data/users/<id>` of the published page's database, which only that person can read. The published page must declare the `db` and `user` capabilities for that. Without them, templates stay in the browser.

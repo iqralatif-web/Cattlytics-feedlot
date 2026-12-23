@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CATEGORIES, closestVariant, componentsIn, indexLibrary, matchesAll, parseVariant, promptFor, resolveRoute } from './library.js';
-import { merge, snap, tidy } from './screen.js';
+import { addBelow, addBeside, cellsOf, merge, movePiece, removeCell, resizeCell, snap, startRows, stepPiece, tidy, withItems } from './screen.js';
 
 const library = indexLibrary(JSON.parse(readFileSync(new URL('../../public/library.json', import.meta.url))));
 
@@ -42,4 +42,38 @@ test('own templates: position, saved copies and broken data', () => {
   assert.deepEqual(merge([newer], [a, b]), [newer, b]);
   assert.deepEqual(tidy({ id: 'a', items: [null, { component: 'X', x: 'no', y: 1 }, { key: 'k', component: 'X', variant: 'V', x: 1, y: 2 }] }).items, [{ key: 'k', component: 'X', variant: 'V', x: 1, y: 2 }]);
   assert.deepEqual(tidy(null).items, []);
+});
+
+test('page layout: shares of a row, moving and removing', () => {
+  const shares = (rows) => rows.map((r) => r.cells.map((c) => +c.f.toFixed(3)));
+  let rows = startRows();
+  const [first] = cellsOf(rows);
+  rows = addBeside(rows, first.key);
+  assert.deepEqual(shares(rows), [[0.5, 0.5]]);
+  rows = resizeCell(rows, first.key, 0.75);
+  assert.deepEqual(shares(rows), [[0.75, 0.25]]);
+  assert.deepEqual(shares(resizeCell(rows, first.key, 2)), [[0.9, 0.1]]);
+  const second = cellsOf(rows)[1].key;
+  const short = resizeCell(rows, second, 0.125);
+  assert.deepEqual(shares(short), [[0.75, 0.125]]);
+  assert.deepEqual(shares(addBeside(short, second)), [[0.75, 0.125, 0.125]]);
+  assert.deepEqual(shares(removeCell(rows, first.key)), [[1]]);
+  assert.equal(cellsOf(removeCell(startRows(), 'none')).length, 1);
+  rows = addBelow(rows, first.key);
+  assert.deepEqual(shares(rows), [[0.75, 0.25], [1]]);
+  assert.deepEqual(shares(removeCell(rows, rows[1].cells[0].key)), [[0.75, 0.25]]);
+
+  const keys = (r) => cellsOf(r).map((c) => c.items.map((o) => o.key).join(''));
+  rows = withItems(rows, first.key, () => ['a', 'b', 'c'].map((key) => ({ key, component: 'X', variant: '' })));
+  assert.deepEqual(keys(movePiece(rows, 'a', first.key, 2)), ['bac', '', '']);
+  assert.deepEqual(keys(movePiece(rows, 'c', first.key, 0)), ['cab', '', '']);
+  assert.deepEqual(keys(movePiece(rows, 'a', second, 0)), ['bc', 'a', '']);
+  assert.deepEqual(keys(stepPiece(rows, 'a', 1)), ['bac', '', '']);
+  assert.deepEqual(keys(stepPiece(rows, 'c', 1)), ['ab', 'c', '']);
+  assert.deepEqual(keys(stepPiece(rows, 'a', -1)), ['abc', '', '']);
+
+  assert.deepEqual(tidy({ id: 'a', at: 1, rows }).rows, rows);
+  assert.equal(cellsOf(tidy({ id: 'a' }).rows).length, 1);
+  assert.deepEqual(shares(tidy({ id: 'a', rows: [{ cells: [{ f: 1 }, { f: 'x' }] }, null, {}] }).rows), [[0.909, 0.091]]);
+  assert.equal(tidy({ id: 'a', items: [{ component: 'X', x: 0, y: 0 }] }).rows, undefined);
 });

@@ -1,243 +1,265 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Backdrop, Modal } from '../components';
-import { Icon, LibraryContext, Live, Preview } from './Figma.jsx';
-import { CATEGORIES, componentsIn, matchesName } from './library.js';
-import { SCREEN, snap } from './screen.js';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { Header, IconButton, Icons as I, RanchSwitcher, Sidebar } from '../components';
+import { RANCHES } from '../templates/data.js';
+import '../templates/templates.css';
+import { BuilderFrame, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
+import { Icon } from './Figma.jsx';
+import { FreeBuilder } from './FreeBuilder.jsx';
+import { demoFor } from './demos.jsx';
+import { parseVariant } from './library.js';
+import { addBelow, addBeside, cellOf, cellsOf, MAX_CELLS, movePiece, removeCell, resizeCell, SCREEN, stepPiece, withItems } from './screen.js';
 
-const TYPE = 'application/x-cattlytics';
-const label = (item) => item.name.split('/').slice(1).join('/').replace(/\/Default$/, '');
-const variantLabel = (name) => name.split(', ').map((p) => p.slice(p.indexOf('=') + 1)).join(', ');
+const PLACED = 'application/x-cattlytics-placed';
 
-// The list beside the screen. Drag a component from it, or click one to place it.
-function Picker({ onAdd }) {
-  const { items } = useContext(LibraryContext);
-  const [filter, setFilter] = useState('');
-  const groups = CATEGORIES.map((c) => [c, componentsIn(items, c).filter((o) => !filter.trim() || matchesName(o, filter))]).filter(([, found]) => found.length);
+export const Builder = (props) => (props.record.rows ? <LayoutBuilder {...props} /> : <FreeBuilder {...props} />);
+
+// The same top bar and side menu as in the screen templates.
+function Shell({ children }) {
   return (
-    <>
-      <label className="field">
-        <Icon name="Search" />
-        <input id="picker-filter" type="search" placeholder="Filter..." aria-label="Filter the components to add" autoComplete="off" value={filter} onChange={(e) => setFilter(e.target.value)} />
-      </label>
-      <div className="parts">
-        {groups.map(([category, found]) => (
-          <section key={category} aria-label={category}>
-            <h3>{category}</h3>
-            <div className={category === 'Icons' ? 'glyphs' : undefined}>
-              {found.map((item) => (
-                // Not a button element: Firefox does not drag those.
-                <div
-                  key={item.id}
-                  className="part"
-                  role="button"
-                  tabIndex={0}
-                  draggable
-                  title={label(item)}
-                  aria-label={`Add ${label(item)}`}
-                  onDragStart={(e) => {
-                    e.dataTransfer.setData(TYPE, item.name);
-                    e.dataTransfer.effectAllowed = 'copy';
-                  }}
-                  onClick={() => onAdd(item)}
-                  onKeyDown={(e) => {
-                    if (e.key !== 'Enter' && e.key !== ' ') return;
-                    e.preventDefault();
-                    onAdd(item);
-                  }}
-                >
-                  {category === 'Icons' ? <Icon name={item.name.slice('Icons/'.length)} /> : <Preview item={item} variants={item.variants.slice(0, 1)} width={240} height={76} />}
-                  {category !== 'Icons' && <span>{label(item)}</span>}
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
-        {!groups.length && <p className="none">No components match "{filter.trim()}".</p>}
+    <div className="tpl">
+      <div className="tpl-header" inert>
+        <Header count={2} initials="BC" name="Ben Carter">
+          <div className="tpl-ranches"><RanchSwitcher ranches={RANCHES} current={RANCHES[1]} /><IconButton type="Soft" icon={I.Plus} label="Add Ranch" /></div>
+        </Header>
       </div>
-    </>
+      <div className="tpl-side" inert><Sidebar /></div>
+      <main className="tpl-main">{children}</main>
+    </div>
   );
 }
 
-export function Builder({ record, status, slot, onSave, onRemove, onBrowse, onAdded }) {
-  const { byName } = useContext(LibraryContext);
-  const [selected, setSelected] = useState(null);
-  const [drag, setDrag] = useState(null);
-  const [over, setOver] = useState(false);
-  const [past, setPast] = useState([]);
-  const [asking, setAsking] = useState(false);
-  const [scale, setScale] = useState(0.6);
-  const area = useRef(null);
-  const board = useRef(null);
-
-  const pieces = useMemo(
-    () =>
-      record.items.flatMap((o) => {
-        const item = byName[o.component];
-        const variant = item && (item.variants.find((v) => v.name === o.variant) || item.variants[0]);
-        return item ? [{ ...o, item, shown: variant }] : [];
-      }),
-    [record.items, byName],
-  );
-  const current = pieces.find((o) => o.key === selected);
+function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
+  const { listed, byName } = useParts();
+  const [save, undo] = useSteps(record, onSave);
+  const [area, scale] = useScale();
+  const [height, setHeight] = useState(SCREEN.h);
+  const [picked, setPicked] = useState(() => record.rows[0].cells[0].key);
+  const [target, setTarget] = useState(null);
+  // The rows while an edge is being dragged.
+  const [live, setLive] = useState(null);
+  const grip = useRef(null);
+  const screen = useRef(null);
+  const rows = live || record.rows;
 
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setScale(Math.min(1, Math.max(0.4, entry.contentRect.width / SCREEN.w))));
-    observer.observe(area.current);
+    const observer = new ResizeObserver(() => setHeight(screen.current.offsetHeight));
+    observer.observe(screen.current);
     return () => observer.disconnect();
   }, []);
 
-  const change = (items) => {
-    setPast((p) => [...p, record.items].slice(-50));
-    onSave({ ...record, items });
-  };
-  const edit = (key, patch) => change(record.items.map((o) => (o.key === key ? { ...o, ...patch } : o)));
-  const undo = () => {
-    if (!past.length) return;
-    onSave({ ...record, items: past.at(-1) });
-    setPast(past.slice(0, -1));
-  };
-  const drop = (key) => {
-    change(record.items.filter((o) => o.key !== key));
-    setSelected(null);
-  };
-  const place = (component, variant, x, y) => {
-    while (record.items.some((o) => o.x === x && o.y === y)) [x, y] = [x + 24, y + 24];
+  const change = (next) => save({ rows: next });
+  const holder = cellOf(rows, picked);
+  const piece = holder?.items.find((o) => o.key === picked);
+  const part = piece && byName[piece.component];
+  const cell = cellsOf(rows).find((c) => c.key === picked);
+
+  const insert = (to, item, variant = item.variants[0].name, index = Infinity) => {
     const key = crypto.randomUUID();
-    change([...record.items, { key, component, variant, ...snap(x, y, byName[component].variants[0].w) }]);
-    setSelected(key);
+    change(withItems(rows, to, (items) => items.toSpliced(index, 0, { key, component: item.name, variant })));
+    setPicked(key);
   };
-  // The middle of what is on show, at the given point of the window or at the centre.
-  const at = (item, clientX, clientY) => {
-    const { left, top } = board.current.getBoundingClientRect();
-    const { w, h } = item.variants[0];
-    return snap((clientX - left) / scale - w / 2, (clientY - top) / scale - h / 2, w);
+  const addTo = () => (cell || holder || cellsOf(rows).find((c) => !c.items.length) || cellsOf(rows).at(-1)).key;
+  const added = (next) => {
+    change(next);
+    const before = new Set(cellsOf(rows).map((c) => c.key));
+    setPicked(cellsOf(next).find((c) => !before.has(c.key))?.key ?? picked);
   };
-  const add = (item, clientX, clientY) => {
-    const box = area.current.getBoundingClientRect();
-    const { x, y } = at(item, clientX ?? box.left + box.width / 2, clientY ?? box.top + box.height / 2);
-    place(item.name, item.variants[0].name, x, y);
+  const beside = (key) => added(addBeside(rows, key));
+  const below = (key) => added(addBelow(rows, key));
+  const dropCell = (key) => {
+    change(removeCell(rows, key));
+    setPicked(null);
+  };
+  const dropPiece = () => {
+    change(withItems(rows, holder.key, (items) => items.filter((o) => o !== piece)));
+    setPicked(holder.key);
   };
 
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key.toLowerCase() !== 'z' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.target.closest?.('input, dialog')) return;
-      e.preventDefault();
-      undo();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
+  const invite = (key) => {
+    setPicked(key);
+    onBrowse();
+    requestAnimationFrame(() => document.getElementById('picker-filter')?.focus());
+  };
 
-  const onPieceKey = (e, o) => {
-    const move = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
-    if (move) edit(o.key, snap(o.x + move[0], o.y + move[1], o.shown.w));
-    else if (e.key === 'Delete' || e.key === 'Backspace') drop(o.key);
-    else if (e.key === 'Escape') setSelected(null);
-    else if (e.key === 'Enter' || e.key === ' ') setSelected(o.key);
-    else return;
+  // Dragging a component, from the list or from another place on the screen.
+  const onDragOver = (e, c) => {
+    if (!e.dataTransfer.types.some((t) => t === NEW || t === PLACED)) return;
     e.preventDefault();
+    e.dataTransfer.dropEffect = e.dataTransfer.types.includes(NEW) ? 'copy' : 'move';
+    const boxes = [...e.currentTarget.querySelectorAll('.placed')].map((o) => o.getBoundingClientRect());
+    // Before the first component that starts after the pointer, reading line by line.
+    const found = boxes.findIndex((b) => (b.width > e.currentTarget.getBoundingClientRect().width * 0.8 ? e.clientY < b.top + b.height / 2 : e.clientY < b.top || (e.clientY < b.bottom && e.clientX < b.left + b.width / 2)));
+    const index = found < 0 ? c.items.length : found;
+    if (target?.cell !== c.key || target.index !== index) setTarget({ cell: c.key, index });
   };
-  const moved = (e) => snap(drag.x + (e.clientX - drag.fromX) / scale, drag.y + (e.clientY - drag.fromY) / scale, drag.w);
-  const onPieceMove = (e) => {
-    if (drag && (drag.to || Math.hypot(e.clientX - drag.fromX, e.clientY - drag.fromY) > 3)) setDrag({ ...drag, to: moved(e) });
+  const onDrop = (e, c) => {
+    const item = byName[e.dataTransfer.getData(NEW)];
+    const moved = e.dataTransfer.getData(PLACED);
+    const index = target?.index ?? c.items.length;
+    setTarget(null);
+    if (!item && !cellOf(rows, moved)) return;
+    e.preventDefault();
+    if (item) return insert(c.key, item, undefined, index);
+    change(movePiece(rows, moved, c.key, index));
+    setPicked(moved);
   };
-  const onPieceUp = () => {
-    if (drag?.to) edit(drag.key, drag.to);
-    setDrag(null);
+
+  const setRowHeight = (key, h) => rows.map((r) => (r.key === key ? { ...r, h: Math.max(80, Math.round(h / 8) * 8) } : r));
+  const gripProps = (row, c, axis) => ({
+    className: `grip ${axis}`,
+    role: 'separator',
+    tabIndex: 0,
+    title: axis === 'x' ? 'Drag to change the width' : 'Drag to change the height',
+    'aria-label': axis === 'x' ? 'Container width' : 'Row height',
+    'aria-orientation': axis === 'x' ? 'vertical' : 'horizontal',
+    'aria-valuenow': Math.round(axis === 'x' ? c.f * 100 : row.h || 0),
+    onPointerDown: (e) => {
+      if (e.button) return;
+      e.stopPropagation();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      const box = e.currentTarget.parentElement.getBoundingClientRect();
+      grip.current = { x: e.clientX, y: e.clientY, f: c.f, w: e.currentTarget.closest('.lay-row').getBoundingClientRect().width, h: box.height / scale };
+    },
+    onPointerMove: (e) => {
+      const g = grip.current;
+      if (!g) return;
+      setLive(axis === 'x' ? resizeCell(record.rows, c.key, g.f + (e.clientX - g.x) / g.w) : setRowHeight(row.key, g.h + (e.clientY - g.y) / scale));
+    },
+    onPointerUp: () => {
+      grip.current = null;
+      if (live) change(live);
+      setLive(null);
+    },
+    onPointerCancel: () => {
+      grip.current = null;
+      setLive(null);
+    },
+    onKeyDown: (e) => {
+      const by = { x: { ArrowLeft: -1, ArrowRight: 1 }, y: { ArrowUp: -1, ArrowDown: 1 } }[axis][e.key];
+      if (!by) return;
+      e.preventDefault();
+      e.stopPropagation();
+      change(axis === 'x' ? resizeCell(rows, c.key, c.f + by / 48) : setRowHeight(row.key, e.currentTarget.parentElement.offsetHeight + by * 8));
+    },
+  });
+  const onPieceKey = (e, o) => {
+    const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (by) change(stepPiece(rows, o.key, by));
+    else if (e.key === 'Enter' || e.key === ' ') setPicked(o.key);
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && o.key === picked) dropPiece();
+    else return;
+    setPicked(o.key);
+    e.preventDefault();
+    e.stopPropagation();
   };
-  const spot = (o) => (drag?.key === o.key && drag.to) || o;
-  const height = Math.max(SCREEN.h, ...pieces.map((o) => spot(o).y + o.shown.h));
+
+  const tools = part ? (
+    <>
+      <b>{label(part)}</b>
+      <VariantSelect item={part} shown={variantOf(part, piece.variant)} onChange={(variant) => change(withItems(rows, holder.key, (items) => items.map((o) => (o === piece ? { ...o, variant } : o))))} />
+      <button onClick={() => change(stepPiece(rows, picked, -1))}>Move back</button>
+      <button onClick={() => change(stepPiece(rows, picked, 1))}>Move forward</button>
+      <button onClick={() => insert(holder.key, part, piece.variant, holder.items.indexOf(piece) + 1)}>Duplicate</button>
+      <button onClick={dropPiece}>Remove</button>
+      <button onClick={() => setPicked(holder.key)}>Select container</button>
+    </>
+  ) : cell ? (
+    <>
+      <b>Container</b>
+      <button disabled={rows.find((r) => r.cells.includes(cell)).cells.length >= MAX_CELLS} onClick={() => beside(picked)}>Add beside</button>
+      <button onClick={() => below(picked)}>Add below</button>
+      <button onClick={() => dropCell(picked)}>Remove container</button>
+    </>
+  ) : (
+    <span>Drag a widget from the list into a container. Click a container or widget to change it.</span>
+  );
 
   return (
-    <section className="template">
-      {slot && createPortal(<Picker onAdd={(item) => { add(item); onAdded(); }} />, slot)}
-      <div className="view-bar">
-        <input id="template-name" aria-label="Template name" placeholder="Template name" maxLength={60} value={record.name} onChange={(e) => onSave({ ...record, name: e.target.value })} />
-        <span className="state" role="status">{status}</span>
-        <button disabled={!past.length} onClick={undo}>Undo</button>
-        <button aria-label="Delete template" onClick={() => setAsking(true)}>
-          <Icon name="Delete" />
-        </button>
-      </div>
-      <div className="piece-bar">
-        <button className="browse" onClick={onBrowse}>
-          <Icon name="Plus" />
-          Add component
-        </button>
-        {current ? (
-          <>
-            <b>{label(current.item)}</b>
-            {current.item.variants.length > 1 && (
-              <select id="piece-variant" aria-label="Variant" value={current.shown.name} onChange={(e) => edit(current.key, { variant: e.target.value })}>
-                {current.item.variants.map((v) => <option key={v.name} value={v.name}>{variantLabel(v.name)}</option>)}
-              </select>
-            )}
-            <button onClick={() => change([...record.items.filter((o) => o.key === current.key), ...record.items.filter((o) => o.key !== current.key)])}>Send to back</button>
-            <button onClick={() => place(current.component, current.shown.name, current.x + 24, current.y + 24)}>Duplicate</button>
-            <button onClick={() => drop(current.key)}>Remove</button>
-          </>
-        ) : (
-          <span>Drag a component from the list onto the screen. Click one here to change or remove it.</span>
-        )}
-      </div>
-      <div
-        className={'canvas' + (over ? ' over' : '')}
-        onPointerDown={(e) => !e.target.closest('.piece') && setSelected(null)}
-        onDragOver={(e) => {
-          if (!e.dataTransfer.types.includes(TYPE)) return;
-          e.preventDefault();
-          e.dataTransfer.dropEffect = 'copy';
-          setOver(true);
-        }}
-        onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setOver(false)}
-        onDrop={(e) => {
-          setOver(false);
-          const item = byName[e.dataTransfer.getData(TYPE)];
-          if (!item) return;
-          e.preventDefault();
-          add(item, e.clientX, e.clientY);
-        }}
-      >
+    <BuilderFrame {...frame} {...{ record, onSave, onBrowse, listed, tools, undo }} onAdd={(item) => insert(addTo(), item)}>
+      <div className="canvas" onPointerDown={(e) => !e.target.closest('.lay-cell') && setPicked(null)}>
         <div ref={area}>
-          <div className="board" ref={board} style={{ width: SCREEN.w * scale, height: height * scale }}>
-            <div style={{ width: SCREEN.w, height, transform: `scale(${scale})` }}>
-              {pieces.map((o) => (
-                <div
-                  key={o.key}
-                  className="piece"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={label(o.item)}
-                  aria-pressed={o.key === selected}
-                  style={{ left: spot(o).x, top: spot(o).y, width: o.shown.w, height: o.shown.h, outlineWidth: 2 / scale }}
-                  onKeyDown={(e) => onPieceKey(e, o)}
-                  onPointerDown={(e) => {
-                    if (e.button) return;
-                    e.currentTarget.setPointerCapture(e.pointerId);
-                    setSelected(o.key);
-                    setDrag({ key: o.key, x: o.x, y: o.y, w: o.shown.w, fromX: e.clientX, fromY: e.clientY });
-                  }}
-                  onPointerMove={onPieceMove}
-                  onPointerUp={onPieceUp}
-                  onPointerCancel={() => setDrag(null)}
-                >
-                  <div inert>
-                    <Live key={o.shown.node} item={o.item} variant={o.shown} />
+          <div className="board" style={{ width: SCREEN.w * scale, height: height * scale }}>
+            <div ref={screen} style={{ width: SCREEN.w, transform: `scale(${scale})`, '--px': `${1 / scale}px` }}>
+              <Shell>
+                {rows.map((row, r) => (
+                  <div key={row.key} className="lay-row" style={{ '--h': row.h && `${row.h}px` }}>
+                    {row.cells.map((c, i) => (
+                      <section
+                        key={c.key}
+                        className={'lay-cell' + (c.items.length ? '' : ' bare') + (c.items.length === 1 ? ' one' : '') + (c.key === picked ? ' on' : '') + (target?.cell === c.key ? ' over' : '')}
+                        style={{ width: `calc((100% - ${(row.cells.length - 1) * 8}px) * ${c.f})` }}
+                        tabIndex={0}
+                        aria-label={`Container ${i + 1} in row ${r + 1}`}
+                        onClick={() => setPicked(c.key)}
+                        onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget) return;
+                          if (e.key === 'Enter' || e.key === ' ') setPicked(c.key);
+                          else if (e.key === 'Delete' || e.key === 'Backspace') dropCell(c.key);
+                          else return;
+                          e.preventDefault();
+                        }}
+                        onDragOver={(e) => onDragOver(e, c)}
+                        onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setTarget(null)}
+                        onDrop={(e) => onDrop(e, c)}
+                      >
+                        {c.items.map((o, at) => {
+                          const item = byName[o.component];
+                          if (!item) return null;
+                          const shown = variantOf(item, o.variant);
+                          const wide = item.line === false || (!item.line && shown.w >= 400);
+                          return (
+                            <div
+                              key={o.key}
+                              className={'placed' + (o.key === picked ? ' on' : '') + (target?.cell === c.key && target.index === at ? ' before' : '')}
+                              style={wide ? { width: '100%' } : { width: shown.w, flexGrow: item.line ? 1 : 0 }}
+                              role="button"
+                              tabIndex={0}
+                              draggable
+                              aria-label={label(item)}
+                              aria-pressed={o.key === picked}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPicked(o.key);
+                              }}
+                              onKeyDown={(e) => onPieceKey(e, o)}
+                              onDragStart={(e) => {
+                                e.dataTransfer.setData(PLACED, o.key);
+                                e.dataTransfer.effectAllowed = 'move';
+                              }}
+                              onDragEnd={() => setTarget(null)}
+                            >
+                              <div inert>
+                                <Fragment key={shown.node}>{(item.render || demoFor(item).render)(parseVariant(shown.name))}</Fragment>
+                              </div>
+                            </div>
+                          );
+                        })}
+                        {!c.items.length && (
+                          <button className="invite" onClick={(e) => { e.stopPropagation(); invite(c.key); }}>
+                            <Icon name="Plus" />
+                            Add a widget
+                            <small>Drag one here, or click to choose</small>
+                          </button>
+                        )}
+                        <div {...gripProps(row, c, 'x')} />
+                        <div {...gripProps(row, c, 'y')} />
+                        {row.cells.length < MAX_CELLS && (
+                          <button className="more beside" title="Add a container beside" aria-label="Add a container beside" onClick={(e) => { e.stopPropagation(); beside(c.key); }}>
+                            <Icon name="Plus" />
+                          </button>
+                        )}
+                        <button className="more below" title="Add a container below" aria-label="Add a container below" onClick={(e) => { e.stopPropagation(); below(c.key); }}>
+                          <Icon name="Plus" />
+                        </button>
+                      </section>
+                    ))}
                   </div>
-                </div>
-              ))}
+                ))}
+              </Shell>
             </div>
           </div>
         </div>
       </div>
-      {asking && (
-        <Backdrop label="Delete template" onClose={() => setAsking(false)}>
-          <Modal title="Delete template?" primaryAction="Delete" onPrimary={onRemove} secondaryAction="Cancel" onSecondary={() => setAsking(false)}>
-            {`"${record.name || 'Untitled template'}" will be deleted for good.`}
-          </Modal>
-        </Backdrop>
-      )}
-    </section>
+    </BuilderFrame>
   );
 }

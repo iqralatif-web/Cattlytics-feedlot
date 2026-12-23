@@ -6,6 +6,7 @@ import { ListPage } from './ListPage.jsx';
 import { TemplatePage } from './TemplatePage.jsx';
 import { DetailPage } from './DetailPage.jsx';
 import { Builder } from './Builder.jsx';
+import { tidy } from './screen.js';
 import { useSaved } from './useSaved.js';
 
 const currentHash = () => window.location.hash.slice(1);
@@ -31,7 +32,7 @@ export function App({ library, saved }) {
   const [folded, setFolded] = useState(Boolean(saved.c));
   const [menuOpen, setMenuOpen] = useState(false);
   const templates = useSaved();
-  const [created, setCreated] = useState('');
+  const [created, setCreated] = useState(null);
   const [picker, setPicker] = useState(null);
   const [components, setComponents] = useState(route.template ? '' : hash);
   const main = useRef(null);
@@ -69,10 +70,10 @@ export function App({ library, saved }) {
 
   const create = () => {
     const id = 'my-' + crypto.randomUUID();
-    setCreated(id);
+    setCreated(tidy({ id, name: 'Untitled template' }));
     window.location.hash = id;
   };
-  const own = route.template?.own && (templates.list.find((t) => t.id === hash) || (created === hash && { id: hash, name: 'Untitled template', items: [] }));
+  const own = route.template?.own && (templates.list.find((t) => t.id === hash) || (created?.id === hash && created));
 
   const toggle = (key) =>
     setOpen((o) => {
@@ -115,11 +116,14 @@ export function App({ library, saved }) {
               slot={picker}
               onSave={templates.save}
               onRemove={() => {
-                setCreated('');
+                setCreated(null);
                 templates.remove(own.id);
                 window.location.replace('#' + TEMPLATES[0].id);
               }}
-              onBrowse={() => setMenuOpen(true)}
+              onBrowse={() => {
+                setFolded(false);
+                setMenuOpen(window.innerWidth <= 880);
+              }}
               onAdded={() => setMenuOpen(false)}
             />
           ) : route.template?.own ? (

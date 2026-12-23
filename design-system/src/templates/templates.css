@@ -1,5 +1,5 @@
 /* Page layout only. The look of every part comes from the components. */
-body { margin: 0; background: var(--cl-black-50); }
+body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl { --header: 65px; min-height: 100vh; display: grid; grid-template: var(--header) 1fr / auto minmax(0, 1fr); color: var(--cl-black-900); font-family: Rubik, sans-serif; }
 .tpl :focus-visible { outline: 2px solid var(--cl-primary-600); outline-offset: 2px; }
 .tpl-header { position: sticky; top: 0; z-index: 30; grid-column: 1 / -1; }
