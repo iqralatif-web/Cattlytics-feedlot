@@ -17,7 +17,7 @@ const COLUMNS = [
   { key: 'electronicId', label: 'Electronic ID', width: 160 },
 ];
 // The view boxes cut the empty edges off the icons, so the drawings are about the same height.
-const art = (Icon, color, viewBox, style) => <Icon width={66} height={56} color={color} viewBox={viewBox} preserveAspectRatio="xMaxYMid meet" style={style} />;
+const art = (Icon, color, viewBox, style) => <Icon width={47} height={40} color={color} viewBox={viewBox} preserveAspectRatio="xMaxYMid meet" style={style} />;
 const KPIS = [
   ['Total Animals', '', art(I.Cattle, '#e0e9c7', '0 3 24 18')],
   ['Bulls', 'Bull', art(I.Lots, '#e6dac5', '0.9 3.5 22.2 17')],
