@@ -1,4 +1,4 @@
-.cl-sidebar { width: 176px; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; background: #fff; box-shadow: 2px 0 4px rgb(0 0 0 / .15); overflow: clip; overflow-clip-margin: 8px; }
+.cl-sidebar { width: 176px; display: flex; flex-direction: column; gap: 12px; padding-top: 12px; background: #fff; box-shadow: 2px 0 4px rgb(0 0 0 / .15); overflow: clip; overflow-clip-margin: 8px; }
 .cl-sidebar.is-collapsed { width: 56px; padding-bottom: 8px; }
 .cl-side-item { width: 100%; height: 44px; flex: none; display: flex; align-items: center; gap: 16px; padding: 8px 12px 8px 20px; background: #fff; color: var(--cl-black-600); font-size: 14px; line-height: 22px; }
 .cl-side-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
