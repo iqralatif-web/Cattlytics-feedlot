@@ -175,6 +175,7 @@ export const DEMOS = {
   'Feedback/Notification Panel/Default': demo('Feedback/NotificationPanel', 'NotificationPanel', () => <C.NotificationPanel today={[1, 2].map((id) => ({ ...NOTICE, id, state: 'Unread' }))} earlier={[3, 4].map((id) => ({ ...NOTICE, id }))} />),
   'Feedback/Notification Panel/Item': demo('Feedback/NotificationPanel', 'NotificationItem', (v) => <C.NotificationItem {...NOTICE} state={v.State} />),
   'Feedback/Trial Banner/Default': demo('Feedback/TrialBanner', 'TrialBanner', () => <Reopen>{(close) => <C.TrialBanner onClose={close}>Your trial ends in 7 days.</C.TrialBanner>}</Reopen>),
+  'Feedback/Toast': demo('Feedback/Toast', 'Toast', (v) => <C.Toast type={v.Type}>Message text</C.Toast>),
   'Feedback/Tooltip/Default': demo('Feedback/Tooltip', 'Tooltip', () => <C.Tooltip text="Tooltip text" />),
 
   'States/Empty State/Default': demo('States/EmptyState', 'EmptyState', () => <C.EmptyState title="No Records Available" description="Explain why the list is empty and what to do next." />),

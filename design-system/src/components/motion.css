@@ -24,7 +24,7 @@
   .cl-modal, .cl-recommend, .cl-tooltip > * { animation: cl-pop .2s ease-out; }
   .cl-drawer { animation: cl-slide .28s cubic-bezier(.2, .8, .2, 1); }
   .cl-backdrop { animation: cl-fade .2s ease-out; }
-  .cl-bulk, .cl-bubble, .cl-empty, .cl-locked { animation: cl-rise .28s ease-out; }
+  .cl-bulk, .cl-toast, .cl-bubble, .cl-empty, .cl-locked { animation: cl-rise .28s ease-out; }
   .cl-history > div, .cl-alert, .cl-field-note[role='alert'] { animation: cl-drop .2s ease-out; }
   /* controls */
   .cl-check input:checked + svg, .cl-radio:checked::before, .cl-pill :is(svg, i) { animation: cl-tick .16s ease-out; }

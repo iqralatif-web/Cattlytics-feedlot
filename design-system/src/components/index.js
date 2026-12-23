@@ -65,6 +65,7 @@ export * from './Feedback/InlineAlert.jsx';
 export * from './Feedback/Modal.jsx';
 export * from './Feedback/NotificationPanel.jsx';
 export * from './Feedback/RecommendationPopover.jsx';
+export * from './Feedback/Toast.jsx';
 export * from './Feedback/Tooltip.jsx';
 export * from './Feedback/TrialBanner.jsx';
 export * from './States/EmptyState.jsx';

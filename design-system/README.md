@@ -1,6 +1,6 @@
 # Cattlytics Design System in React
 
-The 99 Cattlytics components and 138 icons as React components, and the page that browses them. Figma is the source of truth: names, variants and looks come from the "Cattlytics – Design System" page.
+The 100 Cattlytics components and 138 icons as React components, and the page that browses them. Figma is the source of truth: names, variants and looks come from the "Cattlytics – Design System" page.
 
 ```jsx
 import { Button, LineChart, Icons } from './src/components';
@@ -33,6 +33,6 @@ These states have no Figma design, so they are left out or fall back to the brow
 - the open profile menu, and the header search when focused or expanded
 - hover and loading for Button; hover, disabled and nested for Sidebar Item
 - disabled and error for checkbox, radio and toggle
-- a finished stepper step, a chosen file in File Upload, a calendar event popover and a toast
+- a finished stepper step, a chosen file in File Upload and a calendar event popover
 - an open date calendar (Input Date opens the browser's own)
 - components made for phones

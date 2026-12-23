@@ -1,4 +1,5 @@
 import { createContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Toast } from '../components/Feedback/Toast.jsx';
 import * as Icons from '../components/Icons';
 import { demoFor, iconExport } from './demos.jsx';
 import { parseVariant } from './library.js';
@@ -38,13 +39,12 @@ export function Icon({ name }) {
   return <Drawing />;
 }
 
-// Says that an icon's SVG was copied. Figma has no toast, so this message belongs to the page only.
+// Says that an icon's SVG was copied. The outer element stays, so screen readers hear the change.
 export function SvgCopied({ state }) {
   return (
-    <span className={state ? 'toast' : 'sr'} role="status">
-      {state && <Icon name={state === 'Copied' ? 'Tick' : 'Warning'} />}
-      {state && (state === 'Copied' ? 'SVG copied' : 'SVG not copied. Try again.')}
-    </span>
+    <div className="toast" role="status">
+      {state && <Toast role="presentation" type={state === 'Copied' ? 'Success' : 'Error'}>{state === 'Copied' ? 'SVG copied' : 'SVG not copied. Try again.'}</Toast>}
+    </div>
   );
 }
 
