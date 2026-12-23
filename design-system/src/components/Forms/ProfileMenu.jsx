@@ -28,7 +28,8 @@ export function ProfileMenu({ onSelect, autoFocus }) {
     if (!autoFocus) return;
     const opener = document.activeElement;
     list.current.querySelector('button').focus();
-    return () => opener.focus();
+    // Only when closing left the focus nowhere, so a click on another control keeps it.
+    return () => document.activeElement === document.body && opener.focus();
   }, [autoFocus]);
   const move = (e) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];

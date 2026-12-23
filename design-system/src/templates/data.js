@@ -70,6 +70,13 @@ export const PENS = [
   { name: LOCATIONS[3], area: '4 acres', max: 75 },
 ];
 
+// Made-up addresses: this page is public.
+export const ORGANIZATIONS = ['dairy.example.com', 'cattle.example.com', 'poultry.example.com'];
+export const RANCHES = [
+  { name: 'Mexico Yard', organization: ORGANIZATIONS[1] },
+  { name: 'Texas Farm', organization: ORGANIZATIONS[1] },
+];
+
 export const NOTICES = {
   today: [
     { id: 1, title: 'Calving due', earTag: CATTLE.find((c) => c.detail === 'Pregnant').earTag, time: '2h ago', message: 'Expected to calve on 26 Dec, 2026.', state: 'Unread' },

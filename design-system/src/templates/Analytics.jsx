@@ -5,7 +5,7 @@ import { PENS, PERIODS } from './data.js';
 const thousands = (v) => (v ? `${v / 1000}k` : '0');
 const signed = (v) => `${v > 0 ? '+' : ''}${+v.toFixed(1)}`;
 
-export function Analytics({ cattle, soon, go }) {
+export function Analytics({ ranch, cattle, soon, go }) {
   const [period, setPeriod] = useState('Month');
   const { metrics, feed, head, change, rain } = PERIODS[period];
   const labels = feed.data.map((o) => o.label);
@@ -13,7 +13,7 @@ export function Analytics({ cattle, soon, go }) {
   const total = rain.reduce((sum, v) => sum + v, 0);
   return (
     <>
-      <PageHeader title="Feedlot Analytics" titleSize="Large" description="Feed, growth and pen use across Apollo Ranch." primaryAction="Export Report" onPrimary={() => soon('Export Report')} />
+      <PageHeader title="Feedlot Analytics" titleSize="Large" description={`Feed, growth and pen use across ${ranch}.`} primaryAction="Export Report" onPrimary={() => soon('Export Report')} />
       <SegmentedControl options={Object.keys(PERIODS)} selected={period} onChange={setPeriod} />
       <div className="tpl-stats is-four">
         <SummaryCard icon={I.Cattle} value={cattle.length} label="Head on feed" />

@@ -15,7 +15,7 @@
 .cl-modal-progress { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--cl-primary-600); font-size: 18px; line-height: 24px; font-weight: 500; }
 .cl-backdrop { width: 100%; height: 100%; min-height: 200px; background: rgb(0 0 0 / .4); }
 dialog.cl-backdrop { position: fixed; inset: 0; max-width: none; max-height: none; padding: 16px; border: 0; overflow: auto; }
-dialog.cl-backdrop[open] { display: grid; place-items: center; }
+dialog.cl-backdrop[open] { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
 dialog.cl-backdrop:has(> .cl-drawer) { padding: 0; place-items: stretch end; }
 dialog.cl-backdrop::backdrop { background: none; }
 .cl-recommend { width: 100%; max-width: 400px; padding: 16px; background: #fff; border-radius: 12px; box-shadow: 0 0 24px rgb(0 0 0 / .34); }

@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Header, NotificationPanel, ProfileMenu, Sidebar, Toast } from '../components';
 import { Analytics } from './Analytics.jsx';
 import { Dashboard } from './Dashboard.jsx';
-import { CATTLE, NOTICES } from './data.js';
+import { CATTLE, NOTICES, RANCHES } from './data.js';
 import { ManageCattle } from './ManageCattle.jsx';
+import { AddRanch, RanchSwitcher } from './Ranches.jsx';
 
 const PAGES = { Dashboard, Cattle: ManageCattle, Analytics };
 const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() === window.location.hash.slice(1)) || 'Dashboard';
@@ -11,6 +12,9 @@ const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() 
 export function App() {
   const [page, setPage] = useState(pageFromHash);
   const [cattle, setCattle] = useState(CATTLE);
+  const [ranches, setRanches] = useState(RANCHES);
+  const [ranch, setRanch] = useState(RANCHES[1]);
+  const [adding, setAdding] = useState(false);
   const [toast, setToast] = useState(null);
   const [notices, setNotices] = useState(NOTICES);
   const [header, setHeader] = useState('Default');
@@ -66,12 +70,15 @@ export function App() {
   return (
     <div className="tpl">
       <div className="tpl-header" ref={top}>
-        <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')} />
+        <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')}>
+          <div className="tpl-ranches" onClickCapture={() => setHeader('Default')}><RanchSwitcher ranches={ranches} current={ranch} onChange={setRanch} onAdd={() => setAdding(true)} /></div>
+        </Header>
         {header === 'Profile open' && <div className="tpl-profile"><ProfileMenu autoFocus onSelect={(name) => { setHeader('Default'); soon(name); }} /></div>}
         {header === 'Notifications open' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
       </div>
       <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
-      <main className="tpl-main"><Page cattle={cattle} setCattle={setCattle} notify={notify} soon={soon} go={go} /></main>
+      <main className="tpl-main"><Page ranch={ranch.name} cattle={cattle} setCattle={setCattle} notify={notify} soon={soon} go={go} /></main>
+      {adding && <AddRanch ranches={ranches} onClose={() => setAdding(false)} onAdd={(added) => { setRanches([...ranches, added]); setRanch(added); setAdding(false); notify(`${added.name} added.`); }} />}
       {toast && <div className="tpl-toast"><Toast key={toast.key} type={toast.type} onClose={() => setToast(null)}>{toast.message}</Toast></div>}
     </div>
   );

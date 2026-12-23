@@ -26,14 +26,15 @@ export function Profile({ initials, name, ...props }) {
   );
 }
 
-// State: Default or Notifications open.
-export function Header({ state, defaultState = 'Default', onStateChange, count, initials, name, onProfile, profileOpen }) {
+// State: Default or Notifications open. Children go before the notification button.
+export function Header({ state, defaultState = 'Default', onStateChange, count, initials, name, onProfile, profileOpen, children }) {
   const [current, setCurrent] = useValue(state, defaultState, onStateChange);
   const open = current === 'Notifications open';
   return (
     <header className="cl-header">
       <Logo />
       <div>
+        {children}
         <NotificationButton state={open ? 'Open' : count ? 'Unread' : 'Default'} count={count} onClick={() => setCurrent(open ? 'Default' : 'Notifications open')} />
         <Profile initials={initials} name={name} onClick={onProfile} aria-expanded={profileOpen} />
       </div>

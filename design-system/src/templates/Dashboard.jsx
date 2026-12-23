@@ -25,7 +25,7 @@ const ALERTS = [
   { earTag: calves[2], activity: 'Weaning', activityIcon: I.Weaning, fact: { icon: I.Calving, label: 'Born', value: '14 Jun, 2026' }, description: 'This calf is ready to wean.' },
 ];
 
-export function Dashboard({ cattle, notify, soon, go }) {
+export function Dashboard({ ranch, cattle, notify, soon, go }) {
   const [year, setYear] = useState('2026');
   const [alerts, setAlerts] = useState(ALERTS);
   const at = (location) => cattle.filter((c) => c.location === location).length;
@@ -35,7 +35,7 @@ export function Dashboard({ cattle, notify, soon, go }) {
   };
   return (
     <>
-      <PageHeader title="Apollo Ranch" titleSize="Large" description="Welcome back. Here's what's happening on your ranch today." secondaryAction="Request a Widget" onSecondary={() => soon('Request a Widget')} primaryAction="Dashboard Settings" onPrimary={() => soon('Dashboard Settings')} />
+      <PageHeader title={ranch} titleSize="Large" description="Welcome back. Here's what's happening on your ranch today." secondaryAction="Request a Widget" onSecondary={() => soon('Request a Widget')} primaryAction="Dashboard Settings" onPrimary={() => soon('Dashboard Settings')} />
       <div className="tpl-stats">
         <SummaryCard icon={I.Cattle} value={cattle.length} label="Animals" />
         <SummaryCard icon={I.Activities} value="24" label="Activities" />
