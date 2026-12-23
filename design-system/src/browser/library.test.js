@@ -24,6 +24,7 @@ test('choosing a value picks the closest variant that exists', () => {
 test('routes, search and prompt', () => {
   assert.equal(resolveRoute(library, 'data-display').category, 'Data Display');
   assert.equal(resolveRoute(library, 'nope').category, '');
+  assert.equal(resolveRoute(library, 't-cattle').template.name, 'Manage Cattle');
   const button = resolveRoute(library, 'c-actions-button').item;
   assert.equal(button.name, 'Actions/Button');
   assert.equal(library.items.filter((o) => o.category === 'Data Display' && matchesAll(o, 'card locked')).length, 3);

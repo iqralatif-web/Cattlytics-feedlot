@@ -1,0 +1,77 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Header, NotificationPanel, Sidebar, Toast } from '../components';
+import { Analytics } from './Analytics.jsx';
+import { Dashboard } from './Dashboard.jsx';
+import { CATTLE, NOTICES } from './data.js';
+import { ManageCattle } from './ManageCattle.jsx';
+
+const PAGES = { Dashboard, Cattle: ManageCattle, Analytics };
+const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() === window.location.hash.slice(1)) || 'Dashboard';
+
+export function App() {
+  const [page, setPage] = useState(pageFromHash);
+  const [cattle, setCattle] = useState(CATTLE);
+  const [toast, setToast] = useState(null);
+  const [notices, setNotices] = useState(NOTICES);
+  const [header, setHeader] = useState('Default');
+  const [sidebar, setSidebar] = useState(() => (window.innerWidth < 1100 ? 'Collapsed' : 'Expanded'));
+  const top = useRef(null);
+  const side = useRef(null);
+
+  useEffect(() => {
+    const update = () => setPage(pageFromHash());
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    // The design system page shows these screens in a frame and highlights the current one in its side panel.
+    if (window.parent !== window) window.parent.postMessage({ template: page }, '*');
+    // The menu is longer than the screen, so bring the current page's item into view.
+    const item = side.current.querySelector('[aria-current]');
+    const { top: from, height } = side.current.getBoundingClientRect();
+    const at = item.getBoundingClientRect().top - from;
+    if (at < 0 || at > height - 120) side.current.scrollTop += at - height / 2;
+  }, [page]);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+  useEffect(() => {
+    if (header === 'Default') return;
+    const outside = (e) => top.current.contains(e.target) || setHeader('Default');
+    const escape = (e) => e.key === 'Escape' && setHeader('Default');
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [header]);
+
+  const notify = useCallback((message, type = 'Success') => setToast({ message, type, key: Date.now() }), []);
+  const soon = (name) => notify(`${name} is not part of these templates.`, 'Info');
+  const go = (name) => {
+    if (PAGES[name]) window.location.hash = name.toLowerCase();
+    else soon(name);
+  };
+  const read = (id) => {
+    const mark = (list) => list.map((n) => (n.id === id ? { ...n, state: 'Read' } : n));
+    setNotices({ today: mark(notices.today), earlier: mark(notices.earlier) });
+  };
+  const unread = [...notices.today, ...notices.earlier].filter((n) => n.state === 'Unread').length;
+  const Page = PAGES[page];
+
+  return (
+    <div className="tpl">
+      <div className="tpl-header" ref={top}>
+        <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" onProfile={() => soon('The profile menu')} />
+        {header !== 'Default' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
+      </div>
+      <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
+      <main className="tpl-main"><Page cattle={cattle} setCattle={setCattle} notify={notify} soon={soon} go={go} /></main>
+      {toast && <div className="tpl-toast"><Toast key={toast.key} type={toast.type} onClose={() => setToast(null)}>{toast.message}</Toast></div>}
+    </div>
+  );
+}

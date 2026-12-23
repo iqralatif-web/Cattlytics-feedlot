@@ -13,14 +13,18 @@ import { Button, LineChart, Icons } from './src/components';
 npm install
 npm run dev      # local preview
 npm test         # checks the library data and the variant, search and prompt logic
-npm run build    # writes dist/index.html and dist/library.json
+npm run build    # writes index.html, library.json and templates.html to dist
 ```
 
 - `src/components` has one folder per Figma category, each with its styles. `tokens.css` holds the Figma colours and `motion.css` holds every animation.
 - `src/browser` is the page: sidebar, lists and component pages. `demos.jsx` maps each Figma component name to its React component, file and example.
 - `public/library.json` holds every component's name, variants and properties, and pictures of the 7 reference panels.
 - `check` compares every variant with its Figma export. With `npm run dev` running and Playwright installed globally: `NODE_PATH=$(npm root -g) node check/compare.mjs [name]`. Pictures land in `check/out`.
-- The published page is the two files in `dist`. Scripts and styles are placed inside `index.html` by `vite.config.js`.
+- The published page is the three files in `dist`. Scripts and styles are placed inside `index.html` by `vite.config.js`.
+
+## Screen templates
+
+`src/templates` has three full screens built only from these components, with sample data in `data.js`: Dashboard, Manage Cattle and Analytics. They open from Templates in the side panel. `npm run dev:templates` previews them on their own and `npm run build:templates` writes `templates/dist/index.html`. `templates.css` holds page layout, not component styles.
 
 ## Animation
 
