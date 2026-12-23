@@ -42,7 +42,16 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-toolbar > span { flex: 1; }
 .tpl-toolbar > .cl-view-switch { width: 96px; }
 .tpl-toolbar > .tpl-columns { position: relative; width: auto; }
-.tpl-columns > div { position: absolute; z-index: 10; top: 36px; right: 0; width: max-content; display: grid; gap: 12px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); white-space: nowrap; }
+.tpl-columns > div { position: absolute; z-index: 10; top: 40px; right: 0; width: max-content; display: grid; gap: 12px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); white-space: nowrap; }
+/* One height, corner and border for every control in this row. */
+.tpl-toolbar :is(.cl-search, .cl-utility, .cl-view-switch, .cl-filter-button) { height: 36px; border: 1px solid var(--cl-black-300); border-radius: 8px; }
+.tpl-toolbar .cl-search { padding: 0 12px; background: #fff; box-shadow: none; }
+.tpl-toolbar .cl-search input { font-size: 13px; }
+.tpl-toolbar :is(.cl-search input::placeholder, .is-placeholder) { color: var(--cl-black-600); }
+.tpl-toolbar .cl-utility { padding: 0 12px; color: var(--cl-black-900); font-size: 13px; }
+.tpl-toolbar .cl-filter-button { width: 36px; }
+.tpl-toolbar .cl-filter-button:not(:hover) { background: #fff; }
+.tpl-toolbar .cl-filter-button svg { width: 20px; height: 20px; }
 .tpl-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .tpl-pages p { margin: 0; color: var(--cl-black-600); font-size: 14px; line-height: 20px; }
 .tpl-bulk { position: sticky; bottom: 0; z-index: 10; margin: auto -16px -16px; }
