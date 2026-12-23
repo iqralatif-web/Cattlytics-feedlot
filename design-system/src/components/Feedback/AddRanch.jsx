@@ -5,9 +5,9 @@ import { SectionLabel } from '../Forms/SectionLabel.jsx';
 import { Modal } from './Modal.jsx';
 
 // Put it inside a Backdrop to open it over the page. ranches are the existing ones, so a name is used once.
-export function AddRanch({ ranches, organizations, onClose, onAdd }) {
+export function AddRanch({ ranches = [], organizations, defaultOrganization = '', onClose, onAdd }) {
   const [name, setName] = useState('');
-  const [organization, setOrganization] = useState('');
+  const [organization, setOrganization] = useState(defaultOrganization);
   const [errors, setErrors] = useState({});
   const save = () => {
     const trimmed = name.trim();
@@ -17,7 +17,7 @@ export function AddRanch({ ranches, organizations, onClose, onAdd }) {
       organization: organization ? undefined : 'Choose an organization',
     };
     if (found.name || found.organization) setErrors(found);
-    else onAdd({ name: trimmed, organization });
+    else onAdd?.({ name: trimmed, organization });
   };
   return (
     <Modal type="Form" title="Add Ranch" secondaryAction="Cancel" onSecondary={onClose} primaryAction="Save" onPrimary={save}>

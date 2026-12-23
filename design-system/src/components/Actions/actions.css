@@ -22,6 +22,7 @@
 .cl-icon-button.is-outline, .cl-icon-button.is-square { background: #fff; border: 1px solid var(--cl-black-200); }
 .cl-icon-button.is-square { border-radius: 8px; color: #2e4755; }
 .cl-icon-button.is-filled { width: 32px; height: 32px; background: var(--cl-primary-600); color: #fff; }
+.cl-icon-button.is-soft { background: var(--cl-black-100); }
 .cl-icon-button.is-tint { width: 24px; height: 24px; background: #eff4fa; }
 .cl-icon-button.is-dark { width: 42px; height: 42px; background: #101418; color: #fff; }
 .cl-icon-button.is-plain, .cl-icon-button.is-plain-destructive { width: 24px; height: 24px; color: var(--cl-primary-600); }

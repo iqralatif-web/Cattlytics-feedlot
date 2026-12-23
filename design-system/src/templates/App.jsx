@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AddRanch, Backdrop, Header, NotificationPanel, ProfileMenu, RanchSwitcher, Sidebar, Toast } from '../components';
+import { AddRanch, Backdrop, Header, IconButton, Icons as I, NotificationPanel, ProfileMenu, RanchSwitcher, Sidebar, Toast } from '../components';
 import { Analytics } from './Analytics.jsx';
 import { Dashboard } from './Dashboard.jsx';
 import { CATTLE, NOTICES, ORGANIZATIONS, RANCHES } from './data.js';
@@ -70,7 +70,7 @@ export function App() {
     <div className="tpl">
       <div className="tpl-header" ref={top}>
         <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')}>
-          <div onClickCapture={() => setHeader('Default')}><RanchSwitcher ranches={ranches} current={ranch} onChange={setRanch} onAdd={() => setAdding(true)} /></div>
+          <div className="tpl-ranches" onClickCapture={() => setHeader('Default')}><RanchSwitcher ranches={ranches} current={ranch} onChange={setRanch} /><IconButton type="Soft" icon={I.Plus} label="Add Ranch" title="Add Ranch" onClick={() => setAdding(true)} /></div>
         </Header>
         {header === 'Profile open' && <div className="tpl-profile"><ProfileMenu autoFocus onSelect={(name) => { setHeader('Default'); soon(name); }} /></div>}
         {header === 'Notifications open' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}

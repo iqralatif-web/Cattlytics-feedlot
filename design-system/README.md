@@ -1,6 +1,6 @@
 # Cattlytics Design System in React
 
-The 102 Cattlytics components and 140 icons as React components, and the page that browses them. Figma is the source of truth: names, variants and looks come from the "Cattlytics – Design System" page.
+The 105 Cattlytics components and 140 icons as React components, and the page that browses them. Figma is the source of truth: names, variants and looks come from the "Cattlytics – Design System" page.
 
 ```jsx
 import { Button, LineChart, Icons } from './src/components';

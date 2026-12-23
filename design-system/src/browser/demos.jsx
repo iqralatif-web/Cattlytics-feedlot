@@ -32,6 +32,13 @@ const pastureAlert = (level, message) => (
 const location = { name: 'North field', area: '12 acres', animals: '56 animals', value: 160, max: 285, capacity: '100 capacity' };
 const cattle = { earTag: 'A-1024', type: 'Heifer', typeIcon: I.Yearling, status: 'Active', detail: 'Pregnant' };
 const step = { step: 'STEP 01', icon: I.RanchManagement, title: 'Step title', description: 'What this step sets up and why it matters.', summary: 'Ranch Added', action: 'Add' };
+const RANCHES = ['Mexico Yard', 'Texas Farm'].map((name) => ({ name, organization: 'cattle.example.com' }));
+const ORGANIZATIONS = ['dairy.example.com', 'cattle.example.com', 'poultry.example.com'];
+
+function Ranch(props) {
+  const [current, setCurrent] = useState(RANCHES[1]);
+  return <C.RanchSwitcher ranches={RANCHES} current={current} onChange={setCurrent} {...props} />;
+}
 
 // Closes what it shows, then brings it back so its entrance can be seen again.
 function Reopen({ children }) {
@@ -73,6 +80,8 @@ export const DEMOS = {
   'Navigation/Stepper/Item': demo('Navigation/Stepper', 'StepperItem', (v) => <C.StepperItem label="Step label" state={v.State} />),
   'Navigation/Stepper/Default': demo('Navigation/Stepper', 'Stepper', () => <C.Stepper steps={['Upload', 'Map fields', 'Review']} />),
 
+  'Navigation/Header/Ranch Switcher': demo('Navigation/RanchSwitcher', 'RanchSwitcher', (v) => <Ranch defaultOpen={v.State === 'Open'} />),
+  'Navigation/Header/Ranch Option': demo('Navigation/RanchSwitcher', 'RanchOption', (v) => <C.RanchOption name="Texas Farm" organization="cattle.example.com" selected={v.State === 'Selected'} highlighted={v.State === 'Highlighted'} />),
   'Actions/Button': demo('Actions/Button', 'Button', (v) => <C.Button type={v.Type} size={v.Size} state={v.State}>Button</C.Button>),
   'Actions/Utility Button': demo('Actions/UtilityButton', 'UtilityButton', (v) => <C.UtilityButton state={v.State}>Back</C.UtilityButton>),
   'Actions/Text Link': demo('Actions/TextLink', 'TextLink', (v) => <C.TextLink type={v.Type} underline={v.Underline === 'Yes'}>Text link</C.TextLink>),
@@ -150,6 +159,7 @@ export const DEMOS = {
   'Data Display/Chat/Bubble': demo('DataDisplay/Chat', 'ChatBubble', () => <C.ChatBubble>Message text</C.ChatBubble>),
   'Data Display/Chat/Input': demo('DataDisplay/Chat', 'ChatInput', () => <C.ChatInput />),
 
+  'Feedback/Modal/Add Ranch': demo('Feedback/AddRanch', 'AddRanch', () => <C.AddRanch organizations={ORGANIZATIONS} defaultOrganization={ORGANIZATIONS[1]} />),
   'Feedback/Modal': demo('Feedback/Modal', 'Modal', (v) => (
     <Reopen>
       {(close) => ({
