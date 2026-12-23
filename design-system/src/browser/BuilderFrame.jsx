@@ -195,7 +195,7 @@ function Tools({ children }) {
 // The bar above the screen and the list beside it. `tools` are the buttons for what is selected.
 export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onSaved, onTell, onBrowse, onAdded, children }) {
   const [naming, setNaming] = useState(false);
-  // Changes also save by themselves. The button saves at once and leads back to the list.
+  // Changes also save by themselves. The button saves at once and leads to the saved template.
   const saveNow = async (name = record.name) => {
     if (!name.trim() || (name === UNNAMED && !naming)) return setNaming(true);
     setNaming(false);

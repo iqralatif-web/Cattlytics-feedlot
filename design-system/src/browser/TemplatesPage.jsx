@@ -14,6 +14,14 @@ function Thumb({ children }) {
   );
 }
 
+// Not in the icon library.
+const ShareIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M8.6 10.7l6.8-3.9M8.6 13.3l6.8 3.9" />
+    <circle cx="6" cy="12" r="3" /><circle cx="18" cy="5.5" r="3" /><circle cx="18" cy="18.5" r="3" />
+  </svg>
+);
+
 function Card({ id, name, children, onShare }) {
   return (
     <div className="card">
@@ -21,7 +29,7 @@ function Card({ id, name, children, onShare }) {
       <div className="meta">
         <h3><a className="go" href={'#' + id}>{name}</a></h3>
       </div>
-      {onShare && <button className="card-share" aria-label={`Share ${name}`} onClick={onShare}>Share</button>}
+      {onShare && <button className="card-share" title="Share" aria-label={`Share ${name}`} onClick={onShare}><ShareIcon /></button>}
     </div>
   );
 }

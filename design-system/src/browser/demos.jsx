@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import * as C from '../components';
 import * as I from '../components/Icons';
+import { BREEDS, VACCINES } from '../templates/data.js';
 
 const EAR_TAGS = ['Ear-7546', 'Ear-1986', 'Ear-1765'];
 const dark = (Icon) => <Icon color="#1B1C1E" />;
@@ -184,6 +185,7 @@ export const DEMOS = {
       )}
     </Reopen>
   )),
+  'Feedback/Filter Drawer/Cattle': demo('Feedback/CattleFilters', 'CattleFilters', () => <Reopen>{(close) => <C.CattleFilters breeds={BREEDS} vaccines={VACCINES} onApply={close} onClose={close} />}</Reopen>),
   'Feedback/Notification Panel/Default': demo('Feedback/NotificationPanel', 'NotificationPanel', () => <C.NotificationPanel today={[1, 2].map((id) => ({ ...NOTICE, id, state: 'Unread' }))} earlier={[3, 4].map((id) => ({ ...NOTICE, id }))} />),
   'Feedback/Notification Panel/Item': demo('Feedback/NotificationPanel', 'NotificationItem', (v) => <C.NotificationItem {...NOTICE} state={v.State} />),
   'Feedback/Trial Banner/Default': demo('Feedback/TrialBanner', 'TrialBanner', () => <Reopen>{(close) => <C.TrialBanner onClose={close}>Your trial ends in 7 days.</C.TrialBanner>}</Reopen>),

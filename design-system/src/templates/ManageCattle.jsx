@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  Backdrop, BulkActionBar, Button, CattleCard, CheckboxField, Dropdown, EmptyState, FilterButton, FilterDrawer, FilterDropdown, Icons as I, InputSearch, InputText, KpiCard, Modal, PageHeader, Pagination, Table, UtilityButton, ViewSwitch,
+  Backdrop, BulkActionBar, Button, CattleCard, CheckboxField, CATTLE_FILTERS, CattleFilters, Dropdown, EmptyState, FilterButton, FilterDropdown, Icons as I, InputSearch, InputText, KpiCard, Modal, PageHeader, Pagination, Table, UtilityButton, ViewSwitch,
 } from '../components';
-import { BREEDS, GROUPS, LOCATIONS, TYPE_ICONS } from './data.js';
+import { BREEDS, GROUPS, LOCATIONS, TYPE_ICONS, VACCINES } from './data.js';
 import { filterCattle } from './filterCattle.js';
 import { KPIS } from './widgets.jsx';
 
@@ -17,8 +17,7 @@ const COLUMNS = [
   { key: 'weight', label: 'Cattle Weights', width: 150 },
   { key: 'electronicId', label: 'Electronic ID', width: 160 },
 ];
-const NONE = { type: '', location: '', group: '', breed: '', detail: '' };
-const ANY = 'Any';
+const NONE = { type: '', location: '', group: '', ...CATTLE_FILTERS };
 
 // Drawn from the reference picture, because the icon library has no sliders in a square. Sized and weighted to match Edit Line.
 const ColumnsIcon = ({ size }) => (
@@ -73,7 +72,7 @@ export function ManageCattle({ cattle, setCattle, notify }) {
   const [query, setQuery] = useState('');
   const [searchBy, setSearchBy] = useState('Ear Tag');
   const [filters, setFilters] = useState(NONE);
-  const [draft, setDraft] = useState(null);
+  const [filtering, setFiltering] = useState(false);
   const [view, setView] = useState('Right');
   const [page, setPage] = useState(1);
   const [picked, setPicked] = useState([]);
@@ -131,7 +130,7 @@ export function ManageCattle({ cattle, setCattle, notify }) {
             )}
           </div>
           <Button type="Secondary" size="Medium" icon={I.EditLine}>Edit</Button>
-          <FilterButton state={filters.breed || filters.detail ? 'Applied' : 'Default'} onClick={() => setDraft(filters)} />
+          <FilterButton state={Object.keys(CATTLE_FILTERS).some((key) => String(filters[key]) !== String(CATTLE_FILTERS[key])) ? 'Applied' : 'Default'} onClick={() => setFiltering(true)} />
         </div>
         {!rows.length ? (
           <div className="tpl-empty"><EmptyState title="No cattle found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={clear}>Clear search and filters</UtilityButton></div>
@@ -151,12 +150,10 @@ export function ManageCattle({ cattle, setCattle, notify }) {
         <BulkActionBar countLabel={`${picked.length}/${found.length} Animals Selected`} onSelectAll={() => setPicked(found.map((c) => c.id))} onDeselectAll={() => setPicked([])} icon={I.Clock} action="Choose Action" onAction={() => (picked.length ? setDialog('action') : notify('Select at least one animal first.', 'Warning'))} />
       </div>
 
-      {draft && (
-        <Backdrop label="Filters" onClose={() => setDraft(null)}>
-          <FilterDrawer onClose={() => setDraft(null)} onClear={() => setDraft({ ...draft, breed: '', detail: '' })} onApply={() => { filter(draft); setDraft(null); }}>
-            <Choice as={Dropdown} clear={ANY} label="Breed" placeholder={ANY} options={BREEDS} value={draft.breed} onChange={(breed) => setDraft({ ...draft, breed })} />
-            <Choice as={Dropdown} clear={ANY} label="Breeding Status" placeholder={ANY} options={['Open', 'Exposed', 'Pregnant']} value={draft.detail} onChange={(detail) => setDraft({ ...draft, detail })} />
-          </FilterDrawer>
+      {filtering && (
+        <Backdrop label="Filters" onClose={() => setFiltering(false)}>
+          {/* A type chosen here replaces the one of the cards above the list. */}
+          <CattleFilters defaultValue={filters} breeds={BREEDS} vaccines={VACCINES} onClose={() => setFiltering(false)} onApply={(chosen) => { filter({ ...chosen, ...(chosen.types.length && { type: '' }) }); setFiltering(false); }} />
         </Backdrop>
       )}
       {dialog === 'add' && <AddAnimal cattle={cattle} onClose={() => setDialog(null)} onAdd={add} />}

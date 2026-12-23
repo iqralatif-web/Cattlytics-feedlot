@@ -1,9 +1,11 @@
 // Sample data for the templates. Replace it with the product's own.
+import { TAG_COLORS } from '../components/Feedback/CattleFilters.jsx';
 import { Cow, FeederHeifer, PregnantCows, ReplacementHeifer, Steer, Yearling } from '../components/Icons';
 
 export const TYPE_ICONS = { Bull: Yearling, Cow, Calf: FeederHeifer, 'Replacement Heifer': ReplacementHeifer, Steer, 'Pregnant Cow': PregnantCows };
 export const BREEDS = ['Africander', 'Angus', 'Hereford', 'Simmental'];
 export const LOCATIONS = ['Prairie Pasture', 'Moorland Pasture', 'North Pen', 'South Pen'];
+export const VACCINES = ['Blackleg', 'Brucellosis', 'Leptospirosis', 'Respiratory (IBR, BVD)'];
 export const GROUPS = ['Spring Calves', 'Breeding Herd', 'Finishing Lot'];
 
 const COUNTS = { Cow: 89, Steer: 57, Calf: 36, Bull: 8, 'Replacement Heifer': 2 };
@@ -28,6 +30,10 @@ export const CATTLE = herd.map((_, i) => {
     electronicId: i % 3 === 1 ? String(840472910000 + i * 13) : 'N/A',
     location: LOCATIONS[Math.floor(i * 1.3) % 4],
     group: GROUP_OF[type],
+    tagColor: TAG_COLORS[(i * 5) % TAG_COLORS.length],
+    lock: i % 9 ? 'Unlocked' : 'Locked',
+    withdrawal: i % 7 ? 'Not In Withdrawal' : 'In Withdrawal',
+    vaccine: VACCINES[Math.floor(i * 1.7) % 5] ?? '',
   };
 });
 

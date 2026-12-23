@@ -63,6 +63,7 @@ export * from './DataDisplay/ProgressBar.jsx';
 export * from './DataDisplay/Table.jsx';
 export * from './DataDisplay/Widget.jsx';
 export * from './Feedback/Backdrop.jsx';
+export * from './Feedback/CattleFilters.jsx';
 export * from './Feedback/FilterDrawer.jsx';
 export * from './Feedback/InlineAlert.jsx';
 export * from './Feedback/Modal.jsx';

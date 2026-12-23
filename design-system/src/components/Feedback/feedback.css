@@ -39,6 +39,28 @@ dialog .cl-drawer { min-height: 0; }
 .cl-drawer > div { flex: 1; display: flex; flex-direction: column; gap: 24px; padding: 20px; overflow-y: auto; }
 .cl-drawer > footer { height: 79px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-top: 1px solid var(--cl-black-200); }
 .cl-drawer > footer .cl-button { width: 164px; }
+/* Sizes measured in the product, because Figma does not have this panel. */
+.cl-cattle-filters { width: 315px; }
+.cl-cattle-filters > header { padding: 0 16px 0 18px; }
+.cl-cattle-filters > div { gap: 26px; padding: 20px 18px 28px; }
+.cl-cattle-filters > footer { height: 67px; padding: 0 18px; }
+.cl-cattle-filters > footer .cl-button { width: auto; height: 39px; padding: 0 22px; font-size: 14px; }
+.cl-cattle-filters fieldset { display: flex; flex-wrap: wrap; gap: 8px 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cl-cattle-filters legend { padding: 0 0 4px; color: var(--cl-primary-600); font-size: 14px; line-height: 22px; }
+.cl-cattle-filters .cl-pill { height: 32px; padding: 0 16px; font-size: 13px; line-height: 20px; }
+/* The last list opens upwards, because the panel ends below it. */
+.cl-cattle-filters .cl-dropdown:last-child > .cl-menu { top: auto; bottom: 60px; }
+.cl-cattle-filters .cl-tag-colors { position: relative; gap: 7px; padding-right: 40px; margin-bottom: -8px; }
+.cl-tag-colors legend { padding-bottom: 6px; font-size: 12px; line-height: 16px; }
+.cl-tag-colors label { position: relative; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: #fff; cursor: pointer; }
+.cl-tag-colors .is-light { color: var(--cl-black-900); }
+.cl-tag-colors label:first-of-type { box-shadow: inset 0 0 0 1px var(--cl-black-400); }
+.cl-tag-colors input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.cl-tag-colors label:not(:has(:checked)) svg { display: none; }
+.cl-tag-colors label:has(:checked) { outline: 2px solid var(--cl-primary-600); outline-offset: 1px; }
+.cl-tag-colors label:has(:focus-visible) { outline: 2px solid var(--cl-black-900); outline-offset: 2px; }
+.cl-tag-colors .cl-icon-button { position: absolute; top: -4px; right: -4px; width: 28px; height: 28px; }
+.cl-tag-colors .cl-icon-button svg { width: 14px; height: 14px; }
 .cl-notices { width: 100%; max-width: 440px; overflow: hidden; background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; box-shadow: 0 30px 20px rgb(0 0 0 / .12); }
 .cl-notices h2 { padding: 16px 20px; color: var(--cl-black-900); font-size: 20px; line-height: 32px; font-weight: 500; }
 .cl-notices h3 { padding: 8px 20px; color: var(--cl-black-800); font-size: 16px; line-height: 24px; font-weight: 500; }

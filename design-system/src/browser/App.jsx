@@ -159,7 +159,7 @@ function Browser({ library, saved, hash }) {
               onTell={setTold}
               onSaved={() => {
                 setCreated(null);
-                window.location.hash = 'templates';
+                window.location.replace('#' + own.id);
               }}
               onBrowse={() => {
                 setFolded(false);

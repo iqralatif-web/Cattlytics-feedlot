@@ -107,7 +107,7 @@ export function ShareDialog({ link, failed, onStop, onClose }) {
         {!failed && (
           <div className="share-link">
             <input aria-label="Link" readOnly placeholder="Getting the link" value={link ? url : ''} onFocus={(e) => e.target.select()} />
-            <Button size="Small" disabled={!link} onClick={() => copy(url)}>{state || 'Copy'}</Button>
+            <Button size="Medium" disabled={!link} onClick={() => copy(url)}>{state || 'Copy'}</Button>
             {link && onStop && <button onClick={async () => (await onStop()) || setProblem('A link could not be turned off and still works. Try again.')}>Stop sharing</button>}
           </div>
         )}

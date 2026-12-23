@@ -71,5 +71,5 @@ export function closestVariant(options, current, key, value) {
 // Points to the existing component in code and in Figma. No file link, because the published page is public.
 export function promptFor(item, variant, { name, file }) {
   const named = variant.name ? `, variant "${variant.name}"` : '';
-  return `Use the existing Cattlytics component "${item.name}"${named}: the React component ${name} in design-system/${file} (Figma: Cattlytics Main file, node ${variant.node}). Reuse it exactly, don't redraw it.`;
+  return `Use the existing Cattlytics component "${item.name}"${named}: the React component ${name} in design-system/${file}${variant.node && ` (Figma: Cattlytics Main file, node ${variant.node})`}. Reuse it exactly, don't redraw it.`;
 }

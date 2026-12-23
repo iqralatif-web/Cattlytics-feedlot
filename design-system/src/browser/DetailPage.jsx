@@ -77,7 +77,7 @@ export function DetailPage({ item }) {
   const details = [
     source && ['React component', <code>{`${source.name} in design-system/${source.file}`}</code>],
     ['Figma section', `${item.section} / ${item.group}`],
-    ['Figma node', item.node],
+    item.node && ['Figma node', item.node],
     keys.length > 0 && ['Variants', <ul>{keys.map((k) => <li key={k}>{k}: {values(k).join(', ')}</li>)}</ul>],
     item.props.length > 0 && ['Properties', <ul>{item.props.map(([name, about]) => <li key={name}>{name} {about}</li>)}</ul>],
     item.states && ['States', item.states],
