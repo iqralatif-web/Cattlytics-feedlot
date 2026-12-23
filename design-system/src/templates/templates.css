@@ -36,19 +36,22 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-panel > .tpl-cards { padding: 0 12px 12px; }
 .tpl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
 .tpl-toolbar > div { width: 124px; }
-.tpl-toolbar > .tpl-search { width: 200px; }
+.tpl-toolbar > .tpl-search { width: 180px; }
 .tpl-search input:focus-visible { outline: 0; }
 .tpl-toolbar > .is-wide { width: 144px; }
 .tpl-toolbar > span { flex: 1; }
 .tpl-toolbar > .cl-view-switch { width: 96px; }
 .tpl-toolbar > .tpl-columns { position: relative; width: auto; }
 .tpl-columns > div { position: absolute; z-index: 10; top: 40px; right: 0; width: max-content; display: grid; gap: 12px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); white-space: nowrap; }
-/* One height, corner and border for every control in this row. */
-.tpl-toolbar :is(.cl-search, .cl-utility, .cl-view-switch, .cl-filter-button) { height: 36px; border: 1px solid var(--cl-black-300); border-radius: 8px; }
+/* One height for every control in this row, and one corner and border for all but the pill buttons. */
+.tpl-toolbar :is(.cl-search, .cl-view-switch, .cl-filter-button) { height: 36px; border: 1px solid var(--cl-black-300); border-radius: 8px; }
 .tpl-toolbar .cl-search { padding: 0 12px; background: #fff; box-shadow: none; }
 .tpl-toolbar .cl-search input { font-size: 13px; }
 .tpl-toolbar :is(.cl-search input::placeholder, .is-placeholder) { color: var(--cl-black-600); }
-.tpl-toolbar .cl-utility { padding: 0 12px; color: var(--cl-black-900); font-size: 13px; }
+.tpl-toolbar .cl-button { height: 36px; gap: 8px; padding: 0 16px; font-size: 14px; }
+.tpl-toolbar .cl-button:enabled { border-color: var(--cl-black-900); }
+.tpl-toolbar .cl-button:hover:not(:active) { background: var(--cl-black-100); }
+.tpl-toolbar .cl-button svg { width: 18px; height: 18px; }
 .tpl-toolbar .cl-filter-button { width: 36px; }
 .tpl-toolbar .cl-filter-button:not(:hover) { background: #fff; }
 .tpl-toolbar .cl-filter-button svg { width: 20px; height: 20px; }

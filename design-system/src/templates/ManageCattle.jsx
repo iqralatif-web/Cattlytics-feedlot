@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Backdrop, BulkActionBar, CattleCard, CheckboxField, Dropdown, EmptyState, FilterButton, FilterDrawer, FilterDropdown, Icons as I, InputSearch, InputText, KpiCard, Modal, PageHeader, Pagination, Table, UtilityButton, ViewSwitch,
+  Backdrop, BulkActionBar, Button, CattleCard, CheckboxField, Dropdown, EmptyState, FilterButton, FilterDrawer, FilterDropdown, Icons as I, InputSearch, InputText, KpiCard, Modal, PageHeader, Pagination, Table, UtilityButton, ViewSwitch,
 } from '../components';
 import { BREEDS, GROUPS, LOCATIONS, TYPE_ICONS } from './data.js';
 import { filterCattle } from './filterCattle.js';
@@ -29,6 +29,15 @@ const KPIS = [
 ];
 const NONE = { type: '', location: '', group: '', breed: '', detail: '' };
 const ANY = 'Any';
+
+// Drawn from the reference picture, because the icon library has no sliders in a square.
+const ColumnsIcon = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <path d="M3 3H21V21H3ZM8.5 6.5V12.2M8.5 16.8V17.5M15.5 6.5V7.2M15.5 11.8V17.5" />
+    <circle cx="8.5" cy="14.5" r="2.1" />
+    <circle cx="15.5" cy="9.5" r="2.1" />
+  </svg>
+);
 
 // A dropdown whose first option clears it.
 const Choice = ({ as: Component, clear, options, value, onChange, ...props }) => (
@@ -124,14 +133,14 @@ export function ManageCattle({ cattle, setCattle, notify, soon }) {
           <span />
           <ViewSwitch selected={view} onChange={setView} />
           <div className="tpl-columns" onKeyDown={(e) => e.key === 'Escape' && setChoosing(false)} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setChoosing(false)}>
-            <UtilityButton icon={I.Table} aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Columns ({columns.length})</UtilityButton>
+            <Button type="Secondary" size="Medium" icon={ColumnsIcon} aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Columns ({columns.length})</Button>
             {choosing && (
               <div tabIndex={-1} role="group" aria-label="Columns">
                 {COLUMNS.slice(1).map((c) => <CheckboxField key={c.key} label={c.label} checked={!hidden.includes(c.key)} onChange={(e) => setHidden(e.target.checked ? hidden.filter((k) => k !== c.key) : [...hidden, c.key])} />)}
               </div>
             )}
           </div>
-          <UtilityButton icon={I.EditLine} onClick={() => soon('Edit')}>Edit</UtilityButton>
+          <Button type="Secondary" size="Medium" icon={I.EditLine} onClick={() => soon('Edit')}>Edit</Button>
           <FilterButton state={filters.breed || filters.detail ? 'Applied' : 'Default'} onClick={() => setDraft(filters)} />
         </div>
         {!rows.length ? (
