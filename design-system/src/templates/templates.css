@@ -1,0 +1,57 @@
+/* Page layout only. The look of every part comes from the components. */
+body { margin: 0; background: var(--cl-black-50); }
+.tpl { --header: 65px; min-height: 100vh; display: grid; grid-template: var(--header) 1fr / auto minmax(0, 1fr); color: var(--cl-black-900); font-family: Rubik, sans-serif; }
+.tpl :focus-visible { outline: 2px solid var(--cl-primary-600); outline-offset: 2px; }
+.tpl-header { position: sticky; top: 0; z-index: 30; grid-column: 1 / -1; }
+.tpl-notices { position: absolute; top: 60px; right: 24px; width: min(440px, 100vw - 32px); }
+.tpl-side { position: sticky; top: var(--header); z-index: 20; height: calc(100vh - var(--header)); overflow: hidden auto; scrollbar-width: none; background: #fff; box-shadow: 2px 0 4px rgb(0 0 0 / .15); }
+.tpl-side > .cl-sidebar { min-height: 100%; box-shadow: none; padding-bottom: 0; }
+.tpl-side .cl-side-collapse { position: sticky; bottom: 0; margin-top: auto; background: #fff; }
+.tpl-main { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.tpl h2:not([class^='cl-'] h2) { margin: 8px 0 0; font-size: 18px; line-height: 24px; font-weight: 500; }
+.tpl-toast { position: fixed; z-index: 40; left: 50%; bottom: 96px; width: min(384px, 100vw - 32px); transform: translateX(-50%); }
+
+.tpl-stats, .tpl-thirds, .tpl-halves, .tpl-quarters, .tpl-kpis, .tpl-cards { display: grid; gap: 16px; }
+.tpl-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tpl-stats.is-four, .tpl-quarters, .tpl-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tpl-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tpl-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tpl-two { grid-column: span 2; }
+.tpl-fill > .cl-widget { height: 100%; min-height: 300px; }
+.tpl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tpl-center { margin: auto; }
+.tpl-heading { display: flex; align-items: center; justify-content: space-between; }
+.tpl-heading > div { width: 104px; }
+
+/* The KPI card fills its column, with the drawing and caret held to the right edge. */
+.tpl-kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tpl-kpis .cl-kpi { width: 100%; }
+.tpl-kpis .cl-kpi > svg:first-child { left: auto; right: 0; }
+.tpl-kpis .cl-kpi > svg:last-child { left: auto; right: 16px; }
+.tpl-kpis .cl-kpi[aria-pressed='true']::after { border-color: var(--cl-primary-600); }
+.tpl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tpl-toolbar > div { width: 124px; }
+.tpl-toolbar > .tpl-search { width: 240px; }
+.tpl-toolbar > .is-wide { width: 160px; }
+.tpl-toolbar > span { flex: 1; }
+.tpl-toolbar > .cl-view-switch { width: 96px; }
+.tpl-toolbar > .tpl-columns { position: relative; width: auto; }
+.tpl-columns > div { position: absolute; z-index: 10; top: 36px; right: 0; width: max-content; display: grid; gap: 12px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); white-space: nowrap; }
+.tpl-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.tpl-pages p { margin: 0; color: var(--cl-black-600); font-size: 14px; line-height: 20px; }
+.tpl-bulk { position: sticky; bottom: 0; z-index: 10; margin: auto -24px -24px; }
+.tpl-empty { display: grid; justify-items: center; gap: 16px; padding: 40px 16px; background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; }
+
+@media (max-width: 1279px) {
+  .tpl-stats, .tpl-stats.is-four, .tpl-quarters, .tpl-cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .tpl-thirds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 799px) {
+  .tpl-thirds, .tpl-halves { grid-template-columns: minmax(0, 1fr); }
+  .tpl-two { grid-column: auto; }
+  .tpl-kpis { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .tpl-main { padding: 16px; }
+  .tpl-main .cl-page-actions { flex-wrap: wrap; }
+  .tpl-bulk { margin: auto -16px -16px; }
+  .tpl-pages .cl-pagination { flex-wrap: wrap; }
+}

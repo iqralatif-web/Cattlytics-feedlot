@@ -22,6 +22,10 @@ npm run build    # writes dist/index.html and dist/library.json
 - `check` compares every variant with its Figma export. With `npm run dev` running and Playwright installed globally: `NODE_PATH=$(npm root -g) node check/compare.mjs [name]`. Pictures land in `check/out`.
 - The published page is the two files in `dist`. Scripts and styles are placed inside `index.html` by `vite.config.js`.
 
+## Screen templates
+
+`src/templates` has three full screens built only from these components, with sample data in `data.js`: Dashboard, Manage Cattle and Analytics. `npm run dev:templates` previews them and `npm run build:templates` writes `templates/dist/index.html`. `templates.css` holds page layout, not component styles.
+
 ## Animation
 
 Figma has no motion designs, so the animations were chosen here. Each one ends on the Figma design, and none run for people who ask their device for reduced motion.

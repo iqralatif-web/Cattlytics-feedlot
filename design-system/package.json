@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "dev:templates": "vite templates --config vite.config.js",
+    "build:templates": "vite build templates --config vite.config.js",
     "preview": "vite preview",
     "test": "node --test"
   },
