@@ -154,7 +154,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
     e.stopPropagation();
   };
 
-  const tools = part ? (
+  const tools = part && (
     <>
       <b>{label(part)}</b>
       <VariantSelect item={part} shown={variantOf(part, piece.variant)} onChange={(variant) => change(withItems(rows, holder.key, (items) => items.map((o) => (o === piece ? { ...o, variant } : o))))} />
@@ -162,17 +162,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
       <button onClick={() => change(stepPiece(rows, picked, 1))}>Move forward</button>
       <button onClick={() => insert(holder.key, part, piece.variant, holder.items.indexOf(piece) + 1)}>Duplicate</button>
       <button className="del" onClick={() => dropPiece(picked)}>Delete</button>
-      <button onClick={() => setPicked(holder.key)}>Select container</button>
     </>
-  ) : cell ? (
-    <>
-      <b>Container</b>
-      <button disabled={rows.find((r) => r.cells.includes(cell)).cells.length >= MAX_CELLS} onClick={() => beside(picked)}>Add beside</button>
-      <button onClick={() => below(picked)}>Add below</button>
-      <button className="del" onClick={() => dropCell(picked)}>Delete container</button>
-    </>
-  ) : (
-    <span>Drag a widget from the list into a container. Click a container or widget to change it.</span>
   );
 
   return (
@@ -242,10 +232,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                             <small>Drag one here, or click to choose</small>
                           </button>
                         )}
-                        <div className="tag">
-                          Container
-                          <DeleteButton name="container" onDelete={() => dropCell(c.key)} />
-                        </div>
+                        <DeleteButton name="container" onDelete={() => dropCell(c.key)} />
                         <div {...gripProps(row, c, 'x')} />
                         <div {...gripProps(row, c, 'y')} />
                         {row.cells.length < MAX_CELLS && (

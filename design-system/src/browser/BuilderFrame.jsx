@@ -123,7 +123,7 @@ export const DeleteTemplate = ({ name, onDelete, onClose }) => (
   </Backdrop>
 );
 
-// The bars above the screen and the list beside it. `tools` are the buttons for what is selected.
+// The bar above the screen and the list beside it. `tools` are the buttons for what is selected.
 export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onRemove, onBrowse, onAdded, children }) {
   const [asking, setAsking] = useState(false);
   useEffect(() => {
@@ -146,17 +146,17 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onDele
       <div className="view-bar">
         <input id="template-name" aria-label="Template name" placeholder="Template name" maxLength={60} value={record.name} onChange={(e) => onSave({ ...record, name: e.target.value })} />
         <span className="state" role="status">{status}</span>
+        <div className="piece-bar">
+          <button className="browse" onClick={onBrowse}>
+            <Icon name="Plus" />
+            Add component
+          </button>
+          {tools}
+        </div>
         <button disabled={!undo} onClick={undo}>Undo</button>
         <button aria-label="Delete template" onClick={() => setAsking(true)}>
           <Icon name="Delete" />
         </button>
-      </div>
-      <div className="piece-bar">
-        <button className="browse" onClick={onBrowse}>
-          <Icon name="Plus" />
-          Add component
-        </button>
-        {tools}
       </div>
       {children}
       {asking && <DeleteTemplate name={record.name} onDelete={onRemove} onClose={() => setAsking(false)} />}

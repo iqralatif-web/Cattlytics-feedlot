@@ -67,7 +67,7 @@ export function FreeBuilder({ record, onSave, ...frame }) {
   const spot = (o) => (drag?.key === o.key && drag.to) || o;
   const height = Math.max(SCREEN.h, ...pieces.map((o) => spot(o).y + o.shown.h));
 
-  const tools = current ? (
+  const tools = current && (
     <>
       <b>{label(current.item)}</b>
       <VariantSelect item={current.item} shown={current.shown} onChange={(variant) => edit(current.key, { variant })} />
@@ -75,8 +75,6 @@ export function FreeBuilder({ record, onSave, ...frame }) {
       <button onClick={() => place(current.component, current.shown.name, current.x + 24, current.y + 24)}>Duplicate</button>
       <button className="del" onClick={() => drop(current.key)}>Delete</button>
     </>
-  ) : (
-    <span>Drag a component from the list onto the screen. Click one here to change or remove it.</span>
   );
 
   return (
