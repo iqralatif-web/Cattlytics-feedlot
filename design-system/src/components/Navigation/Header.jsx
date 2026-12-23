@@ -27,7 +27,7 @@ export function Profile({ initials, name, ...props }) {
 }
 
 // State: Default or Notifications open.
-export function Header({ state, defaultState = 'Default', onStateChange, count, initials, name, onProfile }) {
+export function Header({ state, defaultState = 'Default', onStateChange, count, initials, name, onProfile, profileOpen }) {
   const [current, setCurrent] = useValue(state, defaultState, onStateChange);
   const open = current === 'Notifications open';
   return (
@@ -35,7 +35,7 @@ export function Header({ state, defaultState = 'Default', onStateChange, count, 
       <Logo />
       <div>
         <NotificationButton state={open ? 'Open' : count ? 'Unread' : 'Default'} count={count} onClick={() => setCurrent(open ? 'Default' : 'Notifications open')} />
-        <Profile initials={initials} name={name} onClick={onProfile} />
+        <Profile initials={initials} name={name} onClick={onProfile} aria-expanded={profileOpen} />
       </div>
     </header>
   );

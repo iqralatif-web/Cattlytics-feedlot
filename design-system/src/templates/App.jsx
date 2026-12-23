@@ -4,6 +4,7 @@ import { Analytics } from './Analytics.jsx';
 import { Dashboard } from './Dashboard.jsx';
 import { CATTLE, NOTICES } from './data.js';
 import { ManageCattle } from './ManageCattle.jsx';
+import { ProfileMenu } from './ProfileMenu.jsx';
 
 const PAGES = { Dashboard, Cattle: ManageCattle, Analytics };
 const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() === window.location.hash.slice(1)) || 'Dashboard';
@@ -66,8 +67,9 @@ export function App() {
   return (
     <div className="tpl">
       <div className="tpl-header" ref={top}>
-        <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" onProfile={() => soon('The profile menu')} />
-        {header !== 'Default' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
+        <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')} />
+        {header === 'Profile open' && <ProfileMenu onSelect={(name) => { setHeader('Default'); soon(name); }} />}
+        {header === 'Notifications open' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
       </div>
       <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
       <main className="tpl-main"><Page cattle={cattle} setCattle={setCattle} notify={notify} soon={soon} go={go} /></main>
