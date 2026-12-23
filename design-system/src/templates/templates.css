@@ -68,9 +68,10 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl .cl-page-title h1 { font-size: 20px; font-weight: 500; }
 .tpl .cl-page-actions { gap: 8px; }
 .tpl .cl-summary { height: 68px; gap: 12px; padding: 8px 12px; }
-.tpl .cl-summary .cl-disc { width: 48px; height: 48px; }
-.tpl .cl-summary b { font-size: 20px; line-height: 24px; }
-.tpl .cl-summary span { font-size: 16px; line-height: 20px; }
+.tpl .cl-summary .cl-disc { width: 44px; height: 44px; }
+.tpl .cl-summary .cl-disc svg { width: 28px; height: 28px; }
+.tpl .cl-summary b { font-size: 18px; line-height: 22px; }
+.tpl .cl-summary span { font-size: 14px; line-height: 18px; }
 .tpl .cl-latest, .tpl .cl-latest > div:first-child, .tpl .cl-location { gap: 8px; padding: 12px; }
 .tpl .cl-widget { gap: 12px; padding: 0 12px; }
 .tpl .cl-widget > header { height: 48px; padding: 0; }
