@@ -113,16 +113,21 @@ main{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .bin{position:absolute;z-index:6;top:calc(var(--px)*8);right:calc(var(--px)*8);width:calc(var(--px)*30);height:calc(var(--px)*30);display:grid;place-items:center;border-radius:calc(var(--px)*8);background:#fff;color:#EF2424;box-shadow:0 1px 6px #0003;opacity:0;pointer-events:none}
 .bin:hover{background:#EF2424;color:#fff}.bin svg{width:calc(var(--px)*18);height:calc(var(--px)*18)}
 :is(.placed,.piece):is(:hover,.on,:focus-within)>.bin{opacity:1;pointer-events:auto}
-.lay-cell>.bin{z-index:7;top:0;right:auto;left:50%;translate:-50% -38%;width:calc(var(--px)*26);height:calc(var(--px)*26)}
+/* On the corner of the border. The buttons to add a container keep left of it, so they never meet, however small the container. */
+.lay-cell>.bin{z-index:7;top:0;right:0;translate:40% -40%;width:calc(var(--px)*24);height:calc(var(--px)*24);border-radius:50%}.lay-cell>.bin svg{width:calc(var(--px)*14);height:calc(var(--px)*14)}
+/* Stays in sight where the bar is wider than a phone. */
+.piece-bar>.bin{position:sticky;right:-4px;display:grid;width:32px;padding:0;box-shadow:none;opacity:1;pointer-events:auto}.piece-bar>.bin:hover{background:#EF2424}.piece-bar>.bin svg{width:18px;height:18px}
 .lay-cell:is(:hover,.on,:focus-within,:has(>.placed.on))>.bin{opacity:1;pointer-events:auto}
 :is(.placed,.piece,.lay-cell):has(>.bin:is(:hover,:focus-visible)){outline:calc(var(--px)*2) solid #EF2424}
-.more{position:absolute;z-index:5;width:calc(var(--px)*32);height:calc(var(--px)*32);display:grid;place-items:center;border-radius:50%;background:var(--g600);color:#fff;box-shadow:0 2px 8px #0003;opacity:0;pointer-events:none}
-.more:hover{background:var(--g800)}.more svg{width:calc(var(--px)*18);height:calc(var(--px)*18)}
-.more.beside{right:calc(var(--px)*10);top:50%;translate:0 -50%}.more.below{left:50%;bottom:calc(var(--px)*-16);translate:-50%}
+.more{position:absolute;z-index:5;width:calc(var(--px)*24);height:calc(var(--px)*24);display:grid;place-items:center;border-radius:50%;background:var(--g600);color:#fff;box-shadow:0 2px 8px #0003;opacity:0;pointer-events:none}
+.more:hover{background:var(--g800)}.more svg{width:calc(var(--px)*16);height:calc(var(--px)*16)}
+.more.beside{right:calc(var(--px)*18);top:50%;translate:0 -50%}.more.below{left:max(var(--px)*12,min(50%,100% - var(--px)*58));bottom:calc(var(--px)*-12);translate:-50%}
 .lay-cell:is(:hover,.on,:focus-within,:has(>.placed.on))>.more{opacity:1;pointer-events:auto}
-.grip{position:absolute;z-index:4;touch-action:none}.grip.x{top:0;bottom:0;right:calc(var(--px)*-6);width:calc(var(--px)*12);cursor:ew-resize}.grip.y{left:0;right:0;bottom:calc(var(--px)*-6);height:calc(var(--px)*12);cursor:ns-resize}
+/* One container at a time, so the buttons of neighbours never meet. */
+.board:has(.lay-cell:hover) .lay-cell:not(:hover)>:is(.bin,.more){opacity:0;pointer-events:none}
+.grip{position:absolute;z-index:4;touch-action:none}.grip.x{top:calc(var(--px)*16);bottom:0;right:calc(var(--px)*-6);width:calc(var(--px)*12);cursor:ew-resize}.grip.y{left:0;right:0;bottom:calc(var(--px)*-6);height:calc(var(--px)*12);cursor:ns-resize}
 .grip::after{content:'';position:absolute;border-radius:4px;background:var(--g600);opacity:0}
-.grip.x::after{top:0;bottom:0;left:calc(var(--px)*4);width:calc(var(--px)*4)}.grip.y::after{left:0;right:0;top:calc(var(--px)*4);height:calc(var(--px)*4)}
+.grip.x::after{top:calc(var(--px)*-16);bottom:0;left:calc(var(--px)*4);width:calc(var(--px)*4)}.grip.y::after{left:0;right:0;top:calc(var(--px)*4);height:calc(var(--px)*4)}
 .grip:is(:hover,:active,:focus-visible)::after{opacity:1}
 .template.full{position:fixed;inset:0;z-index:20}
 .app:has(.full)>:not(main){visibility:hidden}

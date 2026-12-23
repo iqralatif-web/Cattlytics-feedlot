@@ -179,9 +179,9 @@ function Tools({ children }) {
       const box = on.getBoundingClientRect();
       const { left, top } = host.getBoundingClientRect();
       const x = Math.max(area.left + 8, Math.min(box.left, area.right - w - 20));
-      const others = [...host.querySelectorAll(':is(.placed, .piece):not(.on)')].map((o) => o.getBoundingClientRect());
+      const others = [...host.querySelectorAll(':is(.placed, .piece):not(.on), .lay-cell:has(> .on) > :is(.more, .bin)')].map((o) => o.getBoundingClientRect());
       const free = (y) => y >= area.top + 4 && y + h <= area.bottom - 4 && !others.some((o) => o.top < y + h && o.bottom > y && o.left < x + w && o.right > x);
-      // Above or below, where it hides no other component. Else at the bottom edge, out of the way.
+      // Above or below, where it hides no other component or button. Else at the bottom edge, out of the way.
       const y = [box.top - h - 16, box.bottom + 20].find(free) ?? area.bottom - h - 12;
       style.translate = `${x - left}px ${y - top}px`;
       style.visibility = box.bottom < area.top || box.top > area.bottom ? 'hidden' : 'visible';

@@ -170,6 +170,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
       <button onClick={() => change(stepPiece(rows, picked, -1))}>Move back</button>
       <button onClick={() => change(stepPiece(rows, picked, 1))}>Move forward</button>
       <button onClick={() => insert(holder.key, part, piece.variant, holder.items.indexOf(piece) + 1, piece.texts && { texts: piece.texts })}>Duplicate</button>
+      <DeleteButton name={label(part)} onDelete={() => dropPiece(picked)} />
     </>
   );
 
@@ -229,7 +230,6 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                               <TextLayer key={shown.node} texts={o.texts} selected={o.key === picked} onChange={(texts) => change(withItems(rows, c.key, (items) => items.map((i) => (i === o ? { ...o, texts } : i))))}>
                                 {(item.render || demoFor(item).render)(parseVariant(shown.name))}
                               </TextLayer>
-                              <DeleteButton name={label(item)} onDelete={() => dropPiece(o.key)} />
                             </div>
                           );
                         })}
