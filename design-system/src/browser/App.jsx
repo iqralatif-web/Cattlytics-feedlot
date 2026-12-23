@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { resolveRoute } from './library.js';
+import { resolveRoute, TEMPLATES } from './library.js';
 import { Icon, LibraryContext, Logo } from './Figma.jsx';
 import { Sidebar } from './Sidebar.jsx';
 import { ListPage } from './ListPage.jsx';
 import { TemplatePage } from './TemplatePage.jsx';
 import { DetailPage } from './DetailPage.jsx';
-import { CreateTemplate } from './CreateTemplate.jsx';
+import { Builder } from './Builder.jsx';
+import { useSaved } from './useSaved.js';
 
 const currentHash = () => window.location.hash.slice(1);
 
@@ -29,7 +30,9 @@ export function App({ library, saved }) {
   const [open, setOpen] = useState(() => new Set(['Foundations', 'Navigation', 'Actions', ...ancestors(route)]));
   const [folded, setFolded] = useState(Boolean(saved.c));
   const [menuOpen, setMenuOpen] = useState(false);
-  const [creating, setCreating] = useState(false);
+  const templates = useSaved();
+  const [created, setCreated] = useState('');
+  const [picker, setPicker] = useState(null);
   const [components, setComponents] = useState(route.template ? '' : hash);
   const main = useRef(null);
   const menuButton = useRef(null);
@@ -64,6 +67,13 @@ export function App({ library, saved }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
+  const create = () => {
+    const id = 'my-' + crypto.randomUUID();
+    setCreated(id);
+    window.location.hash = id;
+  };
+  const own = route.template?.own && (templates.list.find((t) => t.id === hash) || (created === hash && { id: hash, name: 'Untitled template', items: [] }));
+
   const toggle = (key) =>
     setOpen((o) => {
       const next = new Set(o);
@@ -84,7 +94,9 @@ export function App({ library, saved }) {
         <Sidebar
           route={route}
           components={components}
-          onCreate={() => setCreating(true)}
+          onCreate={create}
+          saved={templates}
+          pickerRef={setPicker}
           filter={filter}
           onFilter={setFilter}
           filterRef={filterInput}
@@ -95,7 +107,27 @@ export function App({ library, saved }) {
           onNavigate={() => setMenuOpen(false)}
         />
         <main id="main" ref={main} tabIndex={-1}>
-          {route.template ? (
+          {own ? (
+            <Builder
+              key={own.id}
+              record={own}
+              status={templates.status[own.id]}
+              slot={picker}
+              onSave={templates.save}
+              onRemove={() => {
+                setCreated('');
+                templates.remove(own.id);
+                window.location.replace('#' + TEMPLATES[0].id);
+              }}
+              onBrowse={() => setMenuOpen(true)}
+              onAdded={() => setMenuOpen(false)}
+            />
+          ) : route.template?.own ? (
+            <div className="wrap">
+              <h1>{templates.loading ? 'Loading template' : 'Template not found'}</h1>
+              {!templates.loading && <p className="lead">It was deleted, or it belongs to someone else. Only the person who made a template can open it.</p>}
+            </div>
+          ) : route.template ? (
             <TemplatePage template={route.template} />
           ) : (
             <div className="wrap" id="view">
@@ -107,7 +139,6 @@ export function App({ library, saved }) {
             </div>
           )}
         </main>
-        {creating && <CreateTemplate onClose={() => setCreating(false)} />}
         <div id="shade" onClick={() => setMenuOpen(false)} />
       </div>
     </LibraryContext.Provider>

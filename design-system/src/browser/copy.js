@@ -9,8 +9,7 @@ async function copyText(text) {
     const area = document.createElement('textarea');
     area.value = text;
     area.style.cssText = 'position:fixed;opacity:0';
-    // Outside an open dialog nothing can be selected.
-    (document.querySelector('dialog[open]') || document.body).append(area);
+    document.body.append(area);
     area.select();
     const ok = document.execCommand('copy');
     area.remove();

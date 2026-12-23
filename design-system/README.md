@@ -24,7 +24,7 @@ npm run build    # writes index.html, library.json and templates.html to dist
 
 ## Screen templates
 
-`src/templates` has three full screens built only from these components, with sample data in `data.js`: Dashboard, Manage Cattle and Analytics. They open from Templates in the side panel. `npm run dev:templates` previews them on their own and `npm run build:templates` writes `templates/dist/index.html`. `templates.css` holds page layout, not component styles.
+`src/templates` has three full screens built only from these components, with sample data in `data.js`: Dashboard, Manage Cattle and Analytics. They open from the Templates tab in the side panel. `npm run dev:templates` previews them on their own and `npm run build:templates` writes `templates/dist/index.html`. `templates.css` holds page layout, not component styles.
 
 ## Animation
 
@@ -40,3 +40,7 @@ These states have no Figma design, so they are left out or fall back to the brow
 - a finished stepper step, a chosen file in File Upload and a calendar event popover
 - an open date calendar (Input Date opens the browser's own)
 - components made for phones
+
+## Own templates
+
+"Create new template" opens a blank screen (`src/browser/Builder.jsx`). `useSaved.js` keeps each template in the browser at once and then in `data/users/<id>` of the published page's database, which only that person can read. The published page must declare the `db` and `user` capabilities for that. Without them, templates stay in the browser.

@@ -158,7 +158,7 @@ function Tree({ route, filter, open, onToggle, onNavigate }) {
   );
 }
 
-function Templates({ current, onNavigate, onCreate }) {
+function Templates({ current, saved, onNavigate, onCreate }) {
   return (
     <nav className="tpls" aria-label="Templates">
       {TEMPLATES.map((t) => (
@@ -166,6 +166,14 @@ function Templates({ current, onNavigate, onCreate }) {
           {t.name}
         </a>
       ))}
+      {(saved.list.length > 0 || saved.loading || saved.failed) && <h3 className="sub">Your templates</h3>}
+      {saved.list.map((t) => (
+        <a key={t.id} className="lk" href={'#' + t.id} onClick={onNavigate}>
+          {t.name || 'Untitled template'}
+        </a>
+      ))}
+      {saved.loading && !saved.list.length && <p className="none">Loading...</p>}
+      {saved.failed && <p className="none">The templates in your account could not be loaded. Reload the page to try again.</p>}
       <button className="new" title="Create new template" onClick={onCreate}>
         <Icon name="Plus" />
         <span>Create new template</span>
@@ -174,8 +182,9 @@ function Templates({ current, onNavigate, onCreate }) {
   );
 }
 
-// `components` is the address of the last component page, so its tab returns there. On a component page the tab opens the overview.
-export function Sidebar({ route, components, filter, onFilter, filterRef, folded, onFold, onCreate, ...tree }) {
+// `components` is the address of the last component page, so its tab returns there. On a component page the tab opens the overview,
+// and from an own template the Templates tab goes back to the list.
+export function Sidebar({ route, components, filter, onFilter, filterRef, folded, onFold, onCreate, saved, pickerRef, ...tree }) {
   const tab = route.template ? 'Templates' : 'Components';
   return (
     <aside id="side" aria-label="Design system navigation">
@@ -190,7 +199,7 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
           </button>
         </div>
         <div className="tabs" role="navigation" aria-label="Components or templates">
-          {Object.entries({ Components: (route.template && components) || 'all', Templates: route.template?.id || TEMPLATES[0].id }).map(([name, id]) => (
+          {Object.entries({ Components: (route.template && components) || 'all', Templates: (!route.template?.own && route.template?.id) || TEMPLATES[0].id }).map(([name, id]) => (
             <a key={name} href={'#' + id} title={folded ? name : undefined} aria-current={name === tab ? 'true' : undefined}>
               <PageIcon name={name} />
               <span>{name}</span>
@@ -216,7 +225,13 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
           </>
         )}
       </div>
-      {route.template ? <Templates current={route.template} onNavigate={tree.onNavigate} onCreate={onCreate} /> : <Tree route={route} filter={filter} {...tree} />}
+      {route.template?.own ? (
+        <div className="picker" ref={pickerRef} />
+      ) : route.template ? (
+        <Templates current={route.template} onNavigate={tree.onNavigate} onCreate={onCreate} saved={saved} />
+      ) : (
+        <Tree route={route} filter={filter} {...tree} />
+      )}
     </aside>
   );
 }

@@ -27,6 +27,7 @@ export function resolveRoute(library, hash) {
   if (item) return { item, category: item.category };
   const template = TEMPLATES.find((t) => t.id === hash);
   if (template) return { template, category: 'Templates' };
+  if (hash.startsWith('my-')) return { template: { id: hash, own: true }, category: 'Templates' };
   return { category: CATEGORIES.find((c) => slug(c) === hash) || '' };
 }
 
@@ -68,7 +69,3 @@ export function promptFor(item, variant, { name, file }) {
   const named = variant.name ? `, variant "${variant.name}"` : '';
   return `Use the existing Cattlytics component "${item.name}"${named}: the React component ${name} in design-system/${file} (Figma: Cattlytics Main file, node ${variant.node}). Reuse it exactly, don't redraw it.`;
 }
-
-export const templatePrompt = (name, about) => `Create a new Cattlytics screen template called "${name}" in React.
-${about ? `It should show: ${about}\n` : ''}Build it only from the existing components in design-system/src/components, and follow the current templates in design-system/src/templates for the header, side menu, spacing and styles. Do not redesign, invent or duplicate components. If one is missing, ask me first.
-Add the screen to PAGES in design-system/src/templates/App.jsx and to TEMPLATES in design-system/src/browser/library.js, so it appears in the Templates tab.`;

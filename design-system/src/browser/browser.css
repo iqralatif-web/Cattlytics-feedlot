@@ -43,6 +43,13 @@ aside{display:flex;flex-direction:column;height:100%;min-height:0;background:var
 .tabs svg{width:18px;height:18px;flex:none}
 .tpls .lk{padding:10px 12px}.tpls .lk+.lk{margin-top:4px}
 .new{width:100%;height:44px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line2);border-radius:12px;background:#fff;font-size:14px;font-weight:500}.new:hover{border-color:var(--g600);color:var(--g800)}.new svg{width:18px;height:18px}
+h3.sub{font-weight:400;padding-top:20px}
+.picker{flex:1;min-height:0;display:flex;flex-direction:column}.picker .field{margin:0 16px 8px}
+.parts{flex:1;overflow-y:auto;padding:0 16px 32px;overscroll-behavior:contain}
+.parts h3{margin:16px 0 8px;font-size:14px;font-weight:500}.parts section>div{display:grid;gap:8px}
+.parts .glyphs{grid-template-columns:repeat(6,1fr);gap:4px}.glyphs .part{height:44px;display:grid;place-items:center}
+.part{border:1px solid var(--line);border-radius:12px;background:#fff;cursor:grab}.part:hover{border-color:#99D3B4}
+.part .pv{height:92px;padding:8px}.part>span{display:block;padding:2px 12px 8px;font-size:14px}
 aside nav{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 32px;overscroll-behavior:contain}
 .cat{display:flex;align-items:center;margin-top:8px;border-radius:8px}
 .cat>a,.cat>button:first-child{flex:1;padding:8px 10px;font-weight:500;text-align:left}
@@ -67,6 +74,21 @@ main{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .view-bar{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;border-bottom:1px solid var(--line);font-size:14px}
 .view-bar nav{display:flex;gap:4px}.view-bar a{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:8px;color:var(--mute);white-space:nowrap}.view-bar a:hover{background:var(--soft);color:var(--ink)}.view-bar a[aria-current]{background:var(--g50);color:var(--g800);font-weight:500}
 .view-bar button{height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;font-weight:500;white-space:nowrap}.view-bar button:hover{background:var(--soft)}.view-bar svg{width:18px;height:18px}
+#template-name{flex:0 1 260px;height:32px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:none;font-weight:500}#template-name:hover,#template-name:focus{border-color:var(--line2)}
+.view-bar .state{flex:1;padding-left:8px;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-bar button:disabled{opacity:.4;cursor:default;background:none}
+.piece-bar{flex:none;height:44px;display:flex;align-items:center;gap:4px;padding:0 8px 0 18px;border-bottom:1px solid var(--line);font-size:14px;overflow-x:auto;white-space:nowrap}
+.piece-bar>*{flex:none}.piece-bar>span{color:var(--mute)}.piece-bar b{font-weight:500;margin-right:8px}
+.piece-bar button{height:32px;padding:0 10px;border-radius:8px}.piece-bar button:hover{background:var(--soft)}
+.piece-bar select{height:32px;max-width:240px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;background:#fff;font:inherit;color:inherit}
+.piece-bar .browse{display:none}
+.canvas{flex:1;min-height:0;overflow:auto;padding:20px;background:var(--soft);scrollbar-gutter:stable}
+.canvas.over .board{outline:2px dashed var(--g600)}
+.board{position:relative;margin:0 auto;background:#fff;box-shadow:0 1px 6px #0000001f;overflow:hidden}
+.board>div{position:relative;transform-origin:0 0}
+.piece{position:absolute;cursor:move;touch-action:none;user-select:none;outline:0 solid transparent}
+.piece:hover{outline-color:#99D3B4;outline-style:solid}.piece[aria-pressed=true]{outline-color:var(--g600);outline-style:solid}
+.piece svg{display:block;flex:none;overflow:visible}
 .template.full{position:fixed;inset:0;z-index:20}
 .app:has(.full)>:not(main){visibility:hidden}
 h1{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -145,11 +167,13 @@ h2+.grid,h2+.icons{margin-top:0}
  .folded .rail{flex-direction:column}.folded .rail a{flex:none}
  .folded .tabs{flex-direction:column}.folded .tabs a{flex:none}.folded .tabs span{display:none}
  .folded .tpls{padding:4px 9px}.folded .tpls .lk,.folded .new span{display:none}.folded .new{margin-top:0}
+ .folded .picker{display:none}.folded .tpls .sub,.folded .tpls .none{display:none}
  /* kept at full width out of sight, so it reopens at the same place */
  .folded nav#tree{width:319px;visibility:hidden}
 }
 @media(max-width:880px){
  .fold{display:none}
+ .piece-bar{padding-left:8px}.piece-bar .browse{display:flex;align-items:center;gap:6px;font-weight:500}.browse svg{width:18px;height:18px}.piece-bar>span{display:none}
  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:60px minmax(0,1fr)}
  .mob{display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line)}
  .mob button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}.mob svg{height:auto;width:128px}.mob button svg{width:24px;height:24px}
