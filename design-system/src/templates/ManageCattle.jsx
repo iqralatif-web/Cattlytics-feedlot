@@ -30,12 +30,12 @@ const KPIS = [
 const NONE = { type: '', location: '', group: '', breed: '', detail: '' };
 const ANY = 'Any';
 
-// Drawn from the reference picture, because the icon library has no sliders in a square.
+// Drawn from the reference picture, because the icon library has no sliders in a square. Sized and weighted to match Edit Line.
 const ColumnsIcon = ({ size }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    <path d="M3 3H21V21H3ZM8.5 6.5V12.2M8.5 16.8V17.5M15.5 6.5V7.2M15.5 11.8V17.5" />
-    <circle cx="8.5" cy="14.5" r="2.1" />
-    <circle cx="15.5" cy="9.5" r="2.1" />
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <path d="M4.75 4.75H19.25V19.25H4.75ZM9.25 7.5V12.5M9.25 16.3V16.8M14.75 7.2V7.7M14.75 11.5V16.5" />
+    <circle cx="9.25" cy="14.4" r="1.9" />
+    <circle cx="14.75" cy="9.6" r="1.9" />
   </svg>
 );
 

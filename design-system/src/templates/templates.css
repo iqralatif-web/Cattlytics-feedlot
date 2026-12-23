@@ -48,10 +48,10 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-toolbar .cl-search { padding: 0 12px; background: #fff; box-shadow: none; }
 .tpl-toolbar .cl-search input { font-size: 13px; }
 .tpl-toolbar :is(.cl-search input::placeholder, .is-placeholder) { color: var(--cl-black-600); }
-.tpl-toolbar .cl-button { height: 36px; gap: 8px; padding: 0 16px; font-size: 14px; }
+.tpl-toolbar .cl-button { height: 36px; gap: 6px; padding: 0 16px 0 14px; font-size: 14px; }
 .tpl-toolbar .cl-button:enabled { border-color: var(--cl-black-900); }
 .tpl-toolbar .cl-button:hover:not(:active) { background: var(--cl-black-100); }
-.tpl-toolbar .cl-button svg { width: 18px; height: 18px; }
+.tpl-toolbar .cl-button svg { width: 21px; height: 21px; }
 .tpl-toolbar .cl-filter-button { width: 36px; }
 .tpl-toolbar .cl-filter-button:not(:hover) { background: #fff; }
 .tpl-toolbar .cl-filter-button svg { width: 20px; height: 20px; }
