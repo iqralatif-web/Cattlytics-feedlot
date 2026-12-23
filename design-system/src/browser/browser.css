@@ -32,10 +32,7 @@ aside{display:flex;flex-direction:column;height:100%;min-height:0;background:var
 .rail a[aria-current]{background:var(--g50)}
 #tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;font-size:14px;white-space:nowrap;transform:translateX(-50%)}
 #tip b{font-weight:400;color:#B6B7B9;margin-left:8px}
-.all{display:flex;align-items:center;height:48px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:500}
-.all:hover{border-color:var(--line2)}.all[aria-current]{background:var(--g50);border-color:var(--g100);color:var(--g800)}
 .n{color:var(--mute);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
-.all .n{margin-left:auto}
 .field{position:relative;display:block}
 .field svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;opacity:.6}
 .field input{width:100%;height:44px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:0 14px 0 42px;outline-offset:0}
@@ -143,7 +140,7 @@ h2+.grid,h2+.icons{margin-top:0}
  .folded aside{overflow:clip}
  .folded .top{padding:20px 9px 12px}
  .folded .head{justify-content:center}
- .folded :is(.brand,.all,.field){display:none}
+ .folded :is(.brand,.field){display:none}
  .folded .fold{width:44px;height:36px}.folded .fold svg{transform:rotate(180deg)}
  .folded .rail{flex-direction:column}.folded .rail a{flex:none}
  .folded .tabs{flex-direction:column}.folded .tabs a{flex:none}.folded .tabs span{display:none}

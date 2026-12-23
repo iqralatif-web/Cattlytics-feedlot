@@ -174,9 +174,8 @@ function Templates({ current, onNavigate, onCreate }) {
   );
 }
 
-// `components` is the address of the last component page, so its tab returns there.
+// `components` is the address of the last component page, so its tab returns there. On a component page the tab opens the overview.
 export function Sidebar({ route, components, filter, onFilter, filterRef, folded, onFold, onCreate, ...tree }) {
-  const { items } = useContext(LibraryContext);
   const tab = route.template ? 'Templates' : 'Components';
   return (
     <aside id="side" aria-label="Design system navigation">
@@ -191,8 +190,8 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
           </button>
         </div>
         <div className="tabs" role="navigation" aria-label="Components or templates">
-          {Object.entries({ Components: components || 'all', Templates: TEMPLATES[0].id }).map(([name, id]) => (
-            <a key={name} href={'#' + (name === tab ? window.location.hash.slice(1) : id)} title={folded ? name : undefined} aria-current={name === tab ? 'true' : undefined}>
+          {Object.entries({ Components: (route.template && components) || 'all', Templates: route.template?.id || TEMPLATES[0].id }).map(([name, id]) => (
+            <a key={name} href={'#' + id} title={folded ? name : undefined} aria-current={name === tab ? 'true' : undefined}>
               <PageIcon name={name} />
               <span>{name}</span>
             </a>
@@ -201,9 +200,6 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
         {!route.template && (
           <>
             <IconRail category={route.category} folded={folded} />
-            <a className="all" href="#all" aria-current={route.category ? undefined : 'page'}>
-              All Components <span className="n">{componentsIn(items, '').length}</span>
-            </a>
             <label className="field">
               <Icon name="Search" />
               <input
