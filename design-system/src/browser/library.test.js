@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CATEGORIES, closestVariant, componentsIn, indexLibrary, matchesAll, parseVariant, promptFor, resolveRoute } from './library.js';
+import { CATEGORIES, closestVariant, componentsIn, indexLibrary, matchesAll, parseVariant, promptFor, resolveRoute, templatePrompt } from './library.js';
 
 const library = indexLibrary(JSON.parse(readFileSync(new URL('../../public/library.json', import.meta.url))));
 
@@ -29,4 +29,6 @@ test('routes, search and prompt', () => {
   assert.equal(button.name, 'Actions/Button');
   assert.equal(library.items.filter((o) => o.category === 'Data Display' && matchesAll(o, 'card locked')).length, 3);
   assert.match(promptFor(button, button.variants[0], { name: 'Button', file: 'src/components/Actions/Button.jsx' }), /"Actions\/Button", variant "Type=Primary.*Button in design-system.*node 48931:2805/);
+  assert.match(templatePrompt('Feed Plan', 'a table'), /called "Feed Plan"[^]*It should show: a table\nBuild it/);
+  assert.doesNotMatch(templatePrompt('Feed Plan', ''), /should show/);
 });

@@ -5,6 +5,7 @@ import { Sidebar } from './Sidebar.jsx';
 import { ListPage } from './ListPage.jsx';
 import { TemplatePage } from './TemplatePage.jsx';
 import { DetailPage } from './DetailPage.jsx';
+import { CreateTemplate } from './CreateTemplate.jsx';
 
 const currentHash = () => window.location.hash.slice(1);
 
@@ -25,9 +26,11 @@ export function App({ library, saved }) {
   const route = useMemo(() => resolveRoute(library, hash), [library, hash]);
   const [query, setQuery] = useState(saved.q || '');
   const [filter, setFilter] = useState(saved.f || '');
-  const [open, setOpen] = useState(() => new Set(['Templates', 'Foundations', 'Navigation', 'Actions', ...ancestors(route)]));
+  const [open, setOpen] = useState(() => new Set(['Foundations', 'Navigation', 'Actions', ...ancestors(route)]));
   const [folded, setFolded] = useState(Boolean(saved.c));
   const [menuOpen, setMenuOpen] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [components, setComponents] = useState(route.template ? '' : hash);
   const main = useRef(null);
   const menuButton = useRef(null);
   const filterInput = useRef(null);
@@ -37,7 +40,9 @@ export function App({ library, saved }) {
   if (shownRoute !== route) {
     setShownRoute(route);
     setOpen(new Set([...open, ...ancestors(route)]));
-    setMenuOpen(false);
+    // Changing tab keeps the phone menu open, so its list can be used.
+    setMenuOpen(menuOpen && !route.template !== !shownRoute.template);
+    if (!route.template) setComponents(hash);
   }
   useLayoutEffect(() => {
     main.current.scrollTop = 0;
@@ -50,11 +55,11 @@ export function App({ library, saved }) {
 
   const wasOpen = useRef(false);
   useEffect(() => {
-    if (menuOpen) filterInput.current.focus();
+    if (menuOpen) (filterInput.current || document.querySelector('#side .tabs [aria-current]')).focus();
     else if (wasOpen.current) menuButton.current.focus();
     wasOpen.current = menuOpen;
     if (!menuOpen) return;
-    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    const onKey = (e) => e.key === 'Escape' && !document.querySelector('dialog[open]') && setMenuOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
@@ -78,6 +83,8 @@ export function App({ library, saved }) {
         </header>
         <Sidebar
           route={route}
+          components={components}
+          onCreate={() => setCreating(true)}
           filter={filter}
           onFilter={setFilter}
           filterRef={filterInput}
@@ -100,6 +107,7 @@ export function App({ library, saved }) {
             </div>
           )}
         </main>
+        {creating && <CreateTemplate onClose={() => setCreating(false)} />}
         <div id="shade" onClick={() => setMenuOpen(false)} />
       </div>
     </LibraryContext.Provider>
