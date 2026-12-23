@@ -54,10 +54,9 @@ export function App() {
   }, [header]);
 
   const notify = useCallback((message, type = 'Success') => setToast({ message, type, key: Date.now() }), []);
-  const soon = (name) => notify(`${name} is not part of these templates.`, 'Info');
+  // Menu entries without a template do nothing.
   const go = (name) => {
     if (PAGES[name]) window.location.hash = name.toLowerCase();
-    else soon(name);
   };
   const read = (id) => {
     const mark = (list) => list.map((n) => (n.id === id ? { ...n, state: 'Read' } : n));
@@ -72,11 +71,11 @@ export function App() {
         <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')}>
           <div className="tpl-ranches" onClickCapture={() => setHeader('Default')}><RanchSwitcher ranches={ranches} current={ranch} onChange={setRanch} /><IconButton type="Soft" icon={I.Plus} label="Add Ranch" title="Add Ranch" onClick={() => setAdding(true)} /></div>
         </Header>
-        {header === 'Profile open' && <div className="tpl-profile"><ProfileMenu autoFocus onSelect={(name) => { setHeader('Default'); soon(name); }} /></div>}
+        {header === 'Profile open' && <div className="tpl-profile"><ProfileMenu autoFocus onSelect={() => setHeader('Default')} /></div>}
         {header === 'Notifications open' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
       </div>
       <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
-      <main className="tpl-main"><Page ranch={ranch.name} cattle={cattle} setCattle={setCattle} notify={notify} soon={soon} go={go} /></main>
+      <main className="tpl-main"><Page ranch={ranch.name} cattle={cattle} setCattle={setCattle} notify={notify} go={go} /></main>
       {adding && <Backdrop label="Add Ranch" onClose={() => setAdding(false)}><AddRanch ranches={ranches} organizations={ORGANIZATIONS} onClose={() => setAdding(false)} onAdd={(added) => { setRanches([...ranches, added]); setRanch(added); setAdding(false); notify(`${added.name} added.`); }} /></Backdrop>}
       {toast && <div className="tpl-toast"><Toast key={toast.key} type={toast.type} onClose={() => setToast(null)}>{toast.message}</Toast></div>}
     </div>

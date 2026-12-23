@@ -79,7 +79,7 @@ function ChooseAction({ count, onClose, onRun }) {
   );
 }
 
-export function ManageCattle({ cattle, setCattle, notify, soon }) {
+export function ManageCattle({ cattle, setCattle, notify }) {
   const [query, setQuery] = useState('');
   const [searchBy, setSearchBy] = useState('Ear Tag');
   const [filters, setFilters] = useState(NONE);
@@ -120,7 +120,7 @@ export function ManageCattle({ cattle, setCattle, notify, soon }) {
 
   return (
     <>
-      <PageHeader title="Manage Cattle" titleSize="Large" description="Open an animal to view its details. Add animals one by one or as a whole herd." secondaryAction="Add Whole Herd" onSecondary={() => soon('Add Whole Herd')} primaryAction="Add Animal" onPrimary={() => setDialog('add')} />
+      <PageHeader title="Manage Cattle" titleSize="Large" description="Open an animal to view its details. Add animals one by one or as a whole herd." secondaryAction="Add Whole Herd" primaryAction="Add Animal" onPrimary={() => setDialog('add')} />
       <div className="tpl-kpis">
         {KPIS.map(([label, type, illustration]) => <KpiCard key={label} illustration={illustration} value={count(type)} label={label} aria-pressed={filters.type === type} onClick={() => filter({ type })} />)}
       </div>
@@ -140,13 +140,13 @@ export function ManageCattle({ cattle, setCattle, notify, soon }) {
               </div>
             )}
           </div>
-          <Button type="Secondary" size="Medium" icon={I.EditLine} onClick={() => soon('Edit')}>Edit</Button>
+          <Button type="Secondary" size="Medium" icon={I.EditLine}>Edit</Button>
           <FilterButton state={filters.breed || filters.detail ? 'Applied' : 'Default'} onClick={() => setDraft(filters)} />
         </div>
         {!rows.length ? (
           <div className="tpl-empty"><EmptyState title="No cattle found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={clear}>Clear search and filters</UtilityButton></div>
         ) : view === 'Right' ? (
-          <Table label="Cattle" columns={columns} rows={rows} selected={picked.filter((id) => onPage.includes(id))} onSelect={(ids) => setPicked([...picked.filter((id) => !onPage.includes(id)), ...ids])} onOpen={(row) => soon(`The page for ${row.earTag}`)} />
+          <Table label="Cattle" columns={columns} rows={rows} selected={picked.filter((id) => onPage.includes(id))} onSelect={(ids) => setPicked([...picked.filter((id) => !onPage.includes(id)), ...ids])} />
         ) : (
           <div className="tpl-cards">
             {rows.map((c) => <CattleCard key={c.id} earTag={c.earTag} type={c.type} typeIcon={TYPE_ICONS[c.type]} status={c.status} detail={c.detail} selected={picked.includes(c.id)} onSelect={(on) => setPicked(on ? [...picked, c.id] : picked.filter((id) => id !== c.id))} />)}
