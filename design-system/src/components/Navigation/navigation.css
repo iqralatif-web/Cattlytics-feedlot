@@ -1,10 +1,10 @@
-.cl-sidebar { width: 168px; display: flex; flex-direction: column; gap: 4px; padding-top: 8px; background: #fff; box-shadow: 2px 0 4px rgb(0 0 0 / .15); overflow: clip; overflow-clip-margin: 8px; }
-.cl-sidebar.is-collapsed { width: 48px; padding-bottom: 8px; }
-.cl-side-item { width: 100%; height: 40px; flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 16px; background: #fff; color: var(--cl-black-600); font-size: 14px; line-height: 22px; }
+.cl-sidebar { width: 176px; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; background: #fff; box-shadow: 2px 0 4px rgb(0 0 0 / .15); overflow: clip; overflow-clip-margin: 8px; }
+.cl-sidebar.is-collapsed { width: 56px; padding-bottom: 8px; }
+.cl-side-item { width: 100%; height: 44px; flex: none; display: flex; align-items: center; gap: 16px; padding: 8px 12px 8px 20px; background: #fff; color: var(--cl-black-600); font-size: 14px; line-height: 22px; }
 .cl-side-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-side-item.is-active { background: #eff4fa; color: var(--cl-primary-600); box-shadow: inset 5px 0 var(--cl-primary-600); }
-.cl-side-item.is-collapsed { width: 48px; padding: 8px 12px; }
-.cl-side-collapse { height: 40px; flex: none; display: flex; align-items: center; gap: 8px; padding: 1px 12px 0 16px; border-top: 1px solid #d4dae9; color: #555a67; font-size: 12px; line-height: 22px; }
+.cl-side-item.is-collapsed { width: 56px; padding: 8px 16px; }
+.cl-side-collapse { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 1px 12px 0 20px; border-top: 1px solid #d4dae9; color: #555a67; font-size: 12px; line-height: 22px; }
 .is-collapsed > .cl-side-collapse { justify-content: center; padding: 1px 16px 0; color: var(--cl-black-900); }
 .is-collapsed > .cl-side-collapse svg { transform: rotate(180deg); }
 .cl-header { width: 100%; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: #fff; box-shadow: 0 1px 0 #e9ebf8; }
