@@ -78,7 +78,13 @@ export function SideMenu({ items, active, onChange }) {
             aria-label={item.label}
             aria-current={item.key === active ? 'page' : undefined}
             title={item.key === active ? 'Click to change the name' : item.label}
-            onClick={() => (item.key === active ? setNaming(item.key) : select(item.key))}
+            onClick={(e) => {
+              if (item.key !== active) return select(item.key);
+              // The icon's button leaves the pointer to the row: on a phone, taps on a small name would snap to it.
+              const { left, width } = e.currentTarget.getBoundingClientRect();
+              if (e.clientX - left < width * 0.29) setAsking(item);
+              else setNaming(item.key);
+            }}
             onKeyDown={(e) => onKeyDown(e, item, at)}
             onDragStart={(e) => {
               e.dataTransfer.setData(MOVED, item.key);
