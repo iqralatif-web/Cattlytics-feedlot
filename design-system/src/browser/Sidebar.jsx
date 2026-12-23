@@ -10,8 +10,15 @@ const CATEGORY_ICONS = {
   'Data Display': 'Table',
   Feedback: 'Bell',
   States: 'Loading',
-  Icons: 'Image',
 };
+
+// Drawn for this page: no library icon stands for a set of icons.
+const Shapes = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 3.25 10.75 10H3.25ZM3.75 14.25H10.25V20.75H3.75ZM17 13.1 18.35 15.85 21.4 16.3 19.2 18.4 19.7 21.4 17 20 14.3 21.4 14.8 18.4 12.6 16.3 15.65 15.85Z" />
+    <circle cx="17" cy="6.75" r="3.5" />
+  </svg>
+);
 
 function IconRail({ category, folded }) {
   const { items } = useContext(LibraryContext);
@@ -33,7 +40,7 @@ function IconRail({ category, folded }) {
           onFocus={show(c)}
           onBlur={() => setTip(null)}
         >
-          <Icon name={c ? CATEGORY_ICONS[c] : 'Grid View'} />
+          {c === 'Icons' ? <Shapes /> : <Icon name={c ? CATEGORY_ICONS[c] : 'Grid View'} />}
         </a>
       ))}
       {tip && (
