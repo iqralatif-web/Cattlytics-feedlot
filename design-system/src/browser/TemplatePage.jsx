@@ -55,10 +55,16 @@ export function TemplatePage({ template }) {
   return (
     <section className={'template' + (full ? ' full' : '')} ref={section}>
       <div className="view-bar">
-        <b>{template.name}</b>
-        <button onClick={full ? leave : enter}>
+        <nav aria-label="Templates">
+          {TEMPLATES.map((t) => (
+            <a key={t.id} href={'#' + t.id} aria-current={t === template ? 'page' : undefined}>
+              {t.name}
+            </a>
+          ))}
+        </nav>
+        <button aria-label={full ? 'Exit full screen' : 'Full screen'} onClick={full ? leave : enter}>
           <Icon name={full ? 'Close' : 'Expand'} />
-          {full ? 'Exit full screen' : 'Full screen'}
+          <span>{full ? 'Exit full screen' : 'Full screen'}</span>
         </button>
       </div>
       <iframe ref={frame} src={src} title={`${template.name} template`} />

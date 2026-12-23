@@ -12,13 +12,11 @@ const CATEGORY_ICONS = {
   States: 'Loading',
 };
 
-// Drawn for this page: no library icon stands for a set of icons.
-const Shapes = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
-    <path d="M7 3.25 10.75 10H3.25ZM3.75 14.25H10.25V20.75H3.75ZM17 13.1 18.35 15.85 21.4 16.3 19.2 18.4 19.7 21.4 17 20 14.3 21.4 14.8 18.4 12.6 16.3 15.65 15.85Z" />
-    <circle cx="17" cy="6.75" r="3.5" />
-  </svg>
-);
+// Drawn for this page: no library icon stands for a set of templates or a set of icons.
+const PAGE_ICONS = {
+  Templates: 'M12 3.5 20.5 8.5 12 13.5 3.5 8.5ZM6.5 10.25 3.5 12 12 17 20.5 12 17.5 10.25M6.5 13.75 3.5 15.5 12 20.5 20.5 15.5 17.5 13.75',
+  Icons: 'M7 3.25 10.75 10H3.25ZM3.75 14.25H10.25V20.75H3.75ZM17 13.1 18.35 15.85 21.4 16.3 19.2 18.4 19.7 21.4 17 20 14.3 21.4 14.8 18.4 12.6 16.3 15.65 15.85ZM20.5 6.75A3.5 3.5 0 1 1 13.5 6.75A3.5 3.5 0 1 1 20.5 6.75Z',
+};
 
 function IconRail({ category, folded }) {
   const { items } = useContext(LibraryContext);
@@ -29,10 +27,10 @@ function IconRail({ category, folded }) {
   };
   return (
     <div className="rail" role="navigation" aria-label="Categories">
-      {['', ...CATEGORIES].map((c) => (
+      {['', 'Templates', ...CATEGORIES].map((c) => (
         <a
           key={c}
-          href={'#' + (c ? slug(c) : 'all')}
+          href={'#' + (c === 'Templates' ? TEMPLATES[0].id : c ? slug(c) : 'all')}
           aria-label={c || 'All Components'}
           aria-current={c === category ? 'page' : undefined}
           onMouseEnter={show(c)}
@@ -40,13 +38,19 @@ function IconRail({ category, folded }) {
           onFocus={show(c)}
           onBlur={() => setTip(null)}
         >
-          {c === 'Icons' ? <Shapes /> : <Icon name={c ? CATEGORY_ICONS[c] : 'Grid View'} />}
+          {PAGE_ICONS[c] ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d={PAGE_ICONS[c]} />
+            </svg>
+          ) : (
+            <Icon name={c ? CATEGORY_ICONS[c] : 'Grid View'} />
+          )}
         </a>
       ))}
       {tip && (
         <div id="tip" role="tooltip" style={tip.at}>
           {tip.c || 'All Components'}
-          <b>{componentsIn(items, tip.c).length}</b>
+          <b>{tip.c === 'Templates' ? TEMPLATES.length : componentsIn(items, tip.c).length}</b>
         </div>
       )}
     </div>
