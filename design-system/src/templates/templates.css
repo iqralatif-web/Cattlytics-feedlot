@@ -19,6 +19,14 @@ body { margin: 0; background: var(--cl-black-50); }
 .tpl-stats.is-four, .tpl-quarters, .tpl-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tpl-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tpl-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tpl-charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tpl .tpl-charts > .cl-widget { height: auto; min-height: 0; padding-bottom: 12px; }
+.tpl-charts :is(.cl-chart > b, h3) { font-size: 15px; }
+.tpl-charts > .cl-chart > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tpl-charts .cl-donut { flex-direction: column; gap: 12px; }
+.tpl-charts .cl-donut svg { width: 136px; height: 136px; }
+.tpl-charts .cl-donut ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin: 0; }
+.tpl-charts .cl-donut li { font-size: 13px; line-height: 22px; gap: 6px; }
 .tpl-two { grid-column: span 2; }
 .tpl-fill > .cl-widget { height: 100%; min-height: 300px; }
 .tpl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -64,6 +72,9 @@ body { margin: 0; background: var(--cl-black-50); }
 
 /* Compact spacing, asked for on these screens only. The components keep their Figma padding elsewhere. */
 .tpl .cl-page-header { min-height: 0; padding: 12px 16px; }
+.tpl .cl-segmented { width: 216px; height: 36px; padding: 4px; }
+.tpl .cl-segmented::before { top: 4px; left: 4px; width: calc((100% - 8px) / var(--count)); height: 28px; border-radius: 6px; }
+.tpl .cl-segmented button { font-size: 14px; line-height: 28px; }
 .tpl .cl-page-actions .cl-button { height: 36px; padding: 0 16px; font-size: 14px; }
 .tpl .cl-page-title h1 { font-size: 20px; font-weight: 500; }
 .tpl .cl-page-actions { gap: 8px; }
@@ -103,6 +114,9 @@ body { margin: 0; background: var(--cl-black-50); }
   .tpl-toolbar .cl-search { gap: 6px; padding: 0 10px; }
   .tpl-toolbar .cl-filter > button { padding: 0 9px 0 10px; }
   .tpl-toolbar .cl-button { padding: 0 12px 0 10px; }
+}
+@container (max-width: 759px) {
+  .tpl-charts { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1099px) {
   .tpl-stats, .tpl-stats.is-four, .tpl-quarters, .tpl-cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }

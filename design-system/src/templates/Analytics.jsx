@@ -1,13 +1,26 @@
-import { useState } from 'react';
-import { AreaChart, DonutChart, Icons as I, LineChart, LineRangeChart, LocationCard, PageHeader, SegmentedControl, StackedBarChart, SummaryCard, Widget } from '../components';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { DonutChart, Icons as I, LineChart, LineRangeChart, LocationCard, PageHeader, SegmentedControl, StackedBarChart, SummaryCard, Widget } from '../components';
 import { PENS, PERIODS } from './data.js';
 
 const thousands = (v) => (v ? `${v / 1000}k` : '0');
 const signed = (v) => `${v > 0 ? '+' : ''}${+v.toFixed(1)}`;
 
+// The charts in the row are drawn at their card's width, a tenth smaller than in the library.
+function useChartWidth() {
+  const row = useRef(null);
+  const [width, setWidth] = useState(300);
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(() => setWidth((row.current.firstElementChild.clientWidth - 24) * 1.1));
+    observer.observe(row.current);
+    return () => observer.disconnect();
+  }, []);
+  return [row, width];
+}
+
 export function Analytics({ ranch, cattle, go }) {
   const [period, setPeriod] = useState('Month');
-  const { metrics, feed, head, change, rain } = PERIODS[period];
+  const { metrics, feed, change, rain } = PERIODS[period];
+  const [row, width] = useChartWidth();
   const labels = feed.data.map((o) => o.label);
   const types = Object.entries(Object.groupBy(cattle, (c) => c.type)).map(([type, list]) => ({ label: `${type} (${list.length})`, value: list.length })).sort((a, b) => b.value - a.value);
   const total = rain.reduce((sum, v) => sum + v, 0);
@@ -21,16 +34,15 @@ export function Analytics({ ranch, cattle, go }) {
         <SummaryCard icon={I.Ration} value={metrics.conversion} label="Feed conversion" />
         <SummaryCard icon={I.Finances} value={metrics.cost} label="Cost per lb gain" />
       </div>
-      {/* the key replays the entrance animation when the period changes */}
-      <div className="tpl-halves tpl-fill" key={period}>
-        <StackedBarChart title="Feed usage (lbs)" series={['Hay', 'Silage', 'Grain']} data={feed.data} max={feed.max} step={feed.step} format={thousands} />
-        <AreaChart title="Head on feed" labels={labels} values={[...head.slice(0, -1), cattle.length]} highlight={head.length - 1} max={250} step={50} />
-        <LineRangeChart title="Weight change against target (lbs)" labels={labels} values={change.values} selected={change.selected} change={signed(change.values[change.selected + 1] - change.values[change.selected])} min={-8} max={12} step={4} />
+      {/* the keys replay the entrance animations when the period changes */}
+      <div className="tpl-charts" ref={row}>
+        <StackedBarChart key={`feed ${period}`} width={width} title="Feed usage (lbs)" series={['Hay', 'Silage', 'Grain']} data={feed.data} max={feed.max} step={feed.step} format={thousands} />
+        <LineRangeChart key={`change ${period}`} width={width} title="Weight change against target (lbs)" labels={labels} values={change.values} selected={change.selected} change={signed(change.values[change.selected + 1] - change.values[change.selected])} min={-8} max={12} step={4} />
         <Widget title="Cattle by Type" onViewAll={() => go('Cattle')}>
           <div className="tpl-center"><DonutChart items={types} /></div>
         </Widget>
-        <div className="tpl-two"><LineChart title="Rainfall" value={`${total} mm in total`} data={rain.map((value, i) => ({ label: labels[i], value }))} /></div>
       </div>
+      <LineChart key={period} title="Rainfall" value={`${total} mm in total`} data={rain.map((value, i) => ({ label: labels[i], value }))} />
 
       <h2>Pen Occupancy</h2>
       <div className="tpl-quarters">
