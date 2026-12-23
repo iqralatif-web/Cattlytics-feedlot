@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 102 UI components and 140 icons.
+- **Contents:** 105 UI components and 140 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** 102 components and 140 icons are implemented in React in [`design-system/`](design-system/README.md).
+- **Frontend status:** 105 components and 140 icons are implemented in React in [`design-system/`](design-system/README.md).
 - **Last checked against Figma:** 22 December 2026.
 
 ## How to use this file
@@ -34,6 +34,7 @@ In the Figma plugin API, text, true/false and icon property names carry a suffix
 | When asked for | Use |
 |---|---|
 | header, top bar, app bar | `Navigation/Header` |
+| ranch switcher, ranch picker | `Navigation/Header/Ranch Switcher` |
 | sidebar, side menu, navigation | `Navigation/Sidebar` |
 | search, search bar | `Forms/Input/Search` |
 | table, list, grid of records | `Data Display/Table/Default` |
@@ -98,6 +99,8 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Navigation/Header` | `Header` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
 | `Navigation/Header/Notification Button` | `NotificationButton` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
 | `Navigation/Header/Profile` | `Profile` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
+| `Navigation/Header/Ranch Switcher` | `RanchSwitcher` | `design-system/src/components/Navigation/RanchSwitcher.jsx` | Implemented |
+| `Navigation/Header/Ranch Option` | `RanchOption` | `design-system/src/components/Navigation/RanchSwitcher.jsx` | Implemented |
 | `Navigation/Sidebar` | `Sidebar` | `design-system/src/components/Navigation/Sidebar.jsx` | Implemented |
 | `Navigation/Sidebar/Item` | `SidebarItem` | `design-system/src/components/Navigation/Sidebar.jsx` | Implemented |
 | `Navigation/Tabs/Default` | `Tabs` | `design-system/src/components/Navigation/Tabs.jsx` | Implemented |
@@ -184,6 +187,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Data Display/Chat/Bubble` | `ChatBubble` | `design-system/src/components/DataDisplay/Chat.jsx` | Implemented |
 | `Data Display/Chat/Input` | `ChatInput` | `design-system/src/components/DataDisplay/Chat.jsx` | Implemented |
 | `Feedback/Modal` | `Modal` | `design-system/src/components/Feedback/Modal.jsx` | Implemented |
+| `Feedback/Modal/Add Ranch` | `AddRanch` | `design-system/src/components/Feedback/AddRanch.jsx` | Implemented |
 | `Feedback/Backdrop/Default` | `Backdrop` | `design-system/src/components/Feedback/Backdrop.jsx` | Implemented |
 | `Feedback/Filter Drawer/Default` | `FilterDrawer` | `design-system/src/components/Feedback/FilterDrawer.jsx` | Implemented |
 | `Feedback/Notification Panel/Default` | `NotificationPanel` | `design-system/src/components/Feedback/NotificationPanel.jsx` | Implemented |
@@ -259,6 +263,35 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Name` (text), default `Alex Johnson`
 - **States:** default only
 - **Dependencies:** `Icons/Caret Small`
+
+#### Navigation/Header/Ranch Switcher
+
+**Purpose and usage:** Ranch picker for the header, before the notification button. Pairs with a Soft icon button that opens Feedback/Modal/Add Ranch.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [49016:3928](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49016-3928)
+- **React:** `RanchSwitcher` in `design-system/src/components/Navigation/RanchSwitcher.jsx`
+- **Variants:** `State` = Default, Open
+- **Properties:**
+  - `Ranch` (text), default `Texas Farm`
+- **States:** Default, Open (`State`)
+- **Dependencies:** `Navigation/Header/Ranch Option`, `Icons/Ranch Management`, `Icons/Caret Small`, `Icons/Tick`
+
+#### Navigation/Header/Ranch Option
+
+**Purpose and usage:** Row in the ranch list, with the ranch name and its organization.
+
+- **Category:** Navigation
+- **Figma section:** B. Navigation
+- **Figma node:** [49016:3897](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49016-3897)
+- **React:** `RanchOption` in `design-system/src/components/Navigation/RanchSwitcher.jsx`
+- **Variants:** `State` = Default, Highlighted, Selected
+- **Properties:**
+  - `Name` (text), default `Texas Farm`
+  - `Organization` (text), default `cattle.example.com`
+- **States:** Default, Highlighted, Selected (`State`)
+- **Dependencies:** `Icons/Tick`
 
 #### Navigation/Sidebar
 
@@ -465,10 +498,11 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Figma section:** C. Buttons and Actions
 - **Figma node:** [48931:2942](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2942), formerly `Buttons / Icon Button`
 - **React:** `IconButton` in `design-system/src/components/Actions/IconButton.jsx`
-- **Variants:** `Type` = Outline, Filled, Tint, Square, Dark, Plain, Plain Destructive
+- **Variants:** `Type` = Outline, Filled, Tint, Square, Dark, Plain, Plain Destructive, Soft
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Edit`
 - **States:** default only
+- **Note:** the Soft type is in Figma only. The React `IconButton` has no style for it yet.
 - **Dependencies:** `Icons/Edit`
 
 #### Actions/Filter Button
@@ -847,7 +881,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Forms/Radio/Card
 
-**Purpose and usage:** Full-width option such as a removal reason.
+**Purpose and usage:** Radio for a single choice between options, such as a removal reason.
 
 - **Category:** Forms
 - **Figma section:** D. Form Elements
@@ -861,13 +895,13 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Forms/Choice Pill
 
-**Purpose and usage:** Pill for multiple (Checkbox) or single (Radio) choice.
+**Purpose and usage:** Pill with a tick when selected. For short lists of options.
 
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [48934:3336](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3336), formerly `Forms / Choice Pill`
 - **React:** `ChoicePill` in `design-system/src/components/Forms/ChoicePill.jsx`
-- **Variants:** `Control` = Checkbox, Radio; `State` = Default, Selected, Disabled
+- **Variants:** `State` = Default, Selected, Disabled
 - **Properties:**
   - `Label` (text), default `Option`
 - **States:** Default, Selected, Disabled (`State`)
@@ -1607,6 +1641,19 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Status` (text), default `Importing...`
 - **States:** default only
 - **Dependencies:** `Actions/Button`, `States/Spinner/Default`, `Feedback/Inline Alert/Default`, `Forms/Input/Text`, `Forms/Dropdown`, `Icons/Down Chevron`
+
+#### Feedback/Modal/Add Ranch
+
+**Purpose and usage:** Form dialog for adding a ranch. Same layout as the Form type of Feedback/Modal.
+
+- **Category:** Feedback
+- **Figma section:** F. Feedback and Overlays
+- **Figma node:** [49016:3978](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49016-3978)
+- **React:** `AddRanch` in `design-system/src/components/Feedback/AddRanch.jsx`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Forms/Input/Text`, `Forms/Section Label/Default`, `Forms/Choice Pill`, `Actions/Button`, `Icons/Tick`
 
 #### Feedback/Backdrop/Default
 
