@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { BuilderFrame, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
+import { BuilderFrame, DeleteButton, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
 import { Live } from './Figma.jsx';
 import { SCREEN, snap } from './screen.js';
 
@@ -73,14 +73,14 @@ export function FreeBuilder({ record, onSave, ...frame }) {
       <VariantSelect item={current.item} shown={current.shown} onChange={(variant) => edit(current.key, { variant })} />
       <button onClick={() => change([...record.items.filter((o) => o.key === current.key), ...record.items.filter((o) => o.key !== current.key)])}>Send to back</button>
       <button onClick={() => place(current.component, current.shown.name, current.x + 24, current.y + 24)}>Duplicate</button>
-      <button onClick={() => drop(current.key)}>Remove</button>
+      <button className="del" onClick={() => drop(current.key)}>Delete</button>
     </>
   ) : (
     <span>Drag a component from the list onto the screen. Click one here to change or remove it.</span>
   );
 
   return (
-    <BuilderFrame {...frame} {...{ record, onSave, listed, tools, undo }} onAdd={(item) => add(item)}>
+    <BuilderFrame {...frame} {...{ record, onSave, listed, tools, undo }} onDelete={current && (() => drop(current.key))} onAdd={(item) => add(item)}>
       <div
         className={'canvas' + (over ? ' over' : '')}
         onPointerDown={(e) => !e.target.closest('.piece') && setSelected(null)}
@@ -101,15 +101,14 @@ export function FreeBuilder({ record, onSave, ...frame }) {
       >
         <div ref={area}>
           <div className="board" ref={board} style={{ width: SCREEN.w * scale, height: height * scale }}>
-            <div style={{ width: SCREEN.w, height, transform: `scale(${scale})` }}>
+            <div style={{ width: SCREEN.w, height, transform: `scale(${scale})`, '--px': `${1 / scale}px` }}>
               {pieces.map((o) => (
                 <div
                   key={o.key}
-                  className="piece"
-                  role="button"
+                  className={'piece' + (o.key === selected ? ' on' : '')}
+                  role="group"
                   tabIndex={0}
                   aria-label={label(o.item)}
-                  aria-pressed={o.key === selected}
                   style={{ left: spot(o).x, top: spot(o).y, width: o.shown.w, height: o.shown.h, outlineWidth: 2 / scale }}
                   onKeyDown={(e) => onPieceKey(e, o)}
                   onPointerDown={(e) => {
@@ -125,6 +124,7 @@ export function FreeBuilder({ record, onSave, ...frame }) {
                   <div inert>
                     <Live key={o.shown.node} item={o.item} variant={o.shown} />
                   </div>
+                  <DeleteButton name={label(o.item)} onDelete={() => drop(o.key)} />
                 </div>
               ))}
             </div>

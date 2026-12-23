@@ -99,11 +99,40 @@ function Picker({ listed, onAdd }) {
   );
 }
 
+export const DeleteButton = ({ name, onDelete }) => (
+  <button
+    className="bin"
+    title={`Delete ${name}`}
+    aria-label={`Delete ${name}`}
+    onPointerDown={(e) => e.stopPropagation()}
+    onKeyDown={(e) => e.stopPropagation()}
+    onClick={(e) => {
+      e.stopPropagation();
+      onDelete();
+    }}
+  >
+    <Icon name="Delete" />
+  </button>
+);
+
+export const DeleteTemplate = ({ name, onDelete, onClose }) => (
+  <Backdrop label="Delete template" onClose={onClose}>
+    <Modal title="Delete template?" primaryAction="Delete" onPrimary={onDelete} secondaryAction="Cancel" onSecondary={onClose}>
+      {`"${name || 'Untitled template'}" will be deleted for good.`}
+    </Modal>
+  </Backdrop>
+);
+
 // The bars above the screen and the list beside it. `tools` are the buttons for what is selected.
-export function BuilderFrame({ record, status, slot, listed, tools, undo, onAdd, onSave, onRemove, onBrowse, onAdded, children }) {
+export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onRemove, onBrowse, onAdded, children }) {
   const [asking, setAsking] = useState(false);
   useEffect(() => {
     const onKey = (e) => {
+      // Also when the focus is elsewhere, such as in the list right after adding something.
+      if ((e.key === 'Delete' || e.key === 'Backspace') && onDelete && !e.defaultPrevented && !e.target.closest?.('input, select, dialog')) {
+        e.preventDefault();
+        return onDelete();
+      }
       if (e.key.toLowerCase() !== 'z' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.target.closest?.('input, dialog')) return;
       e.preventDefault();
       undo?.();
@@ -130,13 +159,7 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onAdd,
         {tools}
       </div>
       {children}
-      {asking && (
-        <Backdrop label="Delete template" onClose={() => setAsking(false)}>
-          <Modal title="Delete template?" primaryAction="Delete" onPrimary={onRemove} secondaryAction="Cancel" onSecondary={() => setAsking(false)}>
-            {`"${record.name || 'Untitled template'}" will be deleted for good.`}
-          </Modal>
-        </Backdrop>
-      )}
+      {asking && <DeleteTemplate name={record.name} onDelete={onRemove} onClose={() => setAsking(false)} />}
     </section>
   );
 }

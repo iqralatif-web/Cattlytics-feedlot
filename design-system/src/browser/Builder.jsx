@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Header, IconButton, Icons as I, RanchSwitcher, Sidebar } from '../components';
 import { RANCHES } from '../templates/data.js';
 import '../templates/templates.css';
-import { BuilderFrame, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
+import { BuilderFrame, DeleteButton, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
 import { Icon } from './Figma.jsx';
 import { FreeBuilder } from './FreeBuilder.jsx';
 import { demoFor } from './demos.jsx';
@@ -70,9 +70,10 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
     change(removeCell(rows, key));
     setPicked(null);
   };
-  const dropPiece = () => {
-    change(withItems(rows, holder.key, (items) => items.filter((o) => o !== piece)));
-    setPicked(holder.key);
+  const dropPiece = (key) => {
+    const from = cellOf(rows, key);
+    change(withItems(rows, from.key, (items) => items.filter((o) => o.key !== key)));
+    setPicked(from.key);
   };
 
   const invite = (key) => {
@@ -146,9 +147,9 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
     const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
     if (by) change(stepPiece(rows, o.key, by));
     else if (e.key === 'Enter' || e.key === ' ') setPicked(o.key);
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && o.key === picked) dropPiece();
+    else if (e.key === 'Delete' || e.key === 'Backspace') dropPiece(o.key);
     else return;
-    setPicked(o.key);
+    if (by) setPicked(o.key);
     e.preventDefault();
     e.stopPropagation();
   };
@@ -160,7 +161,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
       <button onClick={() => change(stepPiece(rows, picked, -1))}>Move back</button>
       <button onClick={() => change(stepPiece(rows, picked, 1))}>Move forward</button>
       <button onClick={() => insert(holder.key, part, piece.variant, holder.items.indexOf(piece) + 1)}>Duplicate</button>
-      <button onClick={dropPiece}>Remove</button>
+      <button className="del" onClick={() => dropPiece(picked)}>Delete</button>
       <button onClick={() => setPicked(holder.key)}>Select container</button>
     </>
   ) : cell ? (
@@ -168,14 +169,14 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
       <b>Container</b>
       <button disabled={rows.find((r) => r.cells.includes(cell)).cells.length >= MAX_CELLS} onClick={() => beside(picked)}>Add beside</button>
       <button onClick={() => below(picked)}>Add below</button>
-      <button onClick={() => dropCell(picked)}>Remove container</button>
+      <button className="del" onClick={() => dropCell(picked)}>Delete container</button>
     </>
   ) : (
     <span>Drag a widget from the list into a container. Click a container or widget to change it.</span>
   );
 
   return (
-    <BuilderFrame {...frame} {...{ record, onSave, onBrowse, listed, tools, undo }} onAdd={(item) => insert(addTo(), item)}>
+    <BuilderFrame {...frame} {...{ record, onSave, onBrowse, listed, tools, undo }} onDelete={part ? () => dropPiece(picked) : cell && (() => dropCell(picked))} onAdd={(item) => insert(addTo(), item)}>
       <div className="canvas" onPointerDown={(e) => !e.target.closest('.lay-cell') && setPicked(null)}>
         <div ref={area}>
           <div className="board" style={{ width: SCREEN.w * scale, height: height * scale }}>
@@ -212,11 +213,10 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                               key={o.key}
                               className={'placed' + (o.key === picked ? ' on' : '') + (target?.cell === c.key && target.index === at ? ' before' : '')}
                               style={wide ? { width: '100%' } : { width: shown.w, flexGrow: item.line ? 1 : 0 }}
-                              role="button"
+                              role="group"
                               tabIndex={0}
                               draggable
                               aria-label={label(item)}
-                              aria-pressed={o.key === picked}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setPicked(o.key);
@@ -231,6 +231,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                               <div inert>
                                 <Fragment key={shown.node}>{(item.render || demoFor(item).render)(parseVariant(shown.name))}</Fragment>
                               </div>
+                              <DeleteButton name={label(item)} onDelete={() => dropPiece(o.key)} />
                             </div>
                           );
                         })}
@@ -241,6 +242,10 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                             <small>Drag one here, or click to choose</small>
                           </button>
                         )}
+                        <div className="tag">
+                          Container
+                          <DeleteButton name="container" onDelete={() => dropCell(c.key)} />
+                        </div>
                         <div {...gripProps(row, c, 'x')} />
                         <div {...gripProps(row, c, 'y')} />
                         {row.cells.length < MAX_CELLS && (

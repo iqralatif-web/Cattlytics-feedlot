@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { CATEGORIES, componentsIn, matchesName, slug, TEMPLATES } from './library.js';
 import { Icon, LibraryContext, Logo } from './Figma.jsx';
+import { DeleteTemplate } from './BuilderFrame.jsx';
 
 const CATEGORY_ICONS = {
   Foundations: 'Draw',
@@ -159,6 +160,7 @@ function Tree({ route, filter, open, onToggle, onNavigate }) {
 }
 
 function Templates({ current, saved, onNavigate, onCreate }) {
+  const [asking, setAsking] = useState(null);
   return (
     <nav className="tpls" aria-label="Templates">
       {TEMPLATES.map((t) => (
@@ -168,10 +170,16 @@ function Templates({ current, saved, onNavigate, onCreate }) {
       ))}
       {(saved.list.length > 0 || saved.loading || saved.failed) && <h3 className="sub">Your templates</h3>}
       {saved.list.map((t) => (
-        <a key={t.id} className="lk" href={'#' + t.id} onClick={onNavigate}>
-          {t.name || 'Untitled template'}
-        </a>
+        <div key={t.id} className="own">
+          <a className="lk" href={'#' + t.id} onClick={onNavigate}>
+            {t.name || 'Untitled template'}
+          </a>
+          <button title="Delete template" aria-label={`Delete ${t.name || 'Untitled template'}`} onClick={() => setAsking(t)}>
+            <Icon name="Delete" />
+          </button>
+        </div>
       ))}
+      {asking && <DeleteTemplate name={asking.name} onClose={() => setAsking(null)} onDelete={() => { saved.remove(asking.id); setAsking(null); }} />}
       {saved.loading && !saved.list.length && <p className="none">Loading...</p>}
       {saved.failed && <p className="none">The templates in your account could not be loaded. Reload the page to try again.</p>}
       <button className="new" title="Create new template" onClick={onCreate}>

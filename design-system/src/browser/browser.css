@@ -41,6 +41,9 @@ aside{display:flex;flex-direction:column;height:100%;min-height:0;background:var
 .tabs a{flex:1;height:36px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;color:var(--mute);font-size:14px}.tabs a:hover{color:var(--ink)}
 .tabs a[aria-current]{background:#fff;color:var(--g800);font-weight:500;box-shadow:0 1px 4px #0000001a}
 .tabs svg{width:18px;height:18px;flex:none}
+.own{position:relative}.own .lk{padding-right:44px}.own button{position:absolute;top:0;right:0;width:40px;height:100%;display:grid;place-items:center;border-radius:8px;color:var(--mute);opacity:0}.own button:hover{color:#EF2424}.own svg{width:18px;height:18px}
+.own:is(:hover,:focus-within) button{opacity:1}@media(hover:none){.own button{opacity:1}}
+.own+.own{margin-top:4px}
 .tpls .lk{padding:10px 12px}.tpls .lk+.lk{margin-top:4px}
 .new{width:100%;height:44px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line2);border-radius:12px;background:#fff;font-size:14px;font-weight:500}.new:hover{border-color:var(--g600);color:var(--g800)}.new svg{width:18px;height:18px}
 h3.sub{font-weight:400;padding-top:20px}
@@ -87,7 +90,7 @@ main{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .board{position:relative;margin:0 auto;background:#fff;box-shadow:0 1px 6px #0000001f;overflow:hidden}
 .board>div{position:relative;transform-origin:0 0}
 .piece{position:absolute;cursor:move;touch-action:none;user-select:none;outline:0 solid transparent}
-.piece:hover{outline-color:#99D3B4;outline-style:solid}.piece[aria-pressed=true]{outline-color:var(--g600);outline-style:solid}
+.piece:hover{outline-color:#99D3B4;outline-style:solid}.piece.on{outline-color:var(--g600);outline-style:solid}
 .piece svg{display:block;flex:none;overflow:visible}
 /* page layout. --px is one pixel of the window, however small the screen is shown */
 .lay-row{display:flex;gap:8px}
@@ -101,6 +104,12 @@ main{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .lay-cell .invite{align-self:stretch;width:100%;min-height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--px)*4);font-size:calc(var(--px)*14);font-weight:500;color:var(--g800)}
 .invite small{font-size:calc(var(--px)*13);font-weight:400;color:var(--mute);text-align:center}.invite svg{width:calc(var(--px)*22);height:calc(var(--px)*22)}
 .lay-cell.bare{align-content:stretch}
+.bin{position:absolute;z-index:6;top:calc(var(--px)*8);right:calc(var(--px)*8);width:calc(var(--px)*30);height:calc(var(--px)*30);display:grid;place-items:center;border-radius:calc(var(--px)*8);background:#fff;color:#EF2424;box-shadow:0 1px 6px #0003;opacity:0;pointer-events:none}
+.bin:hover{background:#EF2424;color:#fff}.bin svg{width:calc(var(--px)*18);height:calc(var(--px)*18)}
+:is(.placed,.piece):is(:hover,.on,:focus-within)>.bin{opacity:1;pointer-events:auto}
+.tag{position:absolute;z-index:7;top:0;left:calc(var(--px)*8);translate:0 -50%;height:calc(var(--px)*24);display:flex;align-items:center;gap:calc(var(--px)*6);padding-left:calc(var(--px)*8);border-radius:calc(var(--px)*6);background:var(--g600);color:#fff;font-size:calc(var(--px)*12);font-weight:500;opacity:0;pointer-events:none}
+.tag .bin{position:static;width:calc(var(--px)*26);height:100%;border-radius:0 calc(var(--px)*6) calc(var(--px)*6) 0;background:none;color:inherit;box-shadow:none;opacity:1;pointer-events:inherit}.tag .bin:hover{background:#EF2424}.tag .bin svg{width:calc(var(--px)*15);height:calc(var(--px)*15)}
+.lay-cell:is(:hover,.on,:focus-within)>.tag{opacity:1;pointer-events:auto}
 .more{position:absolute;z-index:5;width:calc(var(--px)*32);height:calc(var(--px)*32);display:grid;place-items:center;border-radius:50%;background:var(--g600);color:#fff;box-shadow:0 2px 8px #0003;opacity:0;pointer-events:none}
 .more:hover{background:var(--g800)}.more svg{width:calc(var(--px)*18);height:calc(var(--px)*18)}
 .more.beside{right:calc(var(--px)*10);top:50%;translate:0 -50%}.more.below{left:50%;bottom:calc(var(--px)*10);translate:-50%}
@@ -186,14 +195,14 @@ h2+.grid,h2+.icons{margin-top:0}
  .folded .fold{width:44px;height:36px}.folded .fold svg{transform:rotate(180deg)}
  .folded .rail{flex-direction:column}.folded .rail a{flex:none}
  .folded .tabs{flex-direction:column}.folded .tabs a{flex:none}.folded .tabs span{display:none}
- .folded .tpls{padding:4px 9px}.folded .tpls .lk,.folded .new span{display:none}.folded .new{margin-top:0}
+ .folded .tpls{padding:4px 9px}.folded .tpls :is(.lk,.own),.folded .new span{display:none}.folded .new{margin-top:0}
  .folded .picker{display:none}.folded .tpls .sub,.folded .tpls .none{display:none}
  /* kept at full width out of sight, so it reopens at the same place */
  .folded nav#tree{width:319px;visibility:hidden}
 }
 @media(max-width:880px){
  .fold{display:none}
- .piece-bar{padding-left:8px}.piece-bar .browse{display:flex;align-items:center;gap:6px;font-weight:500}.browse svg{width:18px;height:18px}.piece-bar>span{display:none}
+ .piece-bar{padding-left:8px}.piece-bar>:not(.browse,b,.del){order:1}.piece-bar .browse{display:flex;align-items:center;gap:6px;font-weight:500}.browse svg{width:18px;height:18px}.piece-bar>span{display:none}
  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:60px minmax(0,1fr)}
  .mob{display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line)}
  .mob button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}.mob svg{height:auto;width:128px}.mob button svg{width:24px;height:24px}
