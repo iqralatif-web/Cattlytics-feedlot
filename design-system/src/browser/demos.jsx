@@ -105,7 +105,7 @@ export const DEMOS = {
   'Forms/Radio': demo('Forms/Radio', 'Radio', (v) => <C.Radio defaultChecked={v.Selected === 'Yes'} aria-label="Radio" />),
   'Forms/Radio/Field': demo('Forms/Radio', 'RadioField', (v) => <C.RadioField title="Option title" description="Option description" defaultChecked={v.Selected === 'Yes'} />),
   'Forms/Radio/Card': demo('Forms/Radio', 'RadioCard', (v) => <C.RadioCard label="Option title" defaultChecked={v.Selected === 'Yes'} />),
-  'Forms/Choice Pill': demo('Forms/ChoicePill', 'ChoicePill', (v) => <C.ChoicePill control={v.Control} label="Option" defaultChecked={v.State === 'Selected'} disabled={v.State === 'Disabled'} />),
+  'Forms/Choice Pill': demo('Forms/ChoicePill', 'ChoicePill', (v) => <C.ChoicePill label="Option" defaultChecked={v.State === 'Selected'} disabled={v.State === 'Disabled'} />),
   'Forms/Filter Chip': demo('Forms/FilterChip', 'FilterChip', (v) => <C.FilterChip label="Filter" defaultSelected={v.Selected === 'Yes'} />),
   'Forms/Range Slider/Default': demo('Forms/RangeSlider', 'RangeSlider', () => <C.RangeSlider defaultValue={[20, 66]} />),
 

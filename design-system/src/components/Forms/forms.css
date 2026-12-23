@@ -79,12 +79,11 @@
 .cl-radio-field > span { display: grid; gap: 2px; }
 .cl-radio-field b { color: var(--cl-black-900); font-size: 14px; line-height: 20px; font-weight: 500; }
 .cl-radio-field small { color: var(--cl-black-600); font-size: 12px; line-height: 18px; }
-.cl-radio-card { width: 100%; height: 64px; display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: #fff; border: 1px solid var(--cl-black-300); border-radius: 8px; color: var(--cl-black-900); font-size: 15px; line-height: 32px; cursor: pointer; }
+.cl-radio-card { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: #fff; border: 1px solid var(--cl-black-300); border-radius: 8px; color: var(--cl-black-900); font-size: 15px; line-height: 24px; cursor: pointer; }
 .cl-radio-card:has(:checked) { background: #f7fdfa; border-color: var(--cl-primary-100); }
 .cl-pill { position: relative; height: 36px; display: inline-flex; align-items: center; gap: 10px; padding: 2px 16px; background: #fff; border: 1px solid var(--cl-black-400); border-radius: 50px; color: var(--cl-black-900); font-size: 15px; line-height: 32px; white-space: nowrap; cursor: pointer; }
 .cl-pill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
-.cl-pill i { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
-.cl-pill:not(:has(:checked)) :is(svg, i) { display: none; }
+.cl-pill:not(:has(:checked)) svg { display: none; }
 .cl-pill:has(:checked) { background: var(--cl-primary-600); border-color: var(--cl-primary-400); color: #fff; }
 .cl-pill:has(:disabled) { background: var(--cl-black-200); border-color: var(--cl-black-300); color: var(--cl-black-700); cursor: not-allowed; }
 .cl-pill:has(:focus-visible) { outline: 2px solid var(--cl-black-900); outline-offset: 2px; }
@@ -102,4 +101,6 @@
 .cl-range b + b { left: calc(var(--to) - 7px); }
 .cl-range span { position: absolute; top: 44px; left: 0; color: rgb(0 0 0 / .45); }
 .cl-range span + span { left: auto; right: 0; }
-.cl-choices .cl-field-box { height: auto; min-height: 56px; flex-wrap: wrap; padding: 16px; }
+.cl-choices { display: grid; gap: 8px; }
+.cl-choices > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.cl-choices > .cl-field-note { color: #ff4d4f; }
