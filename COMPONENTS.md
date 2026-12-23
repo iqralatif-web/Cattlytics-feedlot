@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 100 UI components and 138 icons.
+- **Contents:** 102 UI components and 140 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** 100 components and all icons are implemented in React in [`design-system/`](design-system/README.md).
+- **Frontend status:** 100 components and 138 icons are implemented in React in [`design-system/`](design-system/README.md). Figma only: `Forms/Dropdown/Profile Menu`, `Forms/Dropdown/Menu Item`, `Icons/Home`, `Icons/Credit Card`.
 - **Last checked against Figma:** 22 December 2026.
 
 ## How to use this file
@@ -46,6 +46,7 @@ In the Figma plugin API, text, true/false and icon property names carry a suffix
 | back button | `Actions/Utility Button` |
 | icon button | `Actions/Icon Button` |
 | link, view all | `Actions/Text Link` |
+| profile menu, account menu | `Forms/Dropdown/Profile Menu` |
 | filter dropdown, filter row | `Forms/Dropdown/Filter` |
 | filter button | `Actions/Filter Button` |
 | filter panel, drawer | `Feedback/Filter Drawer/Default` |
@@ -127,6 +128,8 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Forms/Dropdown/Multi-select` | `MultiSelect` | `design-system/src/components/Forms/MultiSelect.jsx` | Implemented |
 | `Forms/Dropdown/Menu` | `Menu` | `design-system/src/components/Forms/Menu.jsx` | Implemented |
 | `Forms/Dropdown/Option` | `Option` | `design-system/src/components/Forms/Menu.jsx` | Implemented |
+| `Forms/Dropdown/Profile Menu` | – | – | Figma only |
+| `Forms/Dropdown/Menu Item` | – | – | Figma only |
 | `Forms/Dropdown/Filter` | `FilterDropdown` | `design-system/src/components/Forms/FilterDropdown.jsx` | Implemented |
 | `Forms/Dropdown/Filter Option` | `FilterOption` | `design-system/src/components/Forms/FilterDropdown.jsx` | Implemented |
 | `Forms/Checkbox` | `Checkbox` | `design-system/src/components/Forms/Checkbox.jsx` | Implemented |
@@ -194,7 +197,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `States/Empty State/Default` | `EmptyState` | `design-system/src/components/States/EmptyState.jsx` | Implemented |
 | `States/Locked State/Default` | `LockedState` | `design-system/src/components/States/LockedState.jsx` | Implemented |
 
-The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`.
+138 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`. Not there yet: `Icons/Home`, `Icons/Credit Card`.
 
 ## Components
 
@@ -244,7 +247,7 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
 
 #### Navigation/Header/Profile
 
-**Purpose and usage:** Signed-in user in the header. No web profile menu is designed in the file.
+**Purpose and usage:** Signed-in user in the header. Opens Forms/Dropdown/Profile Menu.
 
 - **Category:** Navigation
 - **Figma section:** B. Navigation
@@ -254,7 +257,7 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
 - **Properties:**
   - `Initials` (text), default `AJ`
   - `Name` (text), default `Alex Johnson`
-- **States:** default only. Not designed: open profile menu
+- **States:** default only
 - **Dependencies:** `Icons/Caret Small`
 
 #### Navigation/Sidebar
@@ -728,6 +731,34 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
   - `Label` (text), default `Option`
 - **States:** No, Yes (`Selected`)
 - **Dependencies:** `Forms/Checkbox`
+
+#### Forms/Dropdown/Profile Menu
+
+**Purpose and usage:** Menu for the signed-in user. Opens from Navigation/Header/Profile.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [49012:3866](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3866)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Forms/Dropdown/Menu Item`, `Icons/User`, `Icons/Home`, `Icons/Credit Card`, `Icons/Settings`, `Icons/Contact Us`, `Icons/Logout`
+
+#### Forms/Dropdown/Menu Item
+
+**Purpose and usage:** Row in a menu, with an icon and a label. Danger is for actions such as signing out.
+
+- **Category:** Forms
+- **Figma section:** D. Form Elements
+- **Figma node:** [49012:3861](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3861)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Default, Danger; `State` = Default, Highlighted
+- **Properties:**
+  - `Icon` (icon or component swap), default `Icons/User`
+  - `Label` (text), default `Menu item`
+- **States:** Default, Highlighted (`State`)
+- **Dependencies:** `Icons/User`
 
 #### Forms/Dropdown/Filter
 
@@ -1788,6 +1819,7 @@ All icons are in section A. Foundations. Every icon is a single component with n
 | `Icons/Collapse` |  | [48927:2811](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2811) |
 | `Icons/Contact Us` | `Icons/Email` | [48926:191552](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191552) |
 | `Icons/Cow` |  | [48926:191512](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191512) |
+| `Icons/Credit Card` |  | [49012:3935](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3935) |
 | `Icons/Dashboard` |  | [48926:191517](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191517) |
 | `Icons/Dead Animal` |  | [48926:191365](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191365) |
 | `Icons/Delete` |  | [48926:191521](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191521) |
@@ -1822,6 +1854,7 @@ All icons are in section A. Foundations. Every icon is a single component with n
 | `Icons/Headset` | `Icons/Contact Us` | [48926:191361](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191361) |
 | `Icons/Help` |  | [48926:191923](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191923) |
 | `Icons/History` |  | [48926:191370](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191370) |
+| `Icons/Home` |  | [49012:3925](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3925) |
 | `Icons/Image` |  | [48926:191615](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191615) |
 | `Icons/Income` |  | [48926:191619](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191619) |
 | `Icons/Ineligible` |  | [48926:191623](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191623) |
@@ -1934,7 +1967,6 @@ Spacing, radii, borders and shadows have no Figma styles. Section A of the Figma
 
 These are not in the library. Don't invent them. Ask before designing one.
 
-- Open profile menu for the web header
 - Expanded, focused and results views for search
 - Hover and loading states for `Actions/Button`
 - Hover, disabled and nested states for `Navigation/Sidebar/Item`
