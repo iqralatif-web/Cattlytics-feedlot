@@ -2,7 +2,8 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Backdrop, InputText, Modal } from '../components';
 import { Icon, LibraryContext, Preview } from './Figma.jsx';
-import { CATEGORIES, matchesName } from './library.js';
+import { foldersOf } from './folders.js';
+import { matchesName } from './library.js';
 import { SCREEN } from './screen.js';
 import { partsOf } from './widgets.jsx';
 
@@ -51,54 +52,76 @@ export const VariantSelect = ({ item, shown, onChange }) =>
     </select>
   );
 
-// The list beside the screen. Drag a component from it, or click one to place it.
+// The list beside the screen: folders, and the components of the open one. The filter looks in all of them.
 function Picker({ listed, onAdd }) {
   const [filter, setFilter] = useState('');
-  const groups = ['Widgets', ...CATEGORIES].map((c) => [c, listed.filter((o) => o.category === c && (!filter.trim() || matchesName(o, filter)))]).filter(([, found]) => found.length);
+  const [open, setOpen] = useState('');
+  const left = useRef('');
+  const folders = useMemo(() => foldersOf(listed), [listed]);
+  const query = filter.trim();
+  const found = query
+    ? folders.flatMap((f) => f.items.filter((o) => matchesName(o, query) || matchesName(f, query)))
+    : folders.find((f) => f.name === open)?.items;
   return (
     <>
       <label className="field">
         <Icon name="Search" />
         <input id="picker-filter" type="search" placeholder="Filter..." aria-label="Filter the components to add" autoComplete="off" value={filter} onChange={(e) => setFilter(e.target.value)} />
       </label>
-      <div className="parts">
-        {groups.map(([category, found]) => (
-          <section key={category} aria-label={category}>
-            <h3>{category}</h3>
-            <div className={category === 'Icons' ? 'glyphs' : undefined}>
-              {found.map((item) => (
-                // Not a button element: Firefox does not drag those.
-                <div
-                  key={item.id}
-                  className="part"
-                  role="button"
-                  tabIndex={0}
-                  draggable
-                  title={label(item)}
-                  aria-label={`Add ${label(item)}`}
-                  onDragStart={(e) => {
-                    e.dataTransfer.setData(NEW, item.name);
-                    e.dataTransfer.effectAllowed = 'copy';
-                  }}
-                  onClick={() => onAdd(item)}
-                  onKeyDown={(e) => {
-                    if (e.key !== 'Enter' && e.key !== ' ') return;
-                    e.preventDefault();
-                    onAdd(item);
-                  }}
-                >
-                  {category === 'Icons' ? <Icon name={item.name.slice('Icons/'.length)} /> : <Preview item={item} variants={item.variants.slice(0, 1)} width={240} height={76} />}
-                  {category !== 'Icons' && <span>{label(item)}</span>}
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
-        {!groups.length && <p className="none">No components match "{filter.trim()}".</p>}
+      {!query && open && (
+        <button className="folder-back" autoFocus aria-label={`${open}, back to all folders`} onClick={() => { left.current = open; setOpen(''); }}>
+          <Icon name="Left Caret" />
+          {open}
+        </button>
+      )}
+      {/* A new list starts at its top. */}
+      <div className="parts" key={query ? '?' : open}>
+        {found ? (
+          <div className="part-grid">
+            {found.map((item) => <Part key={item.id} item={item} onAdd={onAdd} />)}
+          </div>
+        ) : (
+          folders.map(({ name, cover }) => (
+            <button key={name} className="folder" autoFocus={name === left.current} onClick={() => setOpen(name)}>
+              <Thumbnail item={cover} size={48} />
+              <span>{name}</span>
+              <Icon name="Left Caret" />
+            </button>
+          ))
+        )}
+        {found?.length === 0 && <p className="none">No components match "{query}".</p>}
       </div>
     </>
   );
 }
+
+const Thumbnail = ({ item, size }) =>
+  item.category === 'Icons' ? <div className="pv"><Icon name={item.name.slice('Icons/'.length)} /></div> : <Preview item={item} variants={item.variants.slice(0, 1)} width={size} height={size} least={0.15} />;
+
+// Not a button element: Firefox does not drag those.
+const Part = ({ item, onAdd }) => (
+  <div
+    className="part"
+    role="button"
+    tabIndex={0}
+    draggable
+    title={label(item)}
+    aria-label={`Add ${label(item)}`}
+    onDragStart={(e) => {
+      e.dataTransfer.setData(NEW, item.name);
+      e.dataTransfer.effectAllowed = 'copy';
+    }}
+    onClick={() => onAdd(item)}
+    onKeyDown={(e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      onAdd(item);
+    }}
+  >
+    <Thumbnail item={item} size={116} />
+    <span>{label(item)}</span>
+  </div>
+);
 
 export const DeleteButton = ({ name, onDelete }) => (
   <button

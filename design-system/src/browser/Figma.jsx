@@ -61,7 +61,7 @@ function useSeen() {
 }
 
 // Small sets show as many variants as fit. Oversized ones keep a readable scale and fade at the edge.
-export function Preview({ item, variants, width = 300, height = 190 }) {
+export function Preview({ item, variants, width = 300, height = 190, least = 0.5 }) {
   const [box, seen] = useSeen();
   let shown = 1;
   let scale = 1;
@@ -84,7 +84,7 @@ export function Preview({ item, variants, width = 300, height = 190 }) {
     }
   } else {
     const { w, h } = variants[0];
-    scale = Math.max(Math.min(1, width / w, height / h), 0.5);
+    scale = Math.max(Math.min(1, width / w, height / h), least);
     edges = (w * scale > width + 4 ? ' x' : '') + (h * scale > height + 4 ? ' y' : '');
   }
   return (

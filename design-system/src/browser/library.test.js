@@ -96,3 +96,10 @@ test('the side menu keeps its own items and their order', () => {
   assert.deepEqual(tidy({ side: [] }).side, []);
   assert.deepEqual([moveTo('abc'.split(''), 0, 3), moveTo('abc'.split(''), 2, 0), moveTo('abc'.split(''), 0, -1)].map((o) => o.join('')), ['bca', 'cab', 'abc']);
 });
+
+test('every component is in one folder of the builder', async () => {
+  const { foldersOf } = await import('./folders.js');
+  const names = ['Widgets/KPI Card', 'Widgets/Rainfall', 'Data Display/Table/Row', 'Data Display/Tag', 'Data Display/Widget/Task Item', 'Foundations/Logo/Default', 'Something/New'];
+  const folders = foldersOf(names.map((name) => ({ name })));
+  assert.deepEqual(folders.map((f) => [f.name, f.items.length]), [['Cards', 2], ['Charts', 1], ['Tables', 1], ['Tags and details', 1], ['Icons and logo', 2]]);
+});
