@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { DeleteTemplate, UNNAMED, useScale } from './BuilderFrame.jsx';
+import { UNNAMED, useScale } from './BuilderFrame.jsx';
 import { Icon } from './Figma.jsx';
 import { TEMPLATES } from './library.js';
 import { SCREEN } from './screen.js';
@@ -16,20 +15,19 @@ function Thumb({ children }) {
   );
 }
 
-function Card({ id, name, children, tools }) {
+function Card({ id, name, children, onShare }) {
   return (
     <div className="card">
       <Thumb>{children}</Thumb>
       <div className="meta">
         <h3><a className="go" href={'#' + id}>{name}</a></h3>
       </div>
-      {tools && <div className="card-tools">{tools}</div>}
+      {onShare && <button className="card-share" aria-label={`Share ${name}`} onClick={onShare}>Share</button>}
     </div>
   );
 }
 
-export function TemplatesPage({ saved, onCreate, onShare }) {
-  const [asking, setAsking] = useState(null);
+export function TemplatesPage({ saved, onCreate, onShare, onShareReady }) {
   return (
     <>
       <div className="title-row">
@@ -46,13 +44,7 @@ export function TemplatesPage({ saved, onCreate, onShare }) {
                 key={t.id}
                 id={t.id}
                 name={t.name || UNNAMED}
-                tools={
-                  <>
-                    <a href={'#' + t.id}>Edit</a>
-                    {onShare && <button onClick={() => onShare(t.id)}>Share</button>}
-                    <button className="is-delete" onClick={() => setAsking(t)}>Delete</button>
-                  </>
-                }
+                onShare={onShare && (() => onShare(t))}
               >
                 <div className="board">{t.rows ? <Page record={t} side="Expanded" /> : <Screen record={t} />}</div>
               </Card>
@@ -64,13 +56,12 @@ export function TemplatesPage({ saved, onCreate, onShare }) {
         <h2>Cattlytics templates</h2>
         <div className="grid">
           {TEMPLATES.map((t) => (
-            <Card key={t.id} id={t.id} name={t.name}>
+            <Card key={t.id} id={t.id} name={t.name} onShare={() => onShareReady(t)}>
               <iframe src={`${FILE}#${t.page.toLowerCase()}`} title={`${t.name} preview`} loading="lazy" tabIndex={-1} />
             </Card>
           ))}
         </div>
       </section>
-      {asking && <DeleteTemplate record={asking} onClose={() => setAsking(null)} onDelete={async () => ((await saved.remove(asking.id)) ? setAsking(null) : false)} />}
     </>
   );
 }

@@ -139,17 +139,22 @@ export const DeleteButton = ({ name, onDelete }) => (
   </button>
 );
 
-export function DeleteTemplate({ record, onDelete, onClose }) {
+// `onDone` gives false when it did not work.
+function Ask({ title, action, failure, onDone, onClose, children }) {
   const [failed, setFailed] = useState('');
-  const done = async () => (await onDelete()) === false && setFailed('A shared link could not be turned off, so the template was kept. Try again.');
+  const done = async () => (await onDone()) === false && setFailed(failure);
   return (
-  <Backdrop label="Delete template" onClose={onClose}>
-    <Modal title="Delete template?" alert={failed} primaryAction="Delete" onPrimary={done} secondaryAction="Cancel" onSecondary={onClose}>
-      {`"${record.name || UNNAMED}" will be deleted for good.${record.shares.length ? ' Its shared links stop working too.' : ''}`}
-    </Modal>
-  </Backdrop>
+    <Backdrop label={title} onClose={onClose}>
+      <Modal title={title} alert={failed} primaryAction={action} onPrimary={done} secondaryAction="Cancel" onSecondary={onClose}>{children}</Modal>
+    </Backdrop>
   );
 }
+
+export const DeleteTemplate = ({ record, onDelete, onClose }) => (
+  <Ask title="Delete template?" action="Delete" failure="A shared link could not be turned off, so the template was kept. Try again." onDone={onDelete} onClose={onClose}>
+    {`"${record.name || UNNAMED}" will be deleted for good.${record.shares.length ? ' Its shared links stop working too.' : ''}`}
+  </Ask>
+);
 
 function NameTemplate({ onSave, onClose }) {
   const [name, setName] = useState('');
@@ -166,18 +171,17 @@ function NameTemplate({ onSave, onClose }) {
 }
 
 // The bar above the screen and the list beside it. `tools` are the buttons for what is selected.
-export function BuilderFrame({ record, isNew, kept, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onFirstSave, onTell, onShare, onRemove, onBrowse, onAdded, children }) {
+export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onSaved, onTell, onShare, onUnshare, onRemove, onBrowse, onAdded, children }) {
   const [asking, setAsking] = useState(false);
+  const [stopping, setStopping] = useState(false);
   const [naming, setNaming] = useState(false);
-  // Compared with what was last saved with the button, or opened. Changes also save by themselves.
-  const [opened] = useState(record.at);
-  const changed = !record.at || record.at !== (kept ?? opened);
+  // Changes also save by themselves. The button saves at once and leads back to the list.
   const saveNow = async (name = record.name) => {
     if (!name.trim() || (name === UNNAMED && !naming)) return setNaming(true);
     setNaming(false);
     const { ok, text } = await onSaveNow({ ...record, name: name.trim() });
     onTell(ok ? { type: 'Success', text: 'Template saved' } : { type: 'Error', text: text === 'Not saved' ? 'Template not saved. Try again.' : 'Not saved to your account. This browser has a copy.' });
-    if (ok && (isNew || naming)) onFirstSave();
+    if (ok) onSaved();
   };
   useEffect(() => {
     const onKey = (e) => {
@@ -208,13 +212,19 @@ export function BuilderFrame({ record, isNew, kept, status, slot, listed, tools,
         </div>
         <button disabled={!undo} onClick={undo}>Undo</button>
         {onShare && <button onClick={onShare}>Share</button>}
-        <button className="save" disabled={!changed} title={changed ? undefined : 'Nothing new to save'} onClick={() => saveNow()}>{changed ? 'Save' : 'Saved'}</button>
+        <button className="save" onClick={() => saveNow()}>Save</button>
+        {onUnshare && !tools && record.shares.length > 0 && <button onClick={() => setStopping(true)}>Stop sharing</button>}
         <button aria-label="Delete template" onClick={() => setAsking(true)}>
           <Icon name="Delete" />
         </button>
       </div>
       {children}
       {naming && <NameTemplate onSave={saveNow} onClose={() => setNaming(false)} />}
+      {stopping && (
+        <Ask title="Stop sharing?" action="Stop sharing" failure="A link could not be turned off and still works. Try again." onDone={async () => ((await onUnshare()) ? setStopping(false) : false)} onClose={() => setStopping(false)}>
+          Every link you shared to this template stops working.
+        </Ask>
+      )}
       {asking && <DeleteTemplate record={record} onDelete={onRemove} onClose={() => setAsking(false)} />}
     </section>
   );

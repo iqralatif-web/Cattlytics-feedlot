@@ -43,7 +43,7 @@ function Browser({ library, saved, hash }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const templates = useSaved();
   const [created, setCreated] = useState(null);
-  // The template whose links are on show.
+  // The link in the share dialog: { link }, { failed } or, while it is made, {}.
   const [sharing, setSharing] = useState(null);
   const [told, setTold] = useState(null);
   useEffect(() => {
@@ -92,7 +92,13 @@ function Browser({ library, saved, hash }) {
   };
   const template = (id) => templates.list.find((t) => t.id === id) || (created?.id === id && created);
   const own = route.template?.own && template(hash);
-  const shared = sharing && template(sharing);
+  const share = async (record) => {
+    const wait = {};
+    setSharing(wait);
+    const link = await templates.share(record);
+    // Unless the dialog was closed meanwhile.
+    setSharing((now) => (now === wait ? { link, failed: !link } : now));
+  };
 
   const toggle = (key) =>
     setOpen((o) => {
@@ -114,7 +120,6 @@ function Browser({ library, saved, hash }) {
         <Sidebar
           route={route}
           components={components}
-          onCreate={create}
           saved={templates}
           pickerRef={setPicker}
           filter={filter}
@@ -126,7 +131,7 @@ function Browser({ library, saved, hash }) {
           onToggle={toggle}
           onNavigate={() => setMenuOpen(false)}
         />
-        {shared && <ShareDialog record={shared} onShare={() => templates.share(shared)} onUnshare={(id) => templates.unshare(shared, id)} onClose={() => setSharing(null)} />}
+        {sharing && <ShareDialog {...sharing} onClose={() => setSharing(null)} />}
         <div className="toast">{told && <Toast type={told.type}>{told.text}</Toast>}</div>
         <main id="main" ref={main} tabIndex={-1}>
           {own ? (
@@ -137,14 +142,13 @@ function Browser({ library, saved, hash }) {
               slot={picker}
               onSave={templates.save}
               onSaveNow={templates.saveNow}
-              isNew={created?.id === own.id}
-              kept={templates.kept[own.id]}
               onTell={setTold}
-              onFirstSave={() => {
+              onSaved={() => {
                 setCreated(null);
                 window.location.hash = 'templates';
               }}
-              onShare={templates.share && (() => setSharing(own.id))}
+              onShare={templates.share && (() => share(own))}
+              onUnshare={templates.share && (() => templates.unshare(own))}
               onRemove={async () => {
                 if (!(await templates.remove(own.id))) return false;
                 setCreated(null);
@@ -163,10 +167,10 @@ function Browser({ library, saved, hash }) {
             </div>
           ) : route.template?.all ? (
             <div className="wrap">
-              <TemplatesPage saved={templates} onCreate={create} onShare={templates.share && setSharing} />
+              <TemplatesPage saved={templates} onCreate={create} onShare={templates.share && share} onShareReady={(t) => setSharing({ link: t.id })} />
             </div>
           ) : route.template ? (
-            <TemplatePage template={route.template} />
+            <TemplatePage template={route.template} onShare={() => setSharing({ link: route.template.id })} />
           ) : (
             <div className="wrap" id="view">
               {route.item ? (

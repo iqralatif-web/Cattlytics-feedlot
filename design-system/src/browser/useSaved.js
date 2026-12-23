@@ -31,8 +31,6 @@ export function useSaved() {
   const [status, setStatus] = useState({});
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
-  // When each template was last saved with the button.
-  const [kept, setKept] = useState({});
   // Only people who can edit the page are given its file store, so only they can share.
   const [files, setFiles] = useState(null);
   const account = useRef(null);
@@ -66,7 +64,6 @@ export function useSaved() {
       }
       if (waiting.current[id]) continue;
       say(id, text);
-      if (asked.current[id] && ok) setKept((k) => ({ ...k, [id]: record?.at }));
       asked.current[id]?.({ ok, text });
       delete asked.current[id];
     }
@@ -90,26 +87,34 @@ export function useSaved() {
     });
 
   // A shared template is a copy in a file of its own that anyone with its id can read. Nothing else is in it.
+  // A file cannot be changed, so a template that changed since its last link gets another. Gives the id, or nothing.
   async function share(record) {
-    const { name, menu, side, items, rows } = record;
+    const { name, menu, side, items, rows } = tidy(record);
+    const copy = JSON.stringify({ name, menu, side, items, rows });
     try {
-      const { id } = await files.upload(new Blob([JSON.stringify({ name, menu, side, items, rows })], { type: 'application/json' }));
-      const saved = await saveNow({ ...record, shares: [...record.shares, { id, at: Date.now() }] });
-      if (saved.ok) return saved;
+      const last = record.shares.at(-1)?.id;
+      const stored = last && (await fetch('/_blob/' + last, { cache: 'no-store' }).then((r) => r.ok && r.text(), () => ''));
+      if (stored === copy) return last;
+      const { id } = await files.upload(new Blob([copy], { type: 'application/json' }));
+      if ((await saveNow({ ...record, shares: [...record.shares, { id, at: Date.now() }] })).ok) return id;
       await files.delete(id);
     } catch (error) {
       console.error(error);
     }
-    return null;
   }
-  async function unshare(record, id) {
+  // Turns off every link of a template. Gives false when one could not be.
+  async function unshare(record) {
+    let left = record.shares;
     try {
-      await files.delete(id);
-      return await saveNow({ ...record, shares: record.shares.filter((o) => o.id !== id) });
+      for (const { id } of record.shares) {
+        await files.delete(id);
+        left = left.slice(1);
+      }
     } catch (error) {
       console.error(error);
-      return null;
     }
+    if (left !== record.shares) await saveNow({ ...record, shares: left });
+    return !left.length;
   }
 
   // Gives false, and keeps the template, when one of its links could not be turned off.
@@ -152,5 +157,5 @@ export function useSaved() {
     };
   }, []);
 
-  return { list, status, kept, loading, failed, save, saveNow, remove, share: files && share, unshare };
+  return { list, status, loading, failed, save, saveNow, remove, share: files && share, unshare };
 }

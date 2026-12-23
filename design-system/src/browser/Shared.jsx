@@ -4,10 +4,11 @@ import { Shell, sizeOf } from './Builder.jsx';
 import { useParts, useScale, variantOf } from './BuilderFrame.jsx';
 import { useCopy } from './copy.js';
 import { demoFor } from './demos.jsx';
-import { Live } from './Figma.jsx';
-import { parseVariant } from './library.js';
+import { Icon, Live } from './Figma.jsx';
+import { parseVariant, TEMPLATES } from './library.js';
 import { SCREEN, tidy } from './screen.js';
 import { drawing } from './SideMenu.jsx';
+import { FILE } from './TemplatePage.jsx';
 import { TextLayer } from './TextLayer.jsx';
 
 // The page runs in a frame that cannot read its own public address.
@@ -16,6 +17,11 @@ export const sharedId = (hash) => /^shared-([\w-]{8,64})$/.exec(hash)?.[1];
 
 // What someone with a link sees: one template that fills the window, with nothing to edit it.
 export function SharedTemplate({ id }) {
+  const ready = TEMPLATES.find((t) => t.id === id);
+  return ready ? <iframe className="shared" src={`${FILE}#${ready.page.toLowerCase()}`} title={`${ready.name} template`} /> : <SharedCopy id={id} />;
+}
+
+function SharedCopy({ id }) {
   const [record, setRecord] = useState();
   useEffect(() => {
     let live = true;
@@ -82,31 +88,21 @@ export function Screen({ record }) {
   );
 }
 
-const when = (at) => new Date(at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-export function ShareDialog({ record, onShare, onUnshare, onClose }) {
+// `link` is what follows #shared- once there is one.
+export function ShareDialog({ link, failed, onClose }) {
   const [state, copy] = useCopy();
-  const [copied, setCopied] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState('');
-  const attempt = (work, message) => async () => {
-    setBusy(true);
-    setFailed((await work()) ? '' : message);
-    setBusy(false);
-  };
-  const shares = record.shares.toReversed();
+  const url = `${PAGE}#shared-${link}`;
   return (
     <Backdrop label="Share template" onClose={onClose}>
-      <Modal title="Share template" alert={failed} primaryAction={busy ? 'Working' : shares.length ? 'New link' : 'Create link'} onPrimary={busy ? undefined : attempt(onShare, 'The link could not be created. Try again.')} secondaryAction="Close" onSecondary={onClose}>
-        <p className="share-note">Anyone with the link sees only this template, full size, and cannot change it. A link keeps showing the template as it was when you made the link, so later changes need a new one.</p>
-        {shares.map((share) => (
-          <div key={share.id} className="share-link">
-            <input aria-label={`Link made ${when(share.at)}`} readOnly value={`${PAGE}#shared-${share.id}`} onFocus={(e) => e.target.select()} />
-            <Button size="Small" onClick={() => { setCopied(share.id); copy(`${PAGE}#shared-${share.id}`); }}>{(copied === share.id && state) || 'Copy link'}</Button>
-            <small>Made {when(share.at)}</small>
-            <button disabled={busy} onClick={attempt(() => onUnshare(share.id), 'Sharing could not be stopped. The link still works. Try again.')}>Stop sharing</button>
+      <Modal title="Share template" alert={failed && 'The link could not be made. Close this and press Share again.'}>
+        <button className="share-close" aria-label="Close" onClick={onClose}><Icon name="Close" /></button>
+        {!failed && <p>Anyone with this link can view this template.</p>}
+        {!failed && (
+          <div className="share-link">
+            <input aria-label="Link" readOnly placeholder="Getting the link" value={link ? url : ''} onFocus={(e) => e.target.select()} />
+            <Button size="Small" disabled={!link} onClick={() => copy(url)}>{state || 'Copy'}</Button>
           </div>
-        ))}
+        )}
       </Modal>
     </Backdrop>
   );

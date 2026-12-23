@@ -5,7 +5,7 @@ import { TEMPLATES } from './library.js';
 export const FILE = import.meta.env.DEV ? 'templates/index.html' : 'templates.html';
 
 // The screens are laid out for a whole window, so they run in a frame of their own.
-export function TemplatePage({ template }) {
+export function TemplatePage({ template, onShare }) {
   const { page } = template;
   const frame = useRef(null);
   const shown = useRef(page);
@@ -55,6 +55,7 @@ export function TemplatePage({ template }) {
   return (
     <section className={'template' + (full ? ' full' : '')} ref={section}>
       <div className="view-bar is-slim">
+        {!full && <button onClick={onShare}>Share</button>}
         <button aria-label={full ? 'Exit full screen' : 'Full screen'} onClick={full ? leave : enter}>
           <Icon name={full ? 'Close' : 'Expand'} />
           <span>{full ? 'Exit full screen' : 'Full screen'}</span>

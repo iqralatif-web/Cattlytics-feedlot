@@ -159,7 +159,7 @@ function Tree({ route, filter, open, onToggle, onNavigate }) {
   );
 }
 
-function Templates({ current, saved, onNavigate, onCreate }) {
+function Templates({ current, saved, onNavigate }) {
   const [asking, setAsking] = useState(null);
   return (
     <nav className="tpls" aria-label="Templates">
@@ -182,16 +182,12 @@ function Templates({ current, saved, onNavigate, onCreate }) {
       {asking && <DeleteTemplate record={asking} onClose={() => setAsking(null)} onDelete={async () => ((await saved.remove(asking.id)) ? setAsking(null) : false)} />}
       {saved.loading && !saved.list.length && <p className="none">Loading...</p>}
       {saved.failed && <p className="none">The templates in your account could not be loaded. Reload the page to try again.</p>}
-      <button className="new" title="Create new template" onClick={onCreate}>
-        <Icon name="Plus" />
-        <span>Create new template</span>
-      </button>
     </nav>
   );
 }
 
 // `components` is the address of the last component page, so its tab returns there. On a component page the tab opens the overview.
-export function Sidebar({ route, components, filter, onFilter, filterRef, folded, onFold, onCreate, saved, pickerRef, ...tree }) {
+export function Sidebar({ route, components, filter, onFilter, filterRef, folded, onFold, saved, pickerRef, ...tree }) {
   const tab = route.template ? 'Templates' : 'Components';
   return (
     <aside id="side" aria-label="Design system navigation">
@@ -235,7 +231,7 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
       {route.template?.own ? (
         <div className="picker" ref={pickerRef} />
       ) : route.template ? (
-        <Templates current={route.template} onNavigate={tree.onNavigate} onCreate={onCreate} saved={saved} />
+        <Templates current={route.template} onNavigate={tree.onNavigate} saved={saved} />
       ) : (
         <Tree route={route} filter={filter} {...tree} />
       )}
