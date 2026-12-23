@@ -22,12 +22,21 @@ function tidyRows(rows) {
   });
 }
 
+// null stands for the menu as the library has it.
+const tidySide = (side) => (Array.isArray(side) ? list(side).filter((o) => typeof o.label === 'string').map((o) => ({ key: String(o.key ?? crypto.randomUUID()), label: o.label.slice(0, MAX_TEXT), icon: String(o.icon ?? '') })) : null);
+
+// Puts the item at `from` before the one that is at `to` now.
+export function moveTo(items, from, to) {
+  if (to < 0 || to > items.length) return items;
+  return items.toSpliced(from, 1).toSpliced(to > from ? to - 1 : to, 0, items[from]);
+}
+
 // Saved templates come from outside the page, so anything that does not fit is dropped.
 // The first templates had no rows: their components sit freely on the screen, and they stay that way.
 export function tidy(record) {
   const items = list(record?.items).filter((o) => known(o) && Number.isFinite(o.x) && Number.isFinite(o.y)).map((o) => ({ ...piece(o), x: o.x, y: o.y }));
   const rows = tidyRows(record?.rows);
-  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
+  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', side: tidySide(record?.side), items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
 }
 
 // Texts someone changed: { from, at, to }. `from` is the component's own text, `at` counts the same text again.

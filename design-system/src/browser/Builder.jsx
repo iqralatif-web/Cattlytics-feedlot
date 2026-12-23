@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Header, IconButton, Icons as I, RanchSwitcher, Sidebar } from '../components';
+import { Header, IconButton, Icons as I, RanchSwitcher } from '../components';
 import { RANCHES } from '../templates/data.js';
 import '../templates/templates.css';
 import { BuilderFrame, DeleteButton, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
@@ -7,6 +7,7 @@ import { Icon } from './Figma.jsx';
 import { FreeBuilder } from './FreeBuilder.jsx';
 import { demoFor } from './demos.jsx';
 import { parseVariant } from './library.js';
+import { SideMenu } from './SideMenu.jsx';
 import { EditText, TextLayer } from './TextLayer.jsx';
 import { addBelow, addBeside, cellOf, cellsOf, MAX_CELLS, movePiece, removeCell, resizeCell, SCREEN, stepPiece, withItems } from './screen.js';
 
@@ -15,12 +16,7 @@ const PLACED = 'application/x-cattlytics-placed';
 export const Builder = (props) => (props.record.rows ? <LayoutBuilder {...props} /> : <FreeBuilder {...props} />);
 
 // The same top bar and side menu as in the screen templates.
-function Shell({ menu, onMenu, children }) {
-  const side = useRef(null);
-  useEffect(() => {
-    const top = side.current.querySelector('[aria-current]')?.offsetTop;
-    if (top > side.current.clientHeight - 100) side.current.scrollTop = top - side.current.clientHeight / 2;
-  }, []);
+function Shell({ side, children }) {
   return (
     <div className="tpl">
       <div className="tpl-header" inert>
@@ -28,7 +24,7 @@ function Shell({ menu, onMenu, children }) {
           <div className="tpl-ranches"><RanchSwitcher ranches={RANCHES} current={RANCHES[1]} /><IconButton type="Soft" icon={I.Plus} label="Add Ranch" /></div>
         </Header>
       </div>
-      <div className="tpl-side" ref={side}><Sidebar active={menu} onSelect={onMenu} state="Expanded" /></div>
+      {side}
       <main className="tpl-main">{children}</main>
     </div>
   );
@@ -178,7 +174,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
         <div ref={area}>
           <div className="board" style={{ width: SCREEN.w * scale, height: height * scale }}>
             <div ref={screen} style={{ width: SCREEN.w, transform: `scale(${scale})`, '--px': `${1 / scale}px` }}>
-              <Shell menu={record.menu} onMenu={(menu) => menu !== record.menu && save({ menu })}>
+              <Shell side={<SideMenu items={record.side} active={record.menu} onChange={save} />}>
                 {rows.map((row, r) => (
                   <div key={row.key} className="lay-row" style={{ '--h': row.h && `${row.h}px` }}>
                     {row.cells.map((c, i) => (

@@ -35,6 +35,8 @@ export function useSaved() {
   const waiting = useRef({});
   const timers = useRef({});
   const busy = useRef({});
+  // Who waits to hear how the next write of a template went.
+  const asked = useRef({});
 
   const say = (id, text) => setStatus((s) => ({ ...s, [id]: text }));
 
@@ -46,17 +48,22 @@ export function useSaved() {
       const { record, kept } = waiting.current[id];
       delete waiting.current[id];
       let text = kept ? 'Saved in this browser only' : 'Not saved';
+      let ok = kept && !account.current;
       if (account.current) {
         try {
           const doc = account.current.doc(id);
           await (record ? doc.set(record) : doc.delete());
           text = 'Saved to your account';
+          ok = true;
           if (record) writeLocal(readLocal().filter((o) => o.id !== id || o.at > record.at));
         } catch (error) {
           console.error(error);
         }
       }
-      if (!waiting.current[id]) say(id, text);
+      if (waiting.current[id]) continue;
+      say(id, text);
+      asked.current[id]?.({ ok, text, at: record?.at });
+      delete asked.current[id];
     }
     busy.current[id] = false;
   }
@@ -69,6 +76,13 @@ export function useSaved() {
     clearTimeout(timers.current[next.id]);
     timers.current[next.id] = setTimeout(send, wait, next.id);
   }
+
+  // Without the wait, and with word of how it went.
+  const saveNow = (record) =>
+    new Promise((resolve) => {
+      asked.current[record.id] = resolve;
+      save(record, 0);
+    });
 
   function remove(id) {
     setList((l) => l.filter((o) => o.id !== id));
@@ -101,5 +115,5 @@ export function useSaved() {
     };
   }, []);
 
-  return { list, status, loading, failed, save, remove };
+  return { list, status, loading, failed, save, saveNow, remove };
 }

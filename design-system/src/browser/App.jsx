@@ -6,6 +6,7 @@ import { ListPage } from './ListPage.jsx';
 import { TemplatePage } from './TemplatePage.jsx';
 import { DetailPage } from './DetailPage.jsx';
 import { Builder } from './Builder.jsx';
+import { UNNAMED } from './BuilderFrame.jsx';
 import { tidy } from './screen.js';
 import { useSaved } from './useSaved.js';
 
@@ -70,7 +71,7 @@ export function App({ library, saved }) {
 
   const create = () => {
     const id = 'my-' + crypto.randomUUID();
-    setCreated(tidy({ id, name: 'Untitled template' }));
+    setCreated(tidy({ id, name: UNNAMED }));
     window.location.hash = id;
   };
   const own = route.template?.own && (templates.list.find((t) => t.id === hash) || (created?.id === hash && created));
@@ -115,6 +116,7 @@ export function App({ library, saved }) {
               status={templates.status[own.id]}
               slot={picker}
               onSave={templates.save}
+              onSaveNow={templates.saveNow}
               onRemove={() => {
                 setCreated(null);
                 templates.remove(own.id);

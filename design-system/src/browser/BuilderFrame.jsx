@@ -1,6 +1,6 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Backdrop, Modal } from '../components';
+import { Backdrop, InputText, Modal, Toast } from '../components';
 import { Icon, LibraryContext, Preview } from './Figma.jsx';
 import { CATEGORIES, matchesName } from './library.js';
 import { SCREEN } from './screen.js';
@@ -8,6 +8,7 @@ import { partsOf } from './widgets.jsx';
 
 export const NEW = 'application/x-cattlytics-new';
 export const label = (item) => item.name.split('/').slice(1).join('/').replace(/\/Default$/, '');
+export const UNNAMED = 'Untitled template';
 const variantLabel = (name) => name.split(', ').map((p) => p.slice(p.indexOf('=') + 1)).join(', ');
 
 export function useParts() {
@@ -118,14 +119,44 @@ export const DeleteButton = ({ name, onDelete }) => (
 export const DeleteTemplate = ({ name, onDelete, onClose }) => (
   <Backdrop label="Delete template" onClose={onClose}>
     <Modal title="Delete template?" primaryAction="Delete" onPrimary={onDelete} secondaryAction="Cancel" onSecondary={onClose}>
-      {`"${name || 'Untitled template'}" will be deleted for good.`}
+      {`"${name || UNNAMED}" will be deleted for good.`}
     </Modal>
   </Backdrop>
 );
 
+function NameTemplate({ onSave, onClose }) {
+  const [name, setName] = useState('');
+  const done = () => name.trim() && onSave(name);
+  return (
+    <Backdrop label="Name your template" onClose={onClose}>
+      <Modal title="Name your template" primaryAction="Save" onPrimary={done} secondaryAction="Cancel" onSecondary={onClose}>
+        <form onSubmit={(e) => { e.preventDefault(); done(); }}>
+          <InputText label="Template name" autoFocus maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
+        </form>
+      </Modal>
+    </Backdrop>
+  );
+}
+
 // The bar above the screen and the list beside it. `tools` are the buttons for what is selected.
-export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onRemove, onBrowse, onAdded, children }) {
+export function BuilderFrame({ record, status, slot, listed, tools, undo, onDelete, onAdd, onSave, onSaveNow, onRemove, onBrowse, onAdded, children }) {
   const [asking, setAsking] = useState(false);
+  const [naming, setNaming] = useState(false);
+  const [told, setTold] = useState(null);
+  // The version that was last saved with the button, or that was opened. Changes also save by themselves.
+  const [kept, setKept] = useState(record.at);
+  const changed = !record.at || record.at !== kept;
+  const saveNow = async (name = record.name) => {
+    if (!name.trim() || (name === UNNAMED && !naming)) return setNaming(true);
+    setNaming(false);
+    const { ok, text, at } = await onSaveNow({ ...record, name: name.trim() });
+    if (ok) setKept(at);
+    setTold(ok ? { type: 'Success', text: 'Template saved' } : { type: 'Error', text: text === 'Not saved' ? 'Template not saved. Try again.' : 'Not saved to your account. This browser has a copy.' });
+  };
+  useEffect(() => {
+    const timer = told && setTimeout(setTold, 4000, null);
+    return () => clearTimeout(timer);
+  }, [told]);
   useEffect(() => {
     const onKey = (e) => {
       // Also when the focus is elsewhere, such as in the list right after adding something.
@@ -145,7 +176,7 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onDele
       {slot && createPortal(<Picker listed={listed} onAdd={(item) => { onAdd(item); onAdded(); }} />, slot)}
       <div className="view-bar">
         <input id="template-name" aria-label="Template name" placeholder="Template name" maxLength={60} value={record.name} onChange={(e) => onSave({ ...record, name: e.target.value })} />
-        <span className="state" role="status">{status}</span>
+        <span className={'state' + (status === 'Not saved' ? ' bad' : '')} role="status">{status}</span>
         <div className="piece-bar">
           <button className="browse" onClick={onBrowse}>
             <Icon name="Plus" />
@@ -154,11 +185,14 @@ export function BuilderFrame({ record, status, slot, listed, tools, undo, onDele
           {tools}
         </div>
         <button disabled={!undo} onClick={undo}>Undo</button>
+        <button className="save" disabled={!changed} title={changed ? undefined : 'Nothing new to save'} onClick={() => saveNow()}>{changed ? 'Save' : 'Saved'}</button>
         <button aria-label="Delete template" onClick={() => setAsking(true)}>
           <Icon name="Delete" />
         </button>
       </div>
       {children}
+      {naming && <NameTemplate onSave={saveNow} onClose={() => setNaming(false)} />}
+      <div className="toast">{told && <Toast type={told.type}>{told.text}</Toast>}</div>
       {asking && <DeleteTemplate name={record.name} onDelete={onRemove} onClose={() => setAsking(false)} />}
     </section>
   );

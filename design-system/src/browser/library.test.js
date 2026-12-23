@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CATEGORIES, closestVariant, componentsIn, indexLibrary, matchesAll, parseVariant, promptFor, resolveRoute } from './library.js';
-import { addBelow, addBeside, cellsOf, merge, movePiece, removeCell, resizeCell, snap, startRows, stepPiece, textOf, tidy, withItems, withText } from './screen.js';
+import { addBelow, addBeside, cellsOf, merge, movePiece, moveTo, removeCell, resizeCell, snap, startRows, stepPiece, textOf, tidy, withItems, withText } from './screen.js';
 
 const library = indexLibrary(JSON.parse(readFileSync(new URL('../../public/library.json', import.meta.url))));
 
@@ -87,4 +87,12 @@ test('changed texts are kept, counted apart and put back', () => {
   const [saved] = tidy({ items: [{ key: 'k', component: 'X', variant: '', x: 1, y: 1, texts: [...texts, null, { from: 1 }] }] }).items;
   assert.deepEqual(saved.texts, texts);
   assert.deepEqual(withText(texts, '192', 1, '192'), []);
+});
+
+test('the side menu keeps its own items and their order', () => {
+  assert.equal(tidy({ id: 'a' }).side, null);
+  const side = [{ key: 'a', label: 'Pens', icon: 'Lots' }];
+  assert.deepEqual(tidy({ side: [...side, null, { key: 'b' }] }).side, side);
+  assert.deepEqual(tidy({ side: [] }).side, []);
+  assert.deepEqual([moveTo('abc'.split(''), 0, 3), moveTo('abc'.split(''), 2, 0), moveTo('abc'.split(''), 0, -1)].map((o) => o.join('')), ['bca', 'cab', 'abc']);
 });
