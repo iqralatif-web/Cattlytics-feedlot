@@ -8,9 +8,9 @@ The designs are in Figma, on the [Cattlytics – Design System](https://www.figm
 
 | File | Purpose |
 |---|---|
-| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 105 UI components and 140 icons, with names, variants, properties, states, Figma links and React file paths |
+| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 105 web components, 66 mobile components and 140 icons, with names, variants, properties, states, Figma links and React file paths |
 | [CLAUDE.md](CLAUDE.md) | The rules Claude Code follows when it builds a screen |
-| [design-system/](design-system/README.md) | The React components and icons, and a page to browse them |
+| [design-system/](design-system/README.md) | The web components and icons in React, and a page to browse them |
 
 ## Build a screen with Claude Code
 
@@ -29,12 +29,14 @@ Claude looks up each name in the registry and uses the matching component:
 | Search | `Forms/Input/Search` | `InputSearch` |
 | Table | `Data Display/Table/Default` | `Table` |
 
+For a phone screen, say so, and Claude uses the components that start with `Mobile/`. Those exist in Figma only so far.
+
 For a specific version, add the variant, such as "the collapsed Sidebar" or `Actions/Button/Secondary`.
 
 ## Find a component yourself
 
 - Start with [Quick lookup](COMPONENTS.md#quick-lookup) for everyday names.
-- Search `COMPONENTS.md` for a category: `Foundations`, `Navigation`, `Actions`, `Forms`, `Data Display`, `Feedback`, `States` or `Icons`.
+- Search `COMPONENTS.md` for a category: `Foundations`, `Navigation`, `Actions`, `Forms`, `Data Display`, `Feedback`, `States` or `Icons`. Mobile names start with `Mobile/`.
 - Follow the node link in an entry to open the component in Figma.
 - Check [Known gaps](COMPONENTS.md#known-gaps) for states and components that haven't been designed.
 

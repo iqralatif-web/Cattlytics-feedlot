@@ -16,7 +16,7 @@ These rules are mandatory for every screen, page or UI change.
 
 ## Workflow for a new screen
 
-1. List the components the request names or implies, and match each one to its exact entry in COMPONENTS.md.
+1. List the components the request names or implies, and match each one to its exact entry in COMPONENTS.md. For a mobile screen, use the components that start with `Mobile/`.
 2. For each match, check its status in the Frontend mapping table:
    - **Implemented:** import it from `design-system/src/components`. Read the file at the listed path for its props.
    - **Figma only:** open its Figma node and reuse that design exactly. Don't work from memory or guess values. If you can't reach Figma, say so.

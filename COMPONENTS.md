@@ -3,10 +3,10 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 105 UI components and 140 icons.
-- **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** 105 components and 140 icons are implemented in React in [`design-system/`](design-system/README.md).
-- **Last checked against Figma:** 22 December 2026.
+- **Contents:** 105 web components, 66 mobile components and 140 icons.
+- **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
+- **Frontend status:** 105 web components and 140 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
+- **Last checked against Figma:** 23 December 2026.
 
 ## How to use this file
 
@@ -26,10 +26,15 @@ Names follow `Category/Component/Variant`.
 - **Single component:** ends in `/Default`, such as `Data Display/Table/Default`.
 - **Part or family member:** sits under its parent, such as `Data Display/Table/Row`. It can have variants of its own.
 - **Icon:** `Icons/Name`, such as `Icons/Cattle`.
+- **Mobile component:** starts with `Mobile/`, such as `Mobile/Actions/Button`. A mobile component without variants doesn't end in `/Default`.
 
 In the Figma plugin API, text, true/false and icon property names carry a suffix, such as `Label#48931:44`. Read the exact key from `componentPropertyDefinitions`.
 
 ## Quick lookup
+
+Use the web table unless the request is for a mobile screen or the phone app. If it's unclear which one is meant, ask.
+
+### Web
 
 | When asked for | Use |
 |---|---|
@@ -69,6 +74,26 @@ In the Figma plugin API, text, true/false and icon property names carry a suffix
 | empty state | `States/Empty State/Default` |
 | spinner, loading | `States/Spinner/Default` |
 | locked, upgrade | `States/Locked State/Default` |
+
+### Mobile
+
+| When asked for | Use |
+|---|---|
+| header, app bar | `Mobile/Navigation/Header` |
+| bottom navigation, tab bar | `Mobile/Navigation/Bottom Navigation` |
+| tabs | `Mobile/Navigation/Tabs` |
+| stepper | `Mobile/Navigation/Stepper` |
+| button | `Mobile/Actions/Button` |
+| floating button, add button | `Mobile/Actions/Floating Button` |
+| buttons fixed at the bottom | `Mobile/Actions/Bottom Actions` |
+| text field, select, date or password | `Mobile/Forms/Input` |
+| search | `Mobile/Forms/Search` |
+| animal card, cattle list | `Mobile/Data Display/Animal Card` |
+| pasture or location card | `Mobile/Data Display/Location Card` |
+| notification | `Mobile/Data Display/Notification Item` |
+| confirmation, bottom sheet | `Mobile/Feedback/Bottom Sheet` |
+| empty state | `Mobile/States/Empty Card` |
+| importing, loading | `Mobile/States/Importing` |
 
 ### Example
 
@@ -200,6 +225,72 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `States/Spinner/Default` | `Spinner` | `design-system/src/components/States/Spinner.jsx` | Implemented |
 | `States/Empty State/Default` | `EmptyState` | `design-system/src/components/States/EmptyState.jsx` | Implemented |
 | `States/Locked State/Default` | `LockedState` | `design-system/src/components/States/LockedState.jsx` | Implemented |
+| `Mobile/Navigation/Status Bar` | – | – | Figma only |
+| `Mobile/Navigation/Home Indicator` | – | – | Figma only |
+| `Mobile/Navigation/Header` | – | – | Figma only |
+| `Mobile/Navigation/Tabs` | – | – | Figma only |
+| `Mobile/Navigation/Tabs/Item` | – | – | Figma only |
+| `Mobile/Navigation/Bottom Navigation` | – | – | Figma only |
+| `Mobile/Navigation/Bottom Navigation/Item` | – | – | Figma only |
+| `Mobile/Icons/Cow Filled` | – | – | Figma only |
+| `Mobile/Navigation/Menu Item` | – | – | Figma only |
+| `Mobile/Navigation/Section Pill` | – | – | Figma only |
+| `Mobile/Navigation/Period Pill` | – | – | Figma only |
+| `Mobile/Navigation/Stepper/Item` | – | – | Figma only |
+| `Mobile/Navigation/Stepper` | – | – | Figma only |
+| `Mobile/Actions/Button` | – | – | Figma only |
+| `Mobile/Actions/Sync Button` | – | – | Figma only |
+| `Mobile/Actions/Floating Button` | – | – | Figma only |
+| `Mobile/Actions/Text Link` | – | – | Figma only |
+| `Mobile/Actions/Social Button` | – | – | Figma only |
+| `Mobile/Actions/Assistant Button` | – | – | Figma only |
+| `Mobile/Actions/Bottom Actions` | – | – | Figma only |
+| `Mobile/Actions/Selection Bar` | – | – | Figma only |
+| `Mobile/Forms/Input` | – | – | Figma only |
+| `Mobile/Forms/Text Area` | – | – | Figma only |
+| `Mobile/Forms/Search` | – | – | Figma only |
+| `Mobile/Forms/Radio Card` | – | – | Figma only |
+| `Mobile/Forms/Selection Check` | – | – | Figma only |
+| `Mobile/Forms/Toggle Row` | – | – | Figma only |
+| `Mobile/Forms/File Upload` | – | – | Figma only |
+| `Mobile/Forms/Weight Row` | – | – | Figma only |
+| `Mobile/Data Display/Info Chip` | – | – | Figma only |
+| `Mobile/Data Display/Status Chip` | – | – | Figma only |
+| `Mobile/Data Display/Ear Tag` | – | – | Figma only |
+| `Mobile/Data Display/Count Chip` | – | – | Figma only |
+| `Mobile/Data Display/Section Header` | – | – | Figma only |
+| `Mobile/Data Display/Animal Card` | – | – | Figma only |
+| `Mobile/Data Display/Location Card` | – | – | Figma only |
+| `Mobile/Data Display/Group Card` | – | – | Figma only |
+| `Mobile/Data Display/Plan Card` | – | – | Figma only |
+| `Mobile/Data Display/Finance Card` | – | – | Figma only |
+| `Mobile/Data Display/List Row` | – | – | Figma only |
+| `Mobile/Data Display/Action Card` | – | – | Figma only |
+| `Mobile/Data Display/Tracker Tile` | – | – | Figma only |
+| `Mobile/Data Display/Stat Card` | – | – | Figma only |
+| `Mobile/Data Display/Task Count` | – | – | Figma only |
+| `Mobile/Data Display/Due Counts` | – | – | Figma only |
+| `Mobile/Data Display/Activity Card` | – | – | Figma only |
+| `Mobile/Data Display/History Entry` | – | – | Figma only |
+| `Mobile/Data Display/History Month` | – | – | Figma only |
+| `Mobile/Data Display/Notification Item` | – | – | Figma only |
+| `Mobile/Data Display/Detail Card` | – | – | Figma only |
+| `Mobile/Data Display/Finance Summary` | – | – | Figma only |
+| `Mobile/Data Display/Calving Record` | – | – | Figma only |
+| `Mobile/Data Display/Detail Row` | – | – | Figma only |
+| `Mobile/Data Display/Summary Line` | – | – | Figma only |
+| `Mobile/Data Display/Current Plan` | – | – | Figma only |
+| `Mobile/Data Display/Subscription Card` | – | – | Figma only |
+| `Mobile/Data Display/Set-up Step Card` | – | – | Figma only |
+| `Mobile/Data Display/Calendar Day` | – | – | Figma only |
+| `Mobile/Data Display/Calendar Event` | – | – | Figma only |
+| `Mobile/Feedback/Bottom Sheet` | – | – | Figma only |
+| `Mobile/Feedback/Assistant Popover` | – | – | Figma only |
+| `Mobile/Feedback/Alert Banner` | – | – | Figma only |
+| `Mobile/Feedback/Reader Banner` | – | – | Figma only |
+| `Mobile/Feedback/Device Banner` | – | – | Figma only |
+| `Mobile/States/Empty Card` | – | – | Figma only |
+| `Mobile/States/Importing` | – | – | Figma only |
 
 140 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`.
 
@@ -212,7 +303,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Cattlytics logo as used in the global header.
 
 - **Category:** Foundations
-- **Figma section:** A. Foundations
+- **Figma section:** Web, A. Foundations
 - **Figma node:** [48926:191963](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191963), formerly `Foundations / Logo`
 - **React:** `Logo` in `design-system/src/components/Foundations/Logo.jsx`
 - **Variants:** none
@@ -227,7 +318,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** App header with logo, notifications and profile. Notifications open pairs with Feedback/Notification Panel/Default.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3219), formerly `Navigation / Header`
 - **React:** `Header` in `design-system/src/components/Navigation/Header.jsx`
 - **Variants:** `State` = Default, Notifications open
@@ -240,7 +331,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Bell in the header. Open uses the filled bell.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3160](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3160), formerly `Navigation / Notification Button`
 - **React:** `NotificationButton` in `design-system/src/components/Navigation/Header.jsx`
 - **Variants:** `State` = Default, Unread, Open
@@ -254,7 +345,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Signed-in user in the header. Opens Forms/Dropdown/Profile Menu.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3165](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3165), formerly `Navigation / Profile`
 - **React:** `Profile` in `design-system/src/components/Navigation/Header.jsx`
 - **Variants:** none
@@ -269,7 +360,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Ranch picker for the header, before the notification button. Pairs with a Soft icon button that opens Feedback/Modal/Add Ranch.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [49016:3928](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49016-3928)
 - **React:** `RanchSwitcher` in `design-system/src/components/Navigation/RanchSwitcher.jsx`
 - **Variants:** `State` = Default, Open
@@ -283,7 +374,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Row in the ranch list, with the ranch name and its organization.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [49016:3897](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49016-3897)
 - **React:** `RanchOption` in `design-system/src/components/Navigation/RanchSwitcher.jsx`
 - **Variants:** `State` = Default, Highlighted, Selected
@@ -298,7 +389,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Main menu with 27 entries, expanded and collapsed. Each entry is an exposed Navigation/Sidebar/Item instance.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3142](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3142), formerly `Navigation / Sidebar`
 - **React:** `Sidebar` in `design-system/src/components/Navigation/Sidebar.jsx`
 - **Variants:** `State` = Expanded, Collapsed
@@ -311,7 +402,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Side menu entry with an icon and label. Long labels are cut with an ellipsis. Only default and active are designed.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:2869](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-2869), formerly `Navigation / Navigation Item`
 - **React:** `SidebarItem` in `design-system/src/components/Navigation/Sidebar.jsx`
 - **Variants:** `Layout` = Expanded, Collapsed; `State` = Default, Active
@@ -326,7 +417,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Tab row built from Tab instances.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3237](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3237), formerly `Navigation / Tabs`
 - **React:** `Tabs` in `design-system/src/components/Navigation/Tabs.jsx`
 - **Variants:** none
@@ -339,7 +430,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Single tab with an optional New badge.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3232](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3232), formerly `Navigation / Tab`
 - **React:** `TabItem` in `design-system/src/components/Navigation/Tabs.jsx`
 - **Variants:** `State` = Default, Selected
@@ -355,7 +446,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Full pagination row.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3272](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3272), formerly `Navigation / Pagination`
 - **React:** `Pagination` in `design-system/src/components/Navigation/Pagination.jsx`
 - **Variants:** none
@@ -368,7 +459,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Page number, current page and ellipsis.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3267](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3267), formerly `Navigation / Pagination Item`
 - **React:** `PaginationItem` in `design-system/src/components/Navigation/Pagination.jsx`
 - **Variants:** `State` = Default, Current, Ellipsis
@@ -382,7 +473,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Steps joined by a dotted connector.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3401](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3401), formerly `Navigation / Stepper`
 - **React:** `Stepper` in `design-system/src/components/Navigation/Stepper.jsx`
 - **Variants:** none
@@ -395,7 +486,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** One step of the import and set-up stepper.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3396](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3396), formerly `Navigation / Step`
 - **React:** `StepperItem` in `design-system/src/components/Navigation/Stepper.jsx`
 - **Variants:** `State` = Active, Upcoming
@@ -409,7 +500,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Shows the parent page and the current page.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3299](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3299), formerly `Navigation / Breadcrumb`
 - **React:** `Breadcrumb` in `design-system/src/components/Navigation/Breadcrumb.jsx`
 - **Variants:** none
@@ -424,7 +515,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Title bar at the top of a page, with optional back icon, description and actions.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3358](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3358), formerly `Navigation / Page Header`
 - **React:** `PageHeader` in `design-system/src/components/Navigation/PageHeader.jsx`
 - **Variants:** `Title` = Standard, Large
@@ -442,7 +533,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Sticky bar shown when rows are selected.
 
 - **Category:** Navigation
-- **Figma section:** B. Navigation
+- **Figma section:** Web, B. Navigation
 - **Figma node:** [48933:3363](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48933-3363), formerly `Navigation / Bulk Action Bar`
 - **React:** `BulkActionBar` in `design-system/src/components/Navigation/BulkActionBar.jsx`
 - **Variants:** none
@@ -458,7 +549,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Main action button. Large is 48px, Medium 40px and Small 32px high. Unavailable is the plan-locked style.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:2889](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2889), formerly `Buttons / Button`
 - **React:** `Button` in `design-system/src/components/Actions/Button.jsx`
 - **Variants:** `Type` = Primary, Secondary, Tertiary, Destructive; `Size` = Large, Medium, Small; `State` = Default, Pressed, Disabled, Unavailable
@@ -479,7 +570,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Compact back and utility button with the only hover state defined in the file.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:2902](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2902), formerly `Buttons / Small Button`
 - **React:** `UtilityButton` in `design-system/src/components/Actions/UtilityButton.jsx`
 - **Variants:** `State` = Default, Hover
@@ -495,7 +586,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Icon-only actions. Use the Icon property to swap the glyph. The second row shows the icons used in the product.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:2942](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-2942), formerly `Buttons / Icon Button`
 - **React:** `IconButton` in `design-system/src/components/Actions/IconButton.jsx`
 - **Variants:** `Type` = Outline, Filled, Tint, Square, Dark, Plain, Plain Destructive, Soft
@@ -509,7 +600,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Opens the filter drawer. The green dot shows that filters are applied.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:3024](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3024), formerly `Buttons / Filter Button`
 - **React:** `FilterButton` in `design-system/src/components/Actions/FilterButton.jsx`
 - **Variants:** `State` = Default, Applied
@@ -522,7 +613,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Inline text actions such as View all, Unlock, Add Row and Forgot Password.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:3037](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3037), formerly `Buttons / Text Link`
 - **React:** `TextLink` in `design-system/src/components/Actions/TextLink.jsx`
 - **Variants:** `Type` = Primary, Neutral; `Underline` = Yes, No
@@ -536,7 +627,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Switches a list between card view (left) and list view (right).
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:3056](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3056), formerly `Buttons / View Switch`
 - **React:** `ViewSwitch` in `design-system/src/components/Actions/ViewSwitch.jsx`
 - **Variants:** `Selected` = Left, Right
@@ -549,7 +640,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Day, week and month switch in the calendar.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:3082](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3082), formerly `Buttons / Segmented Control`
 - **React:** `SegmentedControl` in `design-system/src/components/Actions/SegmentedControl.jsx`
 - **Variants:** `Selected` = Day, Week, Month
@@ -562,7 +653,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Sort field button. Selected shows the active sort.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:3097](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3097), formerly `Buttons / Sort Control`
 - **React:** `SortControl` in `design-system/src/components/Actions/Sort.jsx`
 - **Variants:** `State` = Default, Selected
@@ -576,7 +667,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Toggles alphabetical order.
 
 - **Category:** Actions
-- **Figma section:** C. Buttons and Actions
+- **Figma section:** Web, C. Buttons and Actions
 - **Figma node:** [48931:3102](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48931-3102), formerly `Buttons / Sort Order`
 - **React:** `SortOrder` in `design-system/src/components/Actions/Sort.jsx`
 - **Variants:** none
@@ -592,7 +683,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Outlined field with a label on its top border. Turn on Show unit for weights and other measures.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3108](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3108), formerly `Forms / Text Input`
 - **React:** `InputText` in `design-system/src/components/Forms/InputText.jsx`
 - **Variants:** `State` = Default, Filled, Focused, Error, Disabled
@@ -615,7 +706,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Search field. An expanded search view is not designed in the file.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3250](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3250), formerly `Forms / Search`
 - **React:** `InputSearch` in `design-system/src/components/Forms/InputSearch.jsx`
 - **Variants:** none
@@ -629,7 +720,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Hidden or visible password.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3217](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3217), formerly `Forms / Password Input`
 - **React:** `InputPassword` in `design-system/src/components/Forms/InputPassword.jsx`
 - **Variants:** `Password` = Hidden, Visible
@@ -647,7 +738,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Single date and date range.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3194](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3194), formerly `Forms / Date Field`
 - **React:** `InputDate` in `design-system/src/components/Forms/InputDate.jsx`
 - **Variants:** `Type` = Single, Range
@@ -667,7 +758,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Multi-line note.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3236](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3236), formerly `Forms / Text Area`
 - **React:** `InputTextArea` in `design-system/src/components/Forms/InputTextArea.jsx`
 - **Variants:** `State` = Default, Filled
@@ -687,7 +778,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** 40px input used inside tables and drawers.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3245](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3245), formerly `Forms / Compact Input`
 - **React:** `InputCompact` in `design-system/src/components/Forms/InputCompact.jsx`
 - **Variants:** `State` = Default, Filled
@@ -702,7 +793,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Select field. Pairs with Forms/Dropdown/Menu.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3149](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3149), formerly `Forms / Dropdown`
 - **React:** `Dropdown` in `design-system/src/components/Forms/Dropdown.jsx`
 - **Variants:** `State` = Default, Filled, Error, Disabled
@@ -723,7 +814,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Dropdown holding several values. Extra values collapse to a count.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3154](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3154), formerly `Forms / Multi-select`
 - **React:** `MultiSelect` in `design-system/src/components/Forms/MultiSelect.jsx`
 - **Variants:** none
@@ -742,7 +833,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Open list for Dropdown and Multi-select.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3414](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3414), formerly `Forms / Dropdown Menu`
 - **React:** `Menu` in `design-system/src/components/Forms/Menu.jsx`
 - **Variants:** none
@@ -755,7 +846,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Row in a dropdown menu, with an optional checkbox.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3409](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3409), formerly `Forms / Dropdown Option`
 - **React:** `Option` in `design-system/src/components/Forms/Menu.jsx`
 - **Variants:** `Selected` = No, Yes
@@ -770,7 +861,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Menu for the signed-in user. Opens from Navigation/Header/Profile.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [49012:3866](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3866)
 - **React:** `ProfileMenu` in `design-system/src/components/Forms/ProfileMenu.jsx`
 - **Variants:** none
@@ -783,7 +874,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Row in a menu, with an icon and a label. Danger is for actions such as signing out.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [49012:3861](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3861)
 - **React:** `MenuItem` in `design-system/src/components/Forms/ProfileMenu.jsx`
 - **Variants:** `Type` = Default, Danger; `State` = Default, Highlighted
@@ -798,7 +889,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Compact dropdown for filter rows above a list, such as location, group or status. Open includes the list of options.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48976:3907](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48976-3907)
 - **React:** `FilterDropdown` in `design-system/src/components/Forms/FilterDropdown.jsx`
 - **Variants:** `State` = Default, Open, Filled
@@ -813,7 +904,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Row in the open list of a filter dropdown.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48976:3881](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48976-3881)
 - **React:** `FilterOption` in `design-system/src/components/Forms/FilterDropdown.jsx`
 - **Variants:** `State` = Default, Highlighted
@@ -827,7 +918,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Square for forms and tables, round for selecting cattle cards.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3267](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3267), formerly `Forms / Checkbox`
 - **React:** `Checkbox` in `design-system/src/components/Forms/Checkbox.jsx`
 - **Variants:** `Shape` = Square, Round; `Checked` = No, Yes
@@ -840,7 +931,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Checkbox with its label.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3288](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3288), formerly `Forms / Checkbox Field`
 - **React:** `CheckboxField` in `design-system/src/components/Forms/Checkbox.jsx`
 - **Variants:** `Checked` = No, Yes
@@ -854,7 +945,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Radio control.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3275](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3275), formerly `Forms / Radio`
 - **React:** `Radio` in `design-system/src/components/Forms/Radio.jsx`
 - **Variants:** `Selected` = No, Yes
@@ -867,7 +958,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Radio with a title and optional description.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3304](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3304), formerly `Forms / Radio Field`
 - **React:** `RadioField` in `design-system/src/components/Forms/Radio.jsx`
 - **Variants:** `Selected` = No, Yes
@@ -883,7 +974,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Radio for a single choice between options, such as a removal reason.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3316](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3316), formerly `Forms / Radio Card`
 - **React:** `RadioCard` in `design-system/src/components/Forms/Radio.jsx`
 - **Variants:** `Selected` = No, Yes
@@ -897,7 +988,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Pill with a tick when selected. For short lists of options.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3336](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3336), formerly `Forms / Choice Pill`
 - **React:** `ChoicePill` in `design-system/src/components/Forms/ChoicePill.jsx`
 - **Variants:** `State` = Default, Selected, Disabled
@@ -911,7 +1002,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Quick filter above a list.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3345](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3345), formerly `Forms / Filter Chip`
 - **React:** `FilterChip` in `design-system/src/components/Forms/FilterChip.jsx`
 - **Variants:** `Selected` = No, Yes
@@ -925,7 +1016,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** On and off switch.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3354](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3354), formerly `Forms / Toggle`
 - **React:** `Toggle` in `design-system/src/components/Forms/Toggle.jsx`
 - **Variants:** `On` = No, Yes
@@ -938,7 +1029,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Range filter with two handles.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3359](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3359), formerly `Forms / Range Slider`
 - **React:** `RangeSlider` in `design-system/src/components/Forms/RangeSlider.jsx`
 - **Variants:** none
@@ -955,7 +1046,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Label above a group of options.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3374](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3374), formerly `Forms / Section Label`
 - **React:** `SectionLabel` in `design-system/src/components/Forms/SectionLabel.jsx`
 - **Variants:** none
@@ -970,7 +1061,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Drop area for imports.
 
 - **Category:** Forms
-- **Figma section:** D. Form Elements
+- **Figma section:** Web, D. Form Elements
 - **Figma node:** [48934:3382](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48934-3382), formerly `Forms / File Upload`
 - **React:** `FileUpload` in `design-system/src/components/Forms/FileUpload.jsx`
 - **Variants:** none
@@ -987,7 +1078,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** List table with header and rows. Pair with Navigation/Pagination/Default.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3290](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3290), formerly `Data Display / Table`
 - **React:** `Table` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** none
@@ -1000,7 +1091,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Row built from Table Cell instances. Alternate rows are tinted.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3285](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3285), formerly `Data Display / Table Row`
 - **React:** `TableRow` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** `Style` = Default, Alternate
@@ -1013,7 +1104,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Cell types used in cattle, activity and finance tables. Cells stretch with the column.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3214](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3214), formerly `Data Display / Table Cell`
 - **React:** `TableCell` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** `Type` = Text, Checkbox, Tag, Status, Action
@@ -1028,7 +1119,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Column title.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3219](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3219), formerly `Data Display / Table Header Cell`
 - **React:** `TableHeaderCell` in `design-system/src/components/DataDisplay/Table.jsx`
 - **Variants:** none
@@ -1043,7 +1134,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Coloured dot with a label. Show detail adds the second value after the divider.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3138](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3138), formerly `Data Display / Status Badge`
 - **React:** `StatusBadge` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Status` = Active, Sold, Dead, To Do, In Progress, Completed, Overdue, Reminder
@@ -1058,7 +1149,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Labels for progress, completeness, priority, trend, category and counts.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3171](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3171), formerly `Data Display / Tag`
 - **React:** `Tag` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Type` = Completed, In Progress, Not Started, Complete, Incomplete, Priority High, Priority Low, Trend Down, Category, Activity, Count, New, Received
@@ -1071,7 +1162,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Small fact with an icon, ear tag or a "+10" overflow count.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3186](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3186), formerly `Data Display / Chip`
 - **React:** `Chip` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Type` = Icon, Ear Tag, Overflow; `Surface` = Tint, White, Green
@@ -1091,7 +1182,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Icon, label and value in one chip, used in the dashboard widgets.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:3609](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-3609), formerly `Data Display / Fact Chip`
 - **React:** `FactChip` in `design-system/src/components/DataDisplay/Badges.jsx`
 - **Variants:** `Surface` = Tint, White
@@ -1109,7 +1200,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Label and value pair on detail screens.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3191](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3191), formerly `Data Display / Detail Item`
 - **React:** `DetailItem` in `design-system/src/components/DataDisplay/DetailItem.jsx`
 - **Variants:** none
@@ -1124,7 +1215,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Animal in the card view of Manage Cattle.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3563](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3563), formerly `Data Display / Cattle Card`
 - **React:** `CattleCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `State` = Default, Selected, Locked
@@ -1138,7 +1229,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Headline figure with an icon, for example total income.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3568](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3568), formerly `Data Display / Summary Card`
 - **React:** `SummaryCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
@@ -1154,7 +1245,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Compact count on the dashboard with the cattle illustration.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3580](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3580), formerly `Data Display / KPI Card`
 - **React:** `KpiCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
@@ -1169,7 +1260,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Small measure tile.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3592](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3592), formerly `Data Display / Metric Tile`
 - **React:** `MetricTile` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
@@ -1184,7 +1275,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Activity tracker tile in four tints.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:4886](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-4886), formerly `Data Display / Tracker Tile`
 - **React:** `TrackerTile` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `Tint` = Blue, Purple, Pink, Yellow
@@ -1200,7 +1291,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Choice in Select Activity.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3650](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3650), formerly `Data Display / Activity Card`
 - **React:** `ActivityCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `State` = Default, Selected, Locked
@@ -1217,7 +1308,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Recent activity with a suggestion for other animals.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:5216](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5216), formerly `Data Display / Latest Activity Card`
 - **React:** `LatestActivityCard` in `design-system/src/components/DataDisplay/LatestActivityCard.jsx`
 - **Variants:** none
@@ -1233,7 +1324,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Worker or contact summary.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3655](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3655), formerly `Data Display / User Card`
 - **React:** `UserCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
@@ -1249,7 +1340,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Pasture, pen or building with capacity.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3747](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3747), formerly `Data Display / Location Card`
 - **React:** `LocationCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `State` = Default, Locked
@@ -1263,7 +1354,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Stock item with facts and a donut chart.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3704](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3704), formerly `Data Display / Inventory Card`
 - **React:** `InventoryCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** none
@@ -1283,7 +1374,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Result groups after an import.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3782](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3782), formerly `Data Display / Import Status Card`
 - **React:** `ImportStatusCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `Status` = Ready, Duplicate, Failed; `Selected` = No, Yes
@@ -1298,7 +1389,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Onboarding step for ranch, pastures and cattle.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48938:3852](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3852), formerly `Data Display / Set-up Step Card`
 - **React:** `SetupStepCard` in `design-system/src/components/DataDisplay/Cards.jsx`
 - **Variants:** `Status` = Completed, In Progress, Not Started
@@ -1316,7 +1407,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Capacity bar. Orange marks a location close to its limit.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48936:3678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48936-3678), formerly `Data Display / Progress Bar`
 - **React:** `ProgressBar` in `design-system/src/components/DataDisplay/ProgressBar.jsx`
 - **Variants:** `Tone` = Primary, Warning
@@ -1331,7 +1422,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Accordion row on History and animal detail pages.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3533](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3533), formerly `Data Display / History Row`
 - **React:** `HistoryRow` in `design-system/src/components/DataDisplay/HistoryRow.jsx`
 - **Variants:** `Expanded` = No, Yes
@@ -1348,7 +1439,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Dashboard container. Swap Item 1 to 3 for any widget item, or hide them.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:5285](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5285), formerly `Data Display / Widget`
 - **React:** `Widget` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
@@ -1369,7 +1460,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Cow ready for calving, coloured by priority.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:4987](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-4987), formerly `Data Display / Calving Item`
 - **React:** `CalvingItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** `Priority` = Low, Medium
@@ -1383,7 +1474,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Grazing days and forage left. Orange is a warning, red needs action.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:5030](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5030), formerly `Data Display / Pasture Alert Item`
 - **React:** `PastureAlertItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** `Level` = Warning, Urgent
@@ -1402,7 +1493,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Animal to keep an eye on.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:5035](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5035), formerly `Data Display / Animal Alert Item`
 - **React:** `AnimalAlertItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
@@ -1417,7 +1508,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Upcoming task with activity, time and animals.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:5048](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5048), formerly `Data Display / Task Item`
 - **React:** `TaskItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
@@ -1434,7 +1525,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Recommended activity with ignore and perform actions.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:5119](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5119), formerly `Data Display / Activity Alert Item`
 - **React:** `ActivityAlertItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
@@ -1451,7 +1542,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Worker with their last activity.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48940:5175](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48940-5175), formerly `Data Display / Worker Item`
 - **React:** `WorkerItem` in `design-system/src/components/DataDisplay/Widget.jsx`
 - **Variants:** none
@@ -1468,7 +1559,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Income and expenses by month. Resize the bars to match the data.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3538](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3538), formerly `Data Display / Bar Chart`
 - **React:** `BarChart` in `design-system/src/components/DataDisplay/BarChart.jsx`
 - **Variants:** none
@@ -1484,7 +1575,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Rainfall trend with a threshold. Values above it turn red.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3582](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3582), formerly `Data Display / Line Chart`
 - **React:** `LineChart` in `design-system/src/components/DataDisplay/LineChart.jsx`
 - **Variants:** none
@@ -1501,7 +1592,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Share by category. Edit slice angles with the arc handles.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3676](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3676), formerly `Data Display / Donut Chart`
 - **React:** `DonutChart` in `design-system/src/components/DataDisplay/DonutChart.jsx`
 - **Variants:** none
@@ -1519,7 +1610,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Line chart with one highlighted period. Move the two dashed lines, dots and shaded area to mark another period.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [49003:3926](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-3926)
 - **React:** `LineRangeChart` in `design-system/src/components/DataDisplay/LineRangeChart.jsx`
 - **Variants:** none
@@ -1535,7 +1626,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Area chart for many data points. Move the dot and its marker line together to highlight another point.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [49003:4011](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-4011)
 - **React:** `AreaChart` in `design-system/src/components/DataDisplay/AreaChart.jsx`
 - **Variants:** none
@@ -1550,7 +1641,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Stacked bar chart with three series. Bars start at 0. Only the top segment has rounded corners.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [49003:4080](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49003-4080)
 - **React:** `StackedBarChart` in `design-system/src/components/DataDisplay/StackedBarChart.jsx`
 - **Variants:** none
@@ -1568,7 +1659,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** One day in the month view. Today has a green date.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3789](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3789), formerly `Data Display / Calendar Day`
 - **React:** `CalendarDay` in `design-system/src/components/DataDisplay/Calendar.jsx`
 - **Variants:** `Today` = No, Yes
@@ -1586,7 +1677,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Event bar on the calendar.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3766](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3766), formerly `Data Display / Calendar Event`
 - **React:** `CalendarEvent` in `design-system/src/components/DataDisplay/Calendar.jsx`
 - **Variants:** `Type` = Orange, Green, Blue, Cancelled, Pending
@@ -1600,7 +1691,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Message in the assistant chat.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3794](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3794), formerly `Data Display / Chat Bubble`
 - **React:** `ChatBubble` in `design-system/src/components/DataDisplay/Chat.jsx`
 - **Variants:** none
@@ -1614,7 +1705,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Message box with microphone and send.
 
 - **Category:** Data Display
-- **Figma section:** E. Data Display
+- **Figma section:** Web, E. Data Display
 - **Figma node:** [48937:3801](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48937-3801), formerly `Data Display / Chat Input`
 - **React:** `ChatInput` in `design-system/src/components/DataDisplay/Chat.jsx`
 - **Variants:** none
@@ -1630,7 +1721,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Dialogs found in the product. Place on Feedback/Backdrop/Default. Confirm is for yes or no questions, Form holds fields, Import warns about duplicates.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3537](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3537), formerly `Feedback / Modal`
 - **React:** `Modal` in `design-system/src/components/Feedback/Modal.jsx`
 - **Variants:** `Type` = Confirm, Success, Loading, Import, Form
@@ -1646,7 +1737,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Form dialog for adding a ranch. Same layout as the Form type of Feedback/Modal.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [49016:3978](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49016-3978)
 - **React:** `AddRanch` in `design-system/src/components/Feedback/AddRanch.jsx`
 - **Variants:** none
@@ -1659,7 +1750,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Dimmed layer behind modals and drawers.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3542](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3542), formerly `Feedback / Backdrop`
 - **React:** `Backdrop` in `design-system/src/components/Feedback/Backdrop.jsx`
 - **Variants:** none
@@ -1672,7 +1763,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Right-hand panel with filters.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3548](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3548), formerly `Feedback / Filter Drawer`
 - **React:** `FilterDrawer` in `design-system/src/components/Feedback/FilterDrawer.jsx`
 - **Variants:** none
@@ -1686,7 +1777,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Opens from the bell in the header.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3650](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3650), formerly `Feedback / Notification Panel`
 - **React:** `NotificationPanel` in `design-system/src/components/Feedback/NotificationPanel.jsx`
 - **Variants:** none
@@ -1702,7 +1793,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Unread items are tinted, read items are white.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3645](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3645), formerly `Feedback / Notification Item`
 - **React:** `NotificationItem` in `design-system/src/components/Feedback/NotificationPanel.jsx`
 - **Variants:** `State` = Unread, Read
@@ -1720,7 +1811,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Warning strip inside dialogs.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3420](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3420), formerly `Feedback / Inline Alert`
 - **React:** `InlineAlert` in `design-system/src/components/Feedback/InlineAlert.jsx`
 - **Variants:** none
@@ -1734,7 +1825,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Short message after an action, such as a save or an import. Success comes from the Pedigree screen; Error, Warning and Info follow the same layout.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [49008:3850](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49008-3850)
 - **React:** `Toast` in `design-system/src/components/Feedback/Toast.jsx`
 - **Variants:** `Type` = Success, Error, Warning, Info
@@ -1750,7 +1841,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Green tooltip with a pointer.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3744](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3744), formerly `Feedback / Tooltip`
 - **React:** `Tooltip` in `design-system/src/components/Feedback/Tooltip.jsx`
 - **Variants:** none
@@ -1764,7 +1855,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Plan notice at the top of the app.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3754](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3754), formerly `Feedback / Trial Banner`
 - **React:** `TrialBanner` in `design-system/src/components/Feedback/TrialBanner.jsx`
 - **Variants:** none
@@ -1779,7 +1870,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Suggested next step with two actions.
 
 - **Category:** Feedback
-- **Figma section:** F. Feedback and Overlays
+- **Figma section:** Web, F. Feedback and Overlays
 - **Figma node:** [48938:3764](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3764), formerly `Feedback / Recommendation Popover`
 - **React:** `RecommendationPopover` in `design-system/src/components/Feedback/RecommendationPopover.jsx`
 - **Variants:** none
@@ -1796,7 +1887,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Loading indicator used while importing.
 
 - **Category:** States
-- **Figma section:** G. UI States
+- **Figma section:** Web, G. UI States
 - **Figma node:** [48938:3427](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3427), formerly `States / Spinner`
 - **React:** `Spinner` in `design-system/src/components/States/Spinner.jsx`
 - **Variants:** none
@@ -1809,7 +1900,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Shown when a list has no records.
 
 - **Category:** States
-- **Figma section:** G. UI States
+- **Figma section:** Web, G. UI States
 - **Figma node:** [48938:3857](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-3857), formerly `States / Empty State`
 - **React:** `EmptyState` in `design-system/src/components/States/EmptyState.jsx`
 - **Variants:** none
@@ -1824,7 +1915,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Covers a page that the current plan does not include. Place it over the blurred content.
 
 - **Category:** States
-- **Figma section:** G. UI States
+- **Figma section:** Web, G. UI States
 - **Figma node:** [48938:4007](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48938-4007), formerly `States / Locked State`
 - **React:** `LockedState` in `design-system/src/components/States/LockedState.jsx`
 - **Variants:** none
@@ -1833,9 +1924,995 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** `Actions/Button`
 
+### Mobile Navigation
+
+#### Mobile/Navigation/Status Bar
+
+**Purpose and usage:** Phone status bar at the top of every screen.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49031:3864](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3864)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Navigation/Home Indicator
+
+**Purpose and usage:** Phone home indicator at the bottom of every screen.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49031:3896](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3896)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Navigation/Header
+
+**Purpose and usage:** Title for inner screens, Home for the dashboard, Menu for the main menu. Swap or hide the icons as needed.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:3954](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-3954)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Title, Home, Menu
+- **Properties:**
+  - `Title` (text), default `Screen title`
+  - `Leading icon` (icon or component swap), default `Icons/Back`
+  - `Trailing icon 1` (icon or component swap), default `Icons/Delete`
+  - `Trailing icon 2` (icon or component swap), default `Icons/Edit Line`
+  - `Show trailing 1` (true/false), default `true`
+  - `Show trailing 2` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** `Mobile/Navigation/Status Bar`, `Icons/Back`, `Icons/Delete`, `Icons/Edit Line`, `Icons/Menu`, `Mobile/Actions/Sync Button`, `Icons/Set to Reference`
+
+#### Mobile/Navigation/Tabs
+
+**Purpose and usage:** Sits right under the header.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4052](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4052)
+- **React:** none yet, Figma only
+- **Variants:** `Count` = 2, 3, 4
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Mobile/Navigation/Tabs/Item`
+
+#### Mobile/Navigation/Tabs/Item
+
+**Purpose and usage:** Single tab.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:3996](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-3996)
+- **React:** none yet, Figma only
+- **Variants:** `State` = Default, Selected
+- **Properties:**
+  - `Label` (text), default `Tab label`
+- **States:** Default, Selected (`State`)
+- **Dependencies:** none
+
+#### Mobile/Navigation/Bottom Navigation
+
+**Purpose and usage:** Main navigation. The active item turns green and uses a filled icon where one exists.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4420](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4420)
+- **React:** none yet, Figma only
+- **Variants:** `Active` = Dashboard, Cattle, Activities, Timeline, Notifications
+- **Properties:** none
+- **States:** Dashboard, Cattle, Activities, Timeline, Notifications (`Active`)
+- **Dependencies:** `Mobile/Navigation/Bottom Navigation/Item`, `Icons/Chart Pie`, `Icons/Lots`, `Icons/Activities`, `Icons/Scheduler`, `Icons/Bell`, `Mobile/Navigation/Home Indicator`, `Icons/Ration`, `Mobile/Icons/Cow Filled`, `Icons/Bell Filled`
+
+#### Mobile/Navigation/Bottom Navigation/Item
+
+**Purpose and usage:** One destination. The badge is for new notifications.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4162](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4162)
+- **React:** none yet, Figma only
+- **Variants:** `State` = Default, Selected
+- **Properties:**
+  - `Label` (text), default `Label`
+  - `Icon` (icon or component swap), default `Icons/Activities`
+  - `Show badge` (true/false), default `false`
+  - `Badge count` (text), default `10`
+- **States:** Default, Selected (`State`)
+- **Dependencies:** `Icons/Activities`
+
+#### Mobile/Icons/Cow Filled
+
+**Purpose and usage:** Selected state of Cattle in the bottom navigation.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4116](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4116)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Navigation/Menu Item
+
+**Purpose and usage:** Row in the main menu and the activity list.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4478](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4478)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Default, Coming Soon, Sign Out
+- **Properties:**
+  - `Label` (text), default `Menu item`
+- **States:** default only
+- **Dependencies:** `Icons/Users`, `Icons/Right Caret`, `Icons/Logout`
+
+#### Mobile/Navigation/Section Pill
+
+**Purpose and usage:** Switches between sections of a profile or activity groups. The row scrolls sideways.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4520](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4520)
+- **React:** none yet, Figma only
+- **Variants:** `State` = Default, Selected
+- **Properties:**
+  - `Label` (text), default `Section`
+- **States:** Default, Selected (`State`)
+- **Dependencies:** none
+
+#### Mobile/Navigation/Period Pill
+
+**Purpose and usage:** Time range above a chart.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4558](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4558)
+- **React:** none yet, Figma only
+- **Variants:** `State` = Default, Selected
+- **Properties:**
+  - `Label` (text), default `6 Months`
+- **States:** Default, Selected (`State`)
+- **Dependencies:** none
+
+#### Mobile/Navigation/Stepper/Item
+
+**Purpose and usage:** One set-up step.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4600](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4600)
+- **React:** none yet, Figma only
+- **Variants:** `State` = Done, Current, Upcoming
+- **Properties:**
+  - `Number` (text), default `02`
+- **States:** Done, Current, Upcoming (`State`)
+- **Dependencies:** `Icons/Tick`
+
+#### Mobile/Navigation/Stepper
+
+**Purpose and usage:** Three set-up steps after sign up.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4643](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4643)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Mobile/Navigation/Stepper/Item`, `Icons/Tick`
+
+### Mobile Actions
+
+#### Mobile/Actions/Button
+
+**Purpose and usage:** Main button. Large is 48 high, small is 40. White is used on the dark selection bar.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:3953](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3953)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Primary, Secondary, Outline, Danger, White, Disabled; `Size` = Large, Small
+- **Only these combinations exist:**
+  - Large: Primary, Secondary, Outline, Danger, White
+  - Small: Primary, Outline, Disabled
+- **Properties:**
+  - `Label` (text), default `Button label`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Actions/Sync Button
+
+**Purpose and usage:** Saves offline data. Sits in the dashboard header.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:3996](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3996)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Sync Now`
+- **States:** default only
+- **Dependencies:** `Icons/Set to Reference`
+
+#### Mobile/Actions/Floating Button
+
+**Purpose and usage:** Main action of a list screen, bottom right.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:4032](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4032)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Add Group`
+  - `Icon` (icon or component swap), default `Icons/Plus`
+- **States:** default only
+- **Dependencies:** `Icons/Plus`
+
+#### Mobile/Actions/Text Link
+
+**Purpose and usage:** Link beside a section title.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:4064](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4064)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `View All`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Actions/Social Button
+
+**Purpose and usage:** Sign in or sign up with another account.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:4123](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4123)
+- **React:** none yet, Figma only
+- **Variants:** `Provider` = Google, Apple
+- **Properties:**
+  - `Label` (text), default `Sign in with`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Actions/Assistant Button
+
+**Purpose and usage:** Opens the AI assistant. Floats above the bottom navigation.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:4171](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4171)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Actions/Bottom Actions
+
+**Purpose and usage:** Fixed bar at the bottom of forms and detail screens.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:4228](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4228)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Two Buttons, Cancel and Button, One Button
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`, `Mobile/Navigation/Home Indicator`
+
+#### Mobile/Actions/Selection Bar
+
+**Purpose and usage:** Shown when list items are selected.
+
+- **Category:** Mobile Actions
+- **Figma section:** Mobile, B. Buttons and Actions
+- **Figma node:** [49031:4288](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4288)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = With Actions, Compact
+- **Properties:**
+  - `Count` (text), default `Selected animals: 2`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`
+
+### Mobile Forms
+
+#### Mobile/Forms/Input
+
+**Purpose and usage:** Field for text, lists, dates, numbers with a unit, and passwords. An empty field shows only the placeholder.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4170](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4170)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Text, Select, Date, Unit, Password; `State` = Filled, Empty
+- **Properties:**
+  - `Label` (text), default `Field label`
+  - `Required` (true/false), default `true`
+- **States:** Filled, Empty (`State`)
+- **Dependencies:** `Icons/Down Caret`, `Icons/Scheduler`, `Icons/Eye Closed`
+
+#### Mobile/Forms/Text Area
+
+**Purpose and usage:** Longer notes and details.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4216](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4216)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Notes`
+  - `Value` (text), default `Lorem ipsum`
+  - `Required` (true/false), default `false`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Forms/Search
+
+**Purpose and usage:** White on tinted pages, tinted inside a white header.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4256](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4256)
+- **React:** none yet, Figma only
+- **Variants:** `Background` = White, Tinted
+- **Properties:**
+  - `Placeholder` (text), default `Search by tags`
+- **States:** default only
+- **Dependencies:** `Icons/Search`
+
+#### Mobile/Forms/Radio Card
+
+**Purpose and usage:** Full width option for a single choice.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4301](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4301)
+- **React:** none yet, Figma only
+- **Variants:** `Selected` = No, Yes
+- **Properties:**
+  - `Label` (text), default `Option title`
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** `Forms/Radio`
+
+#### Mobile/Forms/Selection Check
+
+**Purpose and usage:** Marks a selected card in a list.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4339](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4339)
+- **React:** none yet, Figma only
+- **Variants:** `Selected` = No, Yes
+- **Properties:** none
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** `Icons/Tick`
+
+#### Mobile/Forms/Toggle Row
+
+**Purpose and usage:** Setting with an on and off switch.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4381](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4381)
+- **React:** none yet, Figma only
+- **Variants:** `On` = No, Yes
+- **Properties:**
+  - `Label` (text), default `Show individual weights`
+- **States:** No, Yes (`On`)
+- **Dependencies:** `Forms/Toggle`
+
+#### Mobile/Forms/File Upload
+
+**Purpose and usage:** Adds an image or a file.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4421](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4421)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `File Upload`
+- **States:** default only
+- **Dependencies:** `Icons/Media Library`
+
+#### Mobile/Forms/Weight Row
+
+**Purpose and usage:** Weight for one animal. Repeats in a scrolling list.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4459](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4459)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Tag` (text), default `EAR-1234567`
+  - `Value` (text), default `400`
+  - `Unit` (text), default `Kg`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`
+
+### Mobile Data Display
+
+#### Mobile/Data Display/Info Chip
+
+**Purpose and usage:** Small fact with an icon, such as area, breed type or date.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4104](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4104)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `100 acres`
+  - `Icon` (icon or component swap), default `Icons/Purchase Order`
+- **States:** default only
+- **Dependencies:** `Icons/Purchase Order`
+
+#### Mobile/Data Display/Status Chip
+
+**Purpose and usage:** Animal status with an optional second fact.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4150](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4150)
+- **React:** none yet, Figma only
+- **Variants:** `Status` = Active, Sold
+- **Properties:**
+  - `Detail` (text), default `Reference`
+  - `Show detail` (true/false), default `true`
+- **States:** Active, Sold (`Status`)
+- **Dependencies:** none
+
+#### Mobile/Data Display/Ear Tag
+
+**Purpose and usage:** Animal tag. The icon colour follows the real ear tag colour.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4186](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4186)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `EAR-1234567`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`
+
+#### Mobile/Data Display/Count Chip
+
+**Purpose and usage:** More items than fit in the row.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4224](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4224)
+- **React:** none yet, Figma only
+- **Variants:** `Tone` = Green, Light
+- **Properties:**
+  - `Label` (text), default `+13`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`
+
+#### Mobile/Data Display/Section Header
+
+**Purpose and usage:** Title above a group of cards, with an optional link.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4263](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4263)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Section title`
+  - `Show link` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Text Link`
+
+#### Mobile/Data Display/Animal Card
+
+**Purpose and usage:** Animal in the cattle list. The check shows while selecting.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4378](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4378)
+- **React:** none yet, Figma only
+- **Variants:** `Selected` = None, No, Yes
+- **Properties:**
+  - `Tag number` (text), default `2839123247654327`
+- **States:** None, No, Yes (`Selected`)
+- **Dependencies:** `Icons/Tag Filled`, `Mobile/Data Display/Info Chip`, `Icons/Calving`, `Mobile/Data Display/Status Chip`, `Mobile/Forms/Selection Check`, `Icons/Tick`
+
+#### Mobile/Data Display/Location Card
+
+**Purpose and usage:** Pasture, paddock or storage with its capacity.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4433](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4433)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Name` (text), default `North field`
+  - `Capacity` (text), default `138/200`
+- **States:** default only
+- **Dependencies:** `Icons/Locations`, `Mobile/Data Display/Info Chip`, `Icons/Purchase Order`
+
+#### Mobile/Data Display/Group Card
+
+**Purpose and usage:** Animal group in the group list.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4471](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4471)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Name` (text), default `Fresh Group`
+  - `Initials` (text), default `FG`
+  - `Animal count` (text), default `120 Animals`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Plan Card
+
+**Purpose and usage:** Animal plan in the planner list.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4511](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4511)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Name` (text), default `Cow Plan`
+  - `Animal count` (text), default `20`
+- **States:** default only
+- **Dependencies:** `Icons/Menus Planner`
+
+#### Mobile/Data Display/Finance Card
+
+**Purpose and usage:** Income or expense in the finance history.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4654](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4654)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Income, Expense; `Selected` = No, Yes
+- **Properties:** none
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** `Icons/Finances`, `Mobile/Data Display/Info Chip`, `Icons/Income`, `Icons/Scheduler`, `Mobile/Forms/Selection Check`, `Icons/Tick`, `Icons/Expense`
+
+#### Mobile/Data Display/List Row
+
+**Purpose and usage:** Setting value. Built-in values are locked, your own values have a menu.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4700](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4700)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Locked, Editable
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Icons/More`
+
+#### Mobile/Data Display/Action Card
+
+**Purpose and usage:** Explains one action and starts it.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4742](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4742)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Upload EID File`
+  - `Description` (text), default `Upload a CSV or XLSX file to import EID tags (max size 50 MB)`
+  - `Icon` (icon or component swap), default `Icons/Media Library`
+- **States:** default only
+- **Dependencies:** `Icons/Media Library`, `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Tracker Tile
+
+**Purpose and usage:** Count of animals that need an activity.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4243](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4243)
+- **React:** none yet, Figma only
+- **Variants:** `Tint` = Blue, Purple, Pink, Yellow
+- **Properties:**
+  - `Value` (text), default `20`
+  - `Label` (text), default `Pregnancy check required`
+- **States:** default only
+- **Dependencies:** `Icons/Weaning`, `Icons/Castration`, `Icons/Pregnancy Check`, `Icons/Activities`
+
+#### Mobile/Data Display/Stat Card
+
+**Purpose and usage:** Herd breakdown. Swap the icon for each animal type.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4283](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4283)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Value` (text), default `120`
+  - `Label` (text), default `Cows`
+  - `Icon` (icon or component swap), default `Icons/Cow`
+- **States:** default only
+- **Dependencies:** `Icons/Cow`
+
+#### Mobile/Data Display/Task Count
+
+**Purpose and usage:** Scheduled tasks for a period.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4316](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4316)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Period` (text), default `TODAY`
+  - `Count` (text), default `4 tasks`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Due Counts
+
+**Purpose and usage:** Cows ready for calving, by how soon.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4370](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4370)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Number 1` (text), default `04`
+  - `Number 2` (text), default `04`
+  - `Number 3` (text), default `04`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Activity Card
+
+**Purpose and usage:** Activity inside an event. Ear Tags is used while editing, Animals while viewing.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4444](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4444)
+- **React:** none yet, Figma only
+- **Variants:** `Content` = Ear Tags, Animals
+- **Properties:**
+  - `Title` (text), default `Breeding`
+  - `Description` (text), default `Record production details in Cattlytics to track breeding.`
+  - `Icon` (icon or component swap), default `Icons/Feed Plan`
+- **States:** default only
+- **Dependencies:** `Icons/Feed Plan`, `Icons/Delete`, `Icons/Edit Line`, `Mobile/Data Display/Ear Tag`, `Icons/Tag Filled`, `Icons/Lots`, `Icons/Down Caret`
+
+#### Mobile/Data Display/History Entry
+
+**Purpose and usage:** One activity inside a month.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4486](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4486)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Day` (text), default `23`
+  - `Weekday` (text), default `Sun`
+  - `Title` (text), default `Pasture Movement`
+  - `Line 1` (text), default `Moved to: North field`
+  - `Line 2` (text), default `Animal count: 20`
+- **States:** default only
+- **Dependencies:** `Icons/Right Caret`
+
+#### Mobile/Data Display/History Month
+
+**Purpose and usage:** Activities grouped by month.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4545](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4545)
+- **React:** none yet, Figma only
+- **Variants:** `Open` = No, Yes
+- **Properties:**
+  - `Month` (text), default `October 2021`
+  - `Count` (text), default `3 Activities`
+- **States:** No, Yes (`Open`)
+- **Dependencies:** `Icons/Plus`, `Mobile/Data Display/History Entry`, `Icons/Right Caret`
+
+#### Mobile/Data Display/Notification Item
+
+**Purpose and usage:** Unread items are tinted with a bold title.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4597](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4597)
+- **React:** none yet, Figma only
+- **Variants:** `State` = Unread, Read
+- **Properties:**
+  - `Title` (text), default `Calving Reminder`
+  - `Time` (text), default `6 h`
+  - `Message` (text), default `Prepare for the upcoming breeding activity. Act now for a smooth and successful calving process.`
+- **States:** Unread, Read (`State`)
+- **Dependencies:** `Mobile/Data Display/Ear Tag`, `Icons/Tag Filled`
+
+#### Mobile/Data Display/Detail Card
+
+**Purpose and usage:** Details of a location or a profile.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4308](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4308)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Mobile/Data Display/Detail Row`
+
+#### Mobile/Data Display/Finance Summary
+
+**Purpose and usage:** Income, expense and total.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4407](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4407)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Mobile/Data Display/Summary Line`
+
+#### Mobile/Data Display/Calving Record
+
+**Purpose and usage:** One calving. Cards scroll sideways.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4456](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4456)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Date` (text), default `Jan 26, 2025`
+  - `Calf ID` (text), default `EAR-123456`
+  - `Sire ID` (text), default `EAR-45678`
+  - `Calving Ease` (text), default `Easy`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`
+
+#### Mobile/Data Display/Detail Row
+
+**Purpose and usage:** Label and value.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4262](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4262)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Label:`
+  - `Value` (text), default `Value`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Summary Line
+
+**Purpose and usage:** Line in the finance summary.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4346](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4346)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Heading, Item
+- **Properties:**
+  - `Label` (text), default `Label`
+  - `Amount` (text), default `$200`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Current Plan
+
+**Purpose and usage:** Plan on the profile screen.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4499](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4499)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Price` (text), default `$11.99`
+  - `Animals` (text), default `20-99 Animals`
+  - `Due` (text), default `Due on: 2 March 2024`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Subscription Card
+
+**Purpose and usage:** Active subscription with its renewal note.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4543](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4543)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Plan` (text), default `Monthly Plan`
+  - `Price` (text), default `$11.99`
+  - `Animals` (text), default `20-99 Animals`
+  - `Due` (text), default `Payment due on: 2 March 2024`
+  - `Note` (text), default `Your plan will automatically renew. You can cancel the subscription anytime.`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Set-up Step Card
+
+**Purpose and usage:** One step of the first set-up.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4588](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4588)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Step` (text), default `STEP 02`
+  - `Status` (text), default `In Progress`
+  - `Title` (text), default `Pastures`
+  - `Description` (text), default `What this step sets up and why it is useful.`
+  - `Added` (text), default `02 Pastures Added`
+  - `Show added` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** `Icons/Locations`, `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Calendar Day
+
+**Purpose and usage:** Weekday and date in the activities calendar.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4636](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4636)
+- **React:** none yet, Figma only
+- **Variants:** `State` = Default, Today, Other Month
+- **Properties:**
+  - `Weekday` (text), default `Mon`
+  - `Date` (text), default `12`
+- **States:** Default, Today, Other Month (`State`)
+- **Dependencies:** none
+
+#### Mobile/Data Display/Calendar Event
+
+**Purpose and usage:** Activity on a calendar day.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4678)
+- **React:** none yet, Figma only
+- **Variants:** `Type` = Green, Yellow, Pending
+- **Properties:**
+  - `Label` (text), default `Breeding`
+- **States:** default only
+- **Dependencies:** none
+
+### Mobile Feedback
+
+#### Mobile/Feedback/Bottom Sheet
+
+**Purpose and usage:** Confirmation at the bottom of the screen.
+
+- **Category:** Mobile Feedback
+- **Figma section:** Mobile, E. Feedback and Overlays
+- **Figma node:** [49043:4303](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4303)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Delete Activity`
+  - `Message` (text), default `Are you sure you want to delete this activity?`
+  - `Show buttons` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`, `Mobile/Navigation/Home Indicator`
+
+#### Mobile/Feedback/Assistant Popover
+
+**Purpose and usage:** Opens above the assistant button.
+
+- **Category:** Mobile Feedback
+- **Figma section:** Mobile, E. Feedback and Overlays
+- **Figma node:** [49043:4458](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4458)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Greeting` (text), default `Hey there,`
+  - `Message` (text), default `I can help you with your farm:`
+- **States:** default only
+- **Dependencies:** `Icons/Close`, `Icons/Tick`, `Mobile/Actions/Button`
+
+#### Mobile/Feedback/Alert Banner
+
+**Purpose and usage:** Urgent message on the dashboard.
+
+- **Category:** Mobile Feedback
+- **Figma section:** Mobile, E. Feedback and Overlays
+- **Figma node:** [49043:4337](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4337)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `OVERDUE CALVING`
+- **States:** default only
+- **Dependencies:** `Icons/Bell`
+
+#### Mobile/Feedback/Reader Banner
+
+**Purpose and usage:** Shown while no EID reader is connected.
+
+- **Category:** Mobile Feedback
+- **Figma section:** Mobile, E. Feedback and Overlays
+- **Figma node:** [49043:4371](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4371)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `EID Reader Not Connected`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`
+
+#### Mobile/Feedback/Device Banner
+
+**Purpose and usage:** Reader that is in use, with a link to change it.
+
+- **Category:** Mobile Feedback
+- **Figma section:** Mobile, E. Feedback and Overlays
+- **Figma node:** [49043:4404](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4404)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Device` (text), default `EID Reader`
+  - `Action` (text), default `Change device`
+- **States:** default only
+- **Dependencies:** none
+
+### Mobile States
+
+#### Mobile/States/Empty Card
+
+**Purpose and usage:** Shown in place of a list that has no items.
+
+- **Category:** Mobile States
+- **Figma section:** Mobile, F. UI States
+- **Figma node:** [49043:4892](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4892)
+- **React:** none yet, Figma only
+- **Variants:** `Content` = Activities, Schedule, Cattle
+- **Properties:** none
+- **States:** default only
+- **Note:** its pictures use the original product icon set, called `Icons`, on the Component structure page. That set is not part of this library.
+- **Dependencies:** `Icons`, `Mobile/Actions/Button`
+
+#### Mobile/States/Importing
+
+**Purpose and usage:** Shown while a file is being imported.
+
+- **Category:** Mobile States
+- **Figma section:** Mobile, F. UI States
+- **Figma node:** [49043:5108](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-5108)
+- **React:** none yet, Figma only
+- **Variants:** none
+- **Properties:**
+  - `Message` (text), default `Please wait while your file is imported.`
+  - `Status` (text), default `Importing...`
+- **States:** default only
+- **Dependencies:** `States/Spinner/Default`
+
 ### Icons
 
-All icons are in section A. Foundations. Every icon is a single component with no variants. Swap one in through the `Icon` property of a component. Some icons were renamed to match the side menu, so their former names are listed. `Icons/Contact Us` is now the envelope, and the headset is `Icons/Headset`.
+All icons are under Web, in section A. Foundations. Mobile components use them too. Every icon is a single component with no variants. Swap one in through the `Icon` property of a component. Some icons were renamed to match the side menu, so their former names are listed. `Icons/Contact Us` is now the envelope, and the headset is `Icons/Headset`.
 
 | Icon | Former name | Node |
 |---|---|---|
@@ -2018,7 +3095,6 @@ These are not in the library. Don't invent them. Ask before designing one.
 - Hover, disabled and nested states for `Navigation/Sidebar/Item`
 - Disabled and error states for checkbox, radio and toggle
 - Calendar event popover, which exists in the product screens but hasn't been added to the library
-- Mobile-only components
 
 ## Property names to watch
 
