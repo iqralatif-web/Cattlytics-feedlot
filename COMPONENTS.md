@@ -5,7 +5,7 @@ The lookup reference for the Cattlytics component library. Read it before buildi
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
 - **Contents:** 102 UI components and 140 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** 100 components and 138 icons are implemented in React in [`design-system/`](design-system/README.md). Figma only: `Forms/Dropdown/Profile Menu`, `Forms/Dropdown/Menu Item`, `Icons/Home`, `Icons/Credit Card`.
+- **Frontend status:** 102 components and 140 icons are implemented in React in [`design-system/`](design-system/README.md).
 - **Last checked against Figma:** 22 December 2026.
 
 ## How to use this file
@@ -128,8 +128,8 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Forms/Dropdown/Multi-select` | `MultiSelect` | `design-system/src/components/Forms/MultiSelect.jsx` | Implemented |
 | `Forms/Dropdown/Menu` | `Menu` | `design-system/src/components/Forms/Menu.jsx` | Implemented |
 | `Forms/Dropdown/Option` | `Option` | `design-system/src/components/Forms/Menu.jsx` | Implemented |
-| `Forms/Dropdown/Profile Menu` | – | – | Figma only |
-| `Forms/Dropdown/Menu Item` | – | – | Figma only |
+| `Forms/Dropdown/Profile Menu` | `ProfileMenu` | `design-system/src/components/Forms/ProfileMenu.jsx` | Implemented |
+| `Forms/Dropdown/Menu Item` | `MenuItem` | `design-system/src/components/Forms/ProfileMenu.jsx` | Implemented |
 | `Forms/Dropdown/Filter` | `FilterDropdown` | `design-system/src/components/Forms/FilterDropdown.jsx` | Implemented |
 | `Forms/Dropdown/Filter Option` | `FilterOption` | `design-system/src/components/Forms/FilterDropdown.jsx` | Implemented |
 | `Forms/Checkbox` | `Checkbox` | `design-system/src/components/Forms/Checkbox.jsx` | Implemented |
@@ -197,7 +197,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `States/Empty State/Default` | `EmptyState` | `design-system/src/components/States/EmptyState.jsx` | Implemented |
 | `States/Locked State/Default` | `LockedState` | `design-system/src/components/States/LockedState.jsx` | Implemented |
 
-138 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`. Not there yet: `Icons/Home`, `Icons/Credit Card`.
+140 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`.
 
 ## Components
 
@@ -739,7 +739,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [49012:3866](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3866)
-- **React:** none yet, Figma only
+- **React:** `ProfileMenu` in `design-system/src/components/Forms/ProfileMenu.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -752,7 +752,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Forms
 - **Figma section:** D. Form Elements
 - **Figma node:** [49012:3861](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49012-3861)
-- **React:** none yet, Figma only
+- **React:** `MenuItem` in `design-system/src/components/Forms/ProfileMenu.jsx`
 - **Variants:** `Type` = Default, Danger; `State` = Default, Highlighted
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/User`
