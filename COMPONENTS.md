@@ -502,7 +502,6 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Properties:**
   - `Icon` (icon or component swap), default `Icons/Edit`
 - **States:** default only
-- **Note:** the Soft type is in Figma only. The React `IconButton` has no style for it yet.
 - **Dependencies:** `Icons/Edit`
 
 #### Actions/Filter Button
