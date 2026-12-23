@@ -2,7 +2,7 @@ import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { iconSvg, useCopy } from './copy.js';
 import { closestVariant, parseVariant, promptFor, slug } from './library.js';
 import { demoFor } from './demos.jsx';
-import { LibraryContext, Live, Preview } from './Figma.jsx';
+import { LibraryContext, Live, Preview, SvgCopied } from './Figma.jsx';
 
 // `text` can be a function, for code that is read only when it is copied.
 function CopyButton({ item, what, text }) {
@@ -12,7 +12,7 @@ function CopyButton({ item, what, text }) {
       <button className="copy" aria-label={`Copy ${what} for ${item.name}`} onClick={() => copy(typeof text === 'function' ? text() : text)}>
         {state || `Copy ${what}`}
       </button>
-      <span className="sr" role="status">{state}</span>
+      {what === 'SVG' ? <SvgCopied state={state} /> : <span className="sr" role="status">{state}</span>}
     </>
   );
 }

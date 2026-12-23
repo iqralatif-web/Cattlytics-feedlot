@@ -1,7 +1,7 @@
 import { useContext, useRef } from 'react';
 import { iconSvg, useCopy } from './copy.js';
 import { componentsIn, matchesAll } from './library.js';
-import { Icon, LibraryContext, Preview } from './Figma.jsx';
+import { Icon, LibraryContext, Preview, SvgCopied } from './Figma.jsx';
 
 function Card({ item }) {
   return (
@@ -37,7 +37,7 @@ function IconTile({ item }) {
       <button className={state ? 'grab done' : 'grab'} title={label} aria-label={`Copy SVG for ${item.name}`} onClick={(e) => copy(iconSvg(e.currentTarget.parentElement.querySelector('svg'), item.id))}>
         {state ? <Icon name={state === 'Copied' ? 'Tick' : 'Warning'} /> : COPY}
       </button>
-      <span className="sr" role="status">{state}</span>
+      <SvgCopied state={state} />
     </div>
   );
 }

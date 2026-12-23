@@ -38,6 +38,16 @@ export function Icon({ name }) {
   return <Drawing />;
 }
 
+// Says that an icon's SVG was copied. Figma has no toast, so this message belongs to the page only.
+export function SvgCopied({ state }) {
+  return (
+    <span className={state ? 'toast' : 'sr'} role="status">
+      {state && <Icon name={state === 'Copied' ? 'Tick' : 'Warning'} />}
+      {state && (state === 'Copied' ? 'SVG copied' : 'SVG not copied. Try again.')}
+    </span>
+  );
+}
+
 // Components mount when they scroll into view, so their entrance is seen and long lists stay light.
 function useSeen() {
   const box = useRef(null);
