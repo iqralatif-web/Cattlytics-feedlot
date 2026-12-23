@@ -5,7 +5,7 @@ The lookup reference for the Cattlytics component library. Read it before buildi
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
 - **Contents:** 100 UI components and 138 icons.
 - **Location:** every component is on that one Figma page. Each entry names its section, A to G.
-- **Frontend status:** 99 components and all icons are implemented in React in [`design-system/`](design-system/README.md). Figma only: `Feedback/Toast`.
+- **Frontend status:** 100 components and all icons are implemented in React in [`design-system/`](design-system/README.md).
 - **Last checked against Figma:** 22 December 2026.
 
 ## How to use this file
@@ -186,7 +186,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Feedback/Notification Panel/Default` | `NotificationPanel` | `design-system/src/components/Feedback/NotificationPanel.jsx` | Implemented |
 | `Feedback/Notification Panel/Item` | `NotificationItem` | `design-system/src/components/Feedback/NotificationPanel.jsx` | Implemented |
 | `Feedback/Inline Alert/Default` | `InlineAlert` | `design-system/src/components/Feedback/InlineAlert.jsx` | Implemented |
-| `Feedback/Toast` | – | – | Figma only |
+| `Feedback/Toast` | `Toast` | `design-system/src/components/Feedback/Toast.jsx` | Implemented |
 | `Feedback/Tooltip/Default` | `Tooltip` | `design-system/src/components/Feedback/Tooltip.jsx` | Implemented |
 | `Feedback/Trial Banner/Default` | `TrialBanner` | `design-system/src/components/Feedback/TrialBanner.jsx` | Implemented |
 | `Feedback/Recommendation Popover/Default` | `RecommendationPopover` | `design-system/src/components/Feedback/RecommendationPopover.jsx` | Implemented |
@@ -1659,12 +1659,13 @@ The 138 icons are in `design-system/src/components/Icons/index.jsx`. Use the nam
 - **Category:** Feedback
 - **Figma section:** F. Feedback and Overlays
 - **Figma node:** [49008:3850](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49008-3850)
-- **React:** none yet, Figma only
+- **React:** `Toast` in `design-system/src/components/Feedback/Toast.jsx`
 - **Variants:** `Type` = Success, Error, Warning, Info
 - **Properties:**
   - `Message` (text), default `Message text`
   - `Show close` (true/false), default `false`
 - **States:** default only
+- **Note:** in React, the close button shows when `onClose` is passed. There is no separate `Show close` prop.
 - **Dependencies:** `Icons/Close`, `Icons/Tick`
 
 #### Feedback/Tooltip/Default
