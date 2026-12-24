@@ -215,9 +215,7 @@ i.cl-avatar { font-style: normal; }
 .cl-ai { width: 400px; max-width: 100%; height: 620px; max-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: 12px; color: var(--cl-black-800); font-size: 12px; line-height: 19.5px; pointer-events: none; }
 .cl-ai-panel { width: 100%; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--cl-black-200); border-radius: 16px; box-shadow: 0 25px 50px -12px rgb(27 28 30 / .25); transform-origin: calc(100% - 28px) 100%; opacity: 0; transform: translateY(12px) scale(.96); }
 .cl-ai.is-chatting .cl-ai-panel { opacity: 1; transform: none; pointer-events: auto; }
-.cl-ai-face { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--cl-primary-400), var(--cl-primary-700)); color: #fff; }
 .cl-ai-panel > header { flex: none; height: 53px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--cl-black-50); border-bottom: 1px solid var(--cl-black-200); }
-.cl-ai-panel > header .cl-ai-face { width: 28px; height: 28px; }
 .cl-ai-panel h2 { flex: 1; color: var(--cl-black-900); font-size: 13px; line-height: 20px; font-weight: 500; }
 .cl-ai-panel [role='status']:not(:empty) { display: flex; align-items: center; gap: 4px; color: var(--cl-primary-800); font-size: 11px; font-weight: 500; }
 .cl-ai-panel [role='status']:not(:empty)::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cl-primary-500); }
@@ -252,8 +250,6 @@ i.cl-avatar { font-style: normal; }
 .cl-ai-bar form button:hover:enabled { background: var(--cl-black-100); }
 .cl-ai-bar form .cl-ai-send { background: var(--cl-black-100); }
 .cl-ai-bar form .cl-ai-send:enabled { background: var(--cl-black-900); color: #fff; }
-.cl-ai-launcher { flex: none; width: 56px; height: 56px; display: grid; place-items: center; background: #fff; border-radius: 50%; box-shadow: 0 4px 20px rgb(0 0 0 / .15); pointer-events: auto; }
-.cl-ai-launcher .cl-ai-face { width: 40px; height: 40px; }
-.cl-ai-launcher svg { grid-area: 1 / 1; }
+.cl-ai-launcher { flex: none; border-radius: 50%; filter: drop-shadow(0 6px 10px rgb(27 28 30 / .32)); pointer-events: auto; }
 .cl-ai button:focus-visible { outline: 2px solid var(--cl-black-900); outline-offset: 2px; }
 .cl-ai form button:focus-visible { outline-offset: -2px; }
