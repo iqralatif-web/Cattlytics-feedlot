@@ -1469,13 +1469,13 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Data Display/Activity Timeline/Item
 
-**Purpose and usage:** One activity on the timeline. The heading reads as a sentence. Swap the icon for the activity.
+**Purpose and usage:** One activity on the timeline. The four circle colors take turns down the list and do not show the category. Swap the icon for the activity.
 
 - **Category:** Data Display
 - **Figma section:** Web, E. Data Display
 - **Figma node:** [49085:4950](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-4950)
 - **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
-- **Variants:** `State` = Default, Hover
+- **Variants:** `Color` = Primary, Black, Tertiary, Secondary; `State` = Default, Hover
 - **Properties:**
   - `Date` (text), default `Wed, 23 Dec, 2026 | 16:10`
   - `Activity` (text), default `Weight Measurement`
@@ -1485,7 +1485,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Icon` (icon or component swap), default `Icons/Weight Measurement`
   - `Show line` (true/false), default `true`
 - **States:** Default, Hover (`State`)
-- **Note:** in React, `ActivityTimeline` draws each activity from its `activities`. There is no separate component to import. React also marks the activity whose details are open, through `selected`.
+- **Note:** in React, `ActivityTimeline` draws each activity from its `activities`. There is no separate component to import. React also marks the activity whose details are open, through `selected`. It sets the circle colors by position, so there is no color to pass.
 - **Dependencies:** `Icons/Weight Measurement`, `Icons/Home`, `Icons/Notification Option`
 
 #### Data Display/Activity Timeline/Menu
