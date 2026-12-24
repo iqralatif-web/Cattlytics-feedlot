@@ -19,7 +19,6 @@
 .cl-header-icons, .cl-header-actions { flex: none; display: flex; align-items: center; }
 .cl-header-icon { position: relative; width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 8px; color: var(--cl-black-700); }
 .cl-header-icon:hover { background: var(--cl-black-100); }
-.cl-header-icon.is-green { color: var(--cl-primary-600); }
 .cl-bell { color: var(--cl-black-900); }
 .cl-profile > svg { color: var(--cl-black-700); }
 .cl-bell i { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cl-primary-600); }
