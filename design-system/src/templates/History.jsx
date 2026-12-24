@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ActivityTimeline, Backdrop, EarTags, EmptyState, FilterButton, FilterDrawer, FilterDropdown, HistoryDetails, Icons as I, InputDate, InputSearch, Pagination, UtilityButton } from '../components';
 import { TYPE_ICONS } from './data.js';
-import { filterHistory, groupSimilar, NO_HISTORY_FILTERS } from './filterHistory.js';
+import { filterHistory, NO_HISTORY_FILTERS } from './filterHistory.js';
 import { ACTIVITIES, HISTORY, USERS } from './history.js';
 import { Choice } from './ManageCattle.jsx';
 
@@ -44,8 +44,7 @@ export function History() {
   };
   const set = (key) => (value) => change({ ...filters, [key]: value });
   const found = filterHistory(HISTORY, filters).flatMap((m) => m.activities);
-  const groups = groupSimilar(found);
-  const pages = Math.ceil(groups.length / PAGE_SIZE);
+  const pages = Math.ceil(found.length / PAGE_SIZE);
   return (
     <>
       <div className="tpl-panel">
@@ -60,7 +59,7 @@ export function History() {
         {!found.length && <div className="tpl-empty"><EmptyState title="No activities found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={() => change(NO_HISTORY_FILTERS)}>Clear search and filters</UtilityButton></div>}
         {found.length > 0 && (
           <>
-            <div className="tpl-timeline"><ActivityTimeline key={page} activities={groups.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} selected={viewed?.id} onView={setViewed} onHistory={nothing} onEdit={nothing} /></div>
+            <div className="tpl-timeline"><ActivityTimeline activities={found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} selected={viewed?.id} onView={setViewed} onHistory={nothing} onEdit={nothing} /></div>
             <div className="tpl-pages">
               <p>Showing page {page} of {pages}, {found.length} activities total</p>
               <Pagination count={pages} page={page} onChange={setPage} />

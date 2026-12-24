@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterHistory, groupSimilar, NO_HISTORY_FILTERS } from './filterHistory.js';
+import { filterHistory, NO_HISTORY_FILTERS } from './filterHistory.js';
 
 test('history filters: one animal has to fit both the ear tag and the type, and empty months go', () => {
   const months = [
@@ -14,10 +14,4 @@ test('history filters: one animal has to fit both the ear tag and the type, and 
   assert.deepEqual(ids({ activity: 'Calving', user: 'A' }), [1]);
   assert.deepEqual(ids({ dates: ['2026-08-31', '2026-12-02'] }), [2]);
   assert.equal(filterHistory(months, { ...NO_HISTORY_FILTERS, user: 'B' }).length, 1);
-});
-
-test('activities of one kind on one day go together', () => {
-  const list = [['A', 3], ['A', 3], ['A', 2], ['B', 2], ['A', 2]].map(([title, date], id) => ({ id, title, date }));
-  assert.deepEqual(groupSimilar(list).map((a) => [a.id, a.similar.map((o) => o.id)]), [[0, [1]], [2, []], [3, []], [4, []]]);
-  assert.deepEqual(groupSimilar([]), []);
 });

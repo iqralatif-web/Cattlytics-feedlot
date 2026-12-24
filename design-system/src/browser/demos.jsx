@@ -3,11 +3,9 @@ import * as C from '../components';
 import * as I from '../components/Icons';
 import { BREEDS, VACCINES } from '../templates/data.js';
 import { TOPS } from '../templates/data.js';
-import { groupSimilar } from '../templates/filterHistory.js';
 import { HISTORY } from '../templates/history.js';
 import { SampleChatbot } from '../templates/SampleChatbot.jsx';
 
-const TIMELINE = groupSimilar(HISTORY[0].activities).slice(0, 5);
 const EAR_TAGS = ['Ear-7546', 'Ear-1986', 'Ear-1765'];
 const dark = (Icon) => <Icon color="#1B1C1E" />;
 const FACTS = [
@@ -142,7 +140,7 @@ export const DEMOS = {
   'Data Display/Import Status Card': demo('DataDisplay/Cards', 'ImportStatusCard', (v) => <Uncontrolled of={C.ImportStatusCard} on={v.Selected === 'Yes'} status={v.Status} count="24" title={CARD_TITLES[v.Status]} description="Short explanation of this group.">{(selected, onClick) => ({ selected, onClick })}</Uncontrolled>),
   'Data Display/KPI Card/Default': demo('DataDisplay/Cards', 'KpiCard', () => <C.KpiCard value="477" label="Total Animals" />),
   'Data Display/Set-up Step Card': demo('DataDisplay/Cards', 'SetupStepCard', (v) => <C.SetupStepCard {...step} status={v.Status} />),
-  'Data Display/Activity Timeline': demo('DataDisplay/ActivityTimeline', 'ActivityTimeline', (v) => <C.ActivityTimeline key={v.Similar} activities={TIMELINE} defaultShown={v.Similar === 'Shown' ? [TIMELINE[2].id] : []} onView={() => {}} onHistory={() => {}} onEdit={() => {}} />),
+  'Data Display/Activity Timeline': demo('DataDisplay/ActivityTimeline', 'ActivityTimeline', () => <C.ActivityTimeline activities={HISTORY[0].activities.slice(0, 5)} onView={() => {}} onHistory={() => {}} onEdit={() => {}} />),
   'Data Display/History Row': demo('DataDisplay/HistoryRow', 'HistoryRow', (v) => <C.HistoryRow {...HISTORY[0].activities[0]} defaultExpanded={v.Expanded === 'Yes'} onHistory={() => {}} onEdit={() => {}} />),
   'Data Display/History Accordion': demo('DataDisplay/HistoryAccordion', 'HistoryAccordion', (v) => <C.HistoryAccordion title={HISTORY[0].title} activities={HISTORY[0].activities.slice(0, 4)} defaultExpanded={v.Open !== 'None'} defaultOpen={v.Open === 'Activity' ? HISTORY[0].activities[1].id : undefined} onHistory={() => {}} onEdit={() => {}} />),
   'Data Display/Widget/Default': demo('DataDisplay/Widget', 'Widget', () => <C.Widget title="Widget title" help="Help">{[1, 2].map((i) => <div key={i}>{pastureAlert('Warning', '04 Grazing Days left')}</div>)}</C.Widget>),

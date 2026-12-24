@@ -1455,33 +1455,32 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Data Display/Activity Timeline
 
-**Purpose and usage:** Activities on the History page, newest first. Similar activities stay folded under the first one until shown.
+**Purpose and usage:** Activities on the History page, newest first.
 
 - **Category:** Data Display
 - **Figma section:** Web, E. Data Display
-- **Figma node:** [49085:5477](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5477)
+- **Figma node:** [49085:5476](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5476)
 - **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
-- **Variants:** `Similar` = Hidden, Shown
+- **Variants:** none
 - **Properties:** none
-- **States:** Hidden, Shown (`Similar`)
-- **Note:** in React, activities of the same kind on one day go in the `similar` list of the first one. The History template shows the details in `Feedback/Filter Drawer/Default`, without its buttons.
+- **States:** default only
+- **Note:** the History template shows the details in `Feedback/Filter Drawer/Default`, without its buttons.
 - **Dependencies:** `Data Display/Activity Timeline/Item`, `Icons/Weight Measurement`, `Icons/Transfer`, `Icons/Tag`, `Icons/Dead Animal`, `Icons/Scales`, `Icons/Home`, `Icons/Notification Option`
 
 #### Data Display/Activity Timeline/Item
 
-**Purpose and usage:** One activity on the timeline. The circle color follows the category. Swap the icon for the activity.
+**Purpose and usage:** One activity on the timeline. The heading reads as a sentence. Swap the icon for the activity.
 
 - **Category:** Data Display
 - **Figma section:** Web, E. Data Display
 - **Figma node:** [49085:4950](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-4950)
 - **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
-- **Variants:** `Category` = Health, Movement, Sales & losses, Other; `State` = Default, Hover
+- **Variants:** `State` = Default, Hover
 - **Properties:**
   - `Date` (text), default `Wed, 23 Dec, 2026 | 16:10`
-  - `Title` (text), default `Weight Measurement`
-  - `Initials` (text), default `AJ`
+  - `Activity` (text), default `Weight Measurement`
   - `Name` (text), default `Alex Johnson`
-  - `Animals` (text), default `90 animals`
+  - `Animals` (text), default `on 90 animals`
   - `Farm` (text), default `Texas Farm`
   - `Similar label` (text), default `Show 2 similar activities`
   - `Icon` (icon or component swap), default `Icons/Weight Measurement`

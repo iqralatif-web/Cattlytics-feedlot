@@ -168,7 +168,7 @@ i.cl-avatar { font-style: normal; }
 
 .cl-timeline { width: 100%; container-type: inline-size; margin: 0; padding: 0; list-style: none; }
 .cl-timeline > li { position: relative; padding: 0 0 4px 48px; }
-.cl-timeline > li > i { position: absolute; top: 10px; left: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cl-primary-50); color: var(--cl-primary-700); }
+.cl-timeline > li > i { position: absolute; top: 10px; left: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; }
 .cl-timeline > li:not(:last-child)::before { content: ''; position: absolute; top: 52px; bottom: -4px; left: 17px; width: 2px; border-radius: 2px; background: var(--cl-black-200); }
 .cl-timeline > li > div { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; }
 .cl-timeline > li > div:hover, .cl-timeline > .is-selected > div { background: var(--cl-black-50); }
@@ -185,18 +185,12 @@ i.cl-avatar { font-style: normal; }
 .cl-timeline .cl-icon-button { width: 28px; height: 28px; color: var(--cl-black-800); }
 .cl-timeline .cl-icon-button:is(:hover, [aria-expanded='true']) { background: var(--cl-black-200); }
 .cl-timeline .cl-menu { position: absolute; z-index: 10; top: 32px; right: 0; width: 160px; }
-.cl-timeline > li > button { position: relative; display: flex; align-items: center; gap: 8px; margin: 0 0 8px 12px; padding: 4px 0; color: var(--cl-primary-600); font-size: 13px; line-height: 20px; font-weight: 500; }
-.cl-timeline > li > button svg { width: 20px; height: 20px; padding: 2px; border-radius: 50%; background: var(--cl-primary-600); color: #fff; }
-/* The branch from the line to the button. */
-.cl-timeline > li > button::before { content: ''; position: absolute; top: 0; left: -43px; width: 37px; height: 15px; border: solid var(--cl-black-200); border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
 @container (max-width: 559px) {
   .cl-timeline > li { padding-left: 44px; }
   .cl-timeline > li > div { flex-wrap: wrap; gap: 4px 8px; padding: 10px 8px; }
   .cl-timeline > li > div > div:first-child { flex-basis: calc(100% - 36px); }
   .cl-timeline > li > div > div:nth-of-type(2) { order: 1; align-self: flex-start; }
   .cl-timeline .cl-link { order: 2; }
-  .cl-timeline > li > button { margin-left: 8px; }
-  .cl-timeline > li > button::before { left: -35px; width: 29px; }
 }
 
 .cl-widget { width: 100%; height: 300px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; padding: 0 16px 0; background: #fff; border: 1px solid #eaebf2; border-radius: 12px; box-shadow: 0 -2px 20px rgb(0 0 0 / .04); }
