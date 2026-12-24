@@ -140,10 +140,10 @@ export function ManageCattle({ cattle, setCattle, notify, adding, onAddingChange
             {rows.map((c) => <CattleCard key={c.id} earTag={c.earTag} type={c.type} typeIcon={TYPE_ICONS[c.type]} status={c.status} detail={c.detail} selected={picked.includes(c.id)} onSelect={(on) => setPicked(on ? [...picked, c.id] : picked.filter((id) => id !== c.id))} />)}
           </div>
         )}
-      </div>
-      <div className="tpl-pages">
-        <p>Showing page {current} of {pages}, {found.length} animals total</p>
-        <Pagination count={pages} page={current} onChange={setPage} />
+        <div className="tpl-pages">
+          <p>Showing page {current} of {pages}, {found.length} animals total</p>
+          <Pagination count={pages} page={current} onChange={setPage} />
+        </div>
       </div>
       <div className="tpl-bulk">
         <BulkActionBar countLabel={`${picked.length}/${found.length} Animals Selected`} onSelectAll={() => setPicked(found.map((c) => c.id))} onDeselectAll={() => setPicked([])} icon={I.Clock} action="Choose Action" onAction={() => (picked.length ? setDialog('action') : notify('Select at least one animal first.', 'Warning'))} />

@@ -18,16 +18,12 @@ export function Pagination({ count, page, defaultPage = 1, onChange }) {
   const pages = pageList(current, count);
   return (
     <nav className="cl-pagination" aria-label="Pagination">
-      <button type="button" disabled={current <= 1} onClick={() => go(current - 1)}>
+      <button type="button" aria-label="Previous page" disabled={current <= 1} onClick={() => go(current - 1)}>
         <LeftCaret size={16} />
-        Previous
+        Prev
       </button>
-      {pages.map((p, i) => {
-        // Figma draws the gap and the last page after it in the Ellipsis style.
-        const quiet = p === '...' || (i === pages.length - 1 && pages[i - 1] === '...');
-        return <PaginationItem key={i} label={String(p)} state={p === current ? 'Current' : quiet ? 'Ellipsis' : 'Default'} onClick={() => go(p)} />;
-      })}
-      <button type="button" disabled={current >= count} onClick={() => go(current + 1)}>
+      {pages.map((p, i) => <PaginationItem key={i} label={String(p)} state={p === current ? 'Current' : p === '...' ? 'Ellipsis' : 'Default'} onClick={() => go(p)} />)}
+      <button type="button" aria-label="Next page" disabled={current >= count} onClick={() => go(current + 1)}>
         Next
         <RightCaret size={16} />
       </button>
