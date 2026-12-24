@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 108 web components, 66 mobile components and 145 icons.
+- **Contents:** 109 web components, 66 mobile components and 145 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
-- **Frontend status:** 108 web components and 145 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
+- **Frontend status:** 109 web components and 145 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only. `Data Display/Activity Timeline` exists in React only, until it is added to Figma.
 - **Last checked against Figma:** 24 December 2026.
 
 ## How to use this file
@@ -64,7 +64,8 @@ Use the web table unless the request is for a mobile screen or the phone app. If
 | status, status pill | `Data Display/Status Badge` |
 | tag, label | `Data Display/Tag` |
 | dashboard widget | `Data Display/Widget/Default` |
-| history, activity log, timeline | `Data Display/History Accordion` |
+| history, activity log, timeline | `Data Display/Activity Timeline` |
+| history by month, accordion | `Data Display/History Accordion` |
 | stat, KPI, count | `Data Display/KPI Card/Default` |
 | animal card, cattle card | `Data Display/Cattle Card` |
 | pasture, pen, building card | `Data Display/Location Card` |
@@ -195,6 +196,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Data Display/Import Status Card` | `ImportStatusCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
 | `Data Display/Set-up Step Card` | `SetupStepCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
 | `Data Display/Progress Bar` | `ProgressBar` | `design-system/src/components/DataDisplay/ProgressBar.jsx` | Implemented |
+| `Data Display/Activity Timeline` | `ActivityTimeline` | `design-system/src/components/DataDisplay/ActivityTimeline.jsx` | Implemented |
 | `Data Display/History Accordion` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
 | `Data Display/History Row` | `HistoryRow` | `design-system/src/components/DataDisplay/HistoryRow.jsx` | Implemented |
 | `Data Display/Timeline Item` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
@@ -1448,6 +1450,18 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Capacity` (text), default `100 capacity`
 - **States:** default only
 - **Dependencies:** none
+
+#### Data Display/Activity Timeline
+
+**Purpose and usage:** Activities on one timeline, newest first. The icon shows the kind of activity and its color the category: Health, Movement, Sales & losses or Other. Used on the History page.
+
+- **Category:** Data Display
+- **Figma node:** not in Figma yet
+- **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
+- **Variants:** `Similar` = Hidden, Shown
+- **States:** Hidden, Shown (`Similar`), and hover or selected on an activity
+- **Note:** activities of the same kind on one day go in the `similar` list of the first one. The History template shows the details in `Feedback/Filter Drawer/Default`, without its buttons.
+- **Dependencies:** `Data Display/Tag`, `Actions/Text Link`, `Actions/Icon Button`, `Forms/Dropdown/Menu Item`, `Icons/Notification Option`, `Icons/Home`, `Icons/History`, `Icons/Edit Line`
 
 #### Data Display/History Accordion
 

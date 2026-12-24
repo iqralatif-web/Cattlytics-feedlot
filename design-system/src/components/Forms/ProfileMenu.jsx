@@ -13,16 +13,8 @@ export function MenuItem({ icon: Icon, label, type = 'Default', highlighted, ...
   );
 }
 
-const ITEMS = [
-  ['My Profile', User],
-  ['Ranch Preferences', Home],
-  ['Subscription', CreditCard],
-  ['System Configurations', Settings],
-  ['Contact Us', ContactUs],
-];
-
 // autoFocus: for a menu opened by a button. It takes the focus, and gives it back when it closes.
-export function ProfileMenu({ onSelect, autoFocus }) {
+export function ActionMenu({ label, autoFocus, children }) {
   const list = useRef(null);
   useEffect(() => {
     if (!autoFocus) return;
@@ -40,11 +32,25 @@ export function ProfileMenu({ onSelect, autoFocus }) {
   };
   return (
     <div ref={list}>
-      <Menu role="menu" aria-label="Profile" onKeyDown={move}>
-        {ITEMS.map(([label, icon]) => <MenuItem key={label} icon={icon} label={label} onClick={() => onSelect?.(label)} />)}
-        <hr />
-        <MenuItem icon={Logout} label="Sign Out" type="Danger" onClick={() => onSelect?.('Sign Out')} />
-      </Menu>
+      <Menu role="menu" aria-label={label} onKeyDown={move}>{children}</Menu>
     </div>
+  );
+}
+
+const ITEMS = [
+  ['My Profile', User],
+  ['Ranch Preferences', Home],
+  ['Subscription', CreditCard],
+  ['System Configurations', Settings],
+  ['Contact Us', ContactUs],
+];
+
+export function ProfileMenu({ onSelect, autoFocus }) {
+  return (
+    <ActionMenu label="Profile" autoFocus={autoFocus}>
+      {ITEMS.map(([label, icon]) => <MenuItem key={label} icon={icon} label={label} onClick={() => onSelect?.(label)} />)}
+      <hr />
+      <MenuItem icon={Logout} label="Sign Out" type="Danger" onClick={() => onSelect?.('Sign Out')} />
+    </ActionMenu>
   );
 }

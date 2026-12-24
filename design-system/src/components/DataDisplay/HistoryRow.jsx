@@ -5,7 +5,7 @@ import { EarTags } from './Badges.jsx';
 import { DetailItem } from './DetailItem.jsx';
 
 // A detail is { label, value }. Four fit in a row, and a long text takes the room of three.
-const Details = ({ items }) => (
+export const HistoryDetails = ({ items }) => (
   <div className="cl-history-details">
     {items.map((d) => <div key={d.label} className={d.value?.length > 60 ? 'is-long' : undefined}><DetailItem {...d} /></div>)}
   </div>
@@ -36,8 +36,8 @@ export function HistoryRow({ day, month, title, meta, tags = [], more, details =
       {open && (
         <div>
           {tags.length > 0 && <EarTags tags={tags} more={more} />}
-          <Details items={details} />
-          {log.length > 0 && <Details items={log} />}
+          <HistoryDetails items={details} />
+          {log.length > 0 && <HistoryDetails items={log} />}
         </div>
       )}
     </div>

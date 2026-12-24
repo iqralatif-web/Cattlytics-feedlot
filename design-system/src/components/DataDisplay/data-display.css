@@ -135,9 +135,9 @@ i.cl-avatar { font-style: normal; }
 .cl-history-details > div { position: relative; }
 .cl-history-details > div::before { content: ''; position: absolute; inset: -11px -100vw auto 0; height: 1px; background: var(--cl-black-200); }
 .cl-history-details > .is-long { grid-column: span 3; }
-.cl-history .cl-detail { gap: 2px; padding: 0; line-height: 18px; overflow-wrap: anywhere; }
-.cl-history .cl-detail dt { font-size: 12px; }
-.cl-history .cl-detail dd { font-size: 13px; }
+.cl-history-details .cl-detail { gap: 2px; padding: 0; line-height: 18px; overflow-wrap: anywhere; }
+.cl-history-details .cl-detail dt { font-size: 12px; }
+.cl-history-details .cl-detail dd { font-size: 13px; }
 @container (max-width: 559px) {
   .cl-history-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cl-history-details > .is-long { grid-column: 1 / -1; }
@@ -160,6 +160,47 @@ i.cl-avatar { font-style: normal; }
 .cl-history-month li::before { content: ''; position: absolute; top: 24px; left: 3px; width: 10px; height: 10px; border: 2px solid var(--cl-primary-600); border-radius: 50%; background: #fff; }
 .cl-history-month li.is-open::before { top: 21px; left: 0; width: 16px; height: 16px; background: var(--cl-primary-600); background-clip: content-box; padding: 2px; }
 .cl-history-month li:not(:last-child)::after { content: ''; position: absolute; top: 41px; bottom: -25px; left: 7px; width: 2px; border-radius: 2px; background: var(--cl-primary-300); }
+/* In a side panel the details stand on their own, two in a row. */
+.cl-drawer .cl-history-details { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: none; }
+.cl-drawer .cl-history-details > .is-long { grid-column: 1 / -1; }
+.cl-drawer .cl-history-details + .cl-history-details { margin-top: -14px; padding-top: 10px; border-top: 1px solid var(--cl-black-200); }
+.cl-drawer .cl-ear-tags { flex-wrap: wrap; }
+
+/* --tone is the color of the activity's category. */
+.cl-timeline { width: 100%; container-type: inline-size; margin: 0; padding: 0; list-style: none; }
+.cl-timeline > li { position: relative; padding: 0 0 4px 48px; }
+.cl-timeline > li > i { position: absolute; top: 10px; left: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--tone); color: #fff; }
+.cl-timeline > li:not(:last-child)::before { content: ''; position: absolute; top: 52px; bottom: -4px; left: 17px; width: 2px; border-radius: 2px; background: var(--cl-black-200); }
+.cl-timeline > li > div { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; }
+.cl-timeline > li > div:hover, .cl-timeline > .is-selected > div { background: var(--cl-black-50); }
+.cl-timeline > li > div > div:first-child { flex: 1; min-width: 0; }
+.cl-timeline time { display: block; color: var(--cl-black-600); font-size: 12px; line-height: 16px; }
+.cl-timeline h3 { margin: 2px 0 6px; color: var(--cl-black-900); font-size: 15px; line-height: 20px; font-weight: 500; }
+.cl-timeline p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--cl-black-600); font-size: 12px; line-height: 20px; }
+.cl-timeline p > span:not(.cl-tag) { display: inline-flex; align-items: center; gap: 6px; }
+.cl-timeline p b { width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--cl-primary-600); color: #fff; font-size: 9px; font-weight: 500; text-align: center; }
+.cl-timeline .cl-tag { background: color-mix(in srgb, var(--tone) 12%, #fff); }
+.cl-timeline .cl-link { font-size: 13px; line-height: 20px; }
+/* A click anywhere on the row opens the details. The menu lies above it. */
+.cl-timeline .cl-link::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.cl-timeline .cl-link + div { position: relative; }
+.cl-timeline .cl-icon-button { width: 28px; height: 28px; color: var(--cl-black-800); }
+.cl-timeline .cl-icon-button:is(:hover, [aria-expanded='true']) { background: var(--cl-black-200); }
+.cl-timeline .cl-menu { position: absolute; z-index: 10; top: 32px; right: 0; width: 160px; }
+.cl-timeline > li > button { position: relative; display: flex; align-items: center; gap: 8px; margin: 0 0 8px 12px; padding: 4px 0; color: var(--cl-primary-600); font-size: 13px; line-height: 20px; font-weight: 500; }
+.cl-timeline > li > button svg { width: 20px; height: 20px; padding: 2px; border-radius: 50%; background: var(--cl-primary-600); color: #fff; }
+/* The branch from the line to the button. */
+.cl-timeline > li > button::before { content: ''; position: absolute; top: 0; left: -43px; width: 37px; height: 15px; border: solid var(--cl-black-200); border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
+@container (max-width: 559px) {
+  .cl-timeline > li { padding-left: 44px; }
+  .cl-timeline > li > div { flex-wrap: wrap; gap: 4px 8px; padding: 10px 8px; }
+  .cl-timeline > li > div > div:first-child { flex-basis: calc(100% - 36px); }
+  .cl-timeline > li > div > div:nth-of-type(2) { order: 1; align-self: flex-start; }
+  .cl-timeline .cl-link { order: 2; }
+  .cl-timeline > li > button { margin-left: 8px; }
+  .cl-timeline > li > button::before { left: -35px; width: 29px; }
+}
+
 .cl-widget { width: 100%; height: 300px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; padding: 0 16px 0; background: #fff; border: 1px solid #eaebf2; border-radius: 12px; box-shadow: 0 -2px 20px rgb(0 0 0 / .04); }
 .cl-widget > header { height: 65px; flex: none; display: flex; align-items: center; gap: 8px; padding: 16px 0 15px; border-bottom: 1px solid #eaebf2; color: var(--cl-black-900); }
 .cl-widget h3 { font-size: 16px; line-height: 24px; font-weight: 500; }

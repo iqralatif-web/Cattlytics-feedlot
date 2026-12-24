@@ -12,3 +12,14 @@ export function filterHistory(months, { query, type, activity, user, dates: [fro
     }))
     .filter((m) => m.activities.length);
 }
+
+// Activities of the same kind on the same day, one after another, become one with the rest in `similar`.
+export function groupSimilar(activities) {
+  const groups = [];
+  for (const a of activities) {
+    const last = groups.at(-1);
+    if (last?.title === a.title && last.date === a.date) last.similar.push(a);
+    else groups.push({ ...a, similar: [] });
+  }
+  return groups;
+}
