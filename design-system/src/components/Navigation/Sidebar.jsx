@@ -8,7 +8,7 @@ export const SIDEBAR_ITEMS = [
   ['Feed Plan', I.FeedPlan], ['Feed Call', I.FeedCall], ['Media Library', I.MediaLibrary], ['Ingestion Monitoring', I.IngestionMonitoring],
   ['Scales', I.Scales], ['Feeding Data', I.FeedingData], ['Weight Data', I.WeightData], ['Shipping', I.Shipping], ['Groups', I.Groups],
   ['Analytics', I.Analytics], ['Cattle Counting', I.CattleCounting], ['Reports', I.Reports], ['Finances', I.Finances], ['Users', I.Users],
-  ['History', I.RanchManagement], ['Menus Planner', I.MenusPlanner], ['Dropdown Configuration', I.DropdownConfiguration],
+  ['History', I.Barn], ['Menus Planner', I.MenusPlanner], ['Dropdown Configuration', I.DropdownConfiguration],
 ].map(([label, icon]) => ({ label, icon }));
 
 export function SidebarItem({ label, icon, state = 'Default', layout = 'Expanded', ...props }) {

@@ -1,4 +1,4 @@
-// The 144 icons, drawn from their Figma exports. They take the text colour unless Figma fixes one.
+// The 145 icons, drawn from their Figma exports. They take the text colour unless Figma fixes one.
 import { useId } from 'react';
 
 const svg = (size, props) => ({ width: size, height: size, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true, ...props });
@@ -29,6 +29,9 @@ export function ArrowDown({ size = 24, ...props }) {
 }
 export function Back({ size = 24, ...props }) {
   return <svg {...svg(size, props)}><path d="M2.75 11.16L8.93 4.96C9.39 4.5 10.14 4.5 10.6 4.97C11.06 5.43 11.06 6.19 10.6 6.65L6.45 10.81H20.42C21.07 10.81 21.6 11.34 21.6 12C21.6 12.66 21.07 13.19 20.42 13.19H6.45L10.6 17.35C11.06 17.81 11.06 18.57 10.6 19.03C10.14 19.5 9.39 19.5 8.93 19.04L2.75 12.84C2.28 12.38 2.28 11.62 2.75 11.16Z" fill="currentColor"/></svg>;
+}
+export function Barn({ size = 24, ...props }) {
+  return <svg {...svg(size, props)}><path d="M4.8 12.5H3L5.9 6.5L12 3.5L18.1 6.5L21 12.5H19.2M4.8 12.5L7 7.6L12 5.2L17 7.6L19.2 12.5M4.8 12.5V20.5H19.2V12.5M10.4 9H13.6V11.4H10.4V9ZM7.8 20.5V14H16.2V20.5M7.8 14L16.2 20.5M16.2 14L7.8 20.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></svg>;
 }
 export function Bell({ size = 24, ...props }) {
   return <svg {...svg(size, props)}><path d="M18.93 17.71H18.38V10.12C18.38 6.98 16 4.37 12.91 3.94V3.07C12.91 2.58 12.5 2.18 12 2.18C11.5 2.18 11.09 2.58 11.09 3.07V3.94C8 4.37 5.62 6.98 5.62 10.12V17.71H5.07C4.67 17.71 4.34 18.03 4.34 18.43V19.14C4.34 19.24 4.43 19.32 4.53 19.32H9.45C9.45 20.7 10.59 21.82 12 21.82C13.41 21.82 14.55 20.7 14.55 19.32H19.47C19.57 19.32 19.66 19.24 19.66 19.14V18.43C19.66 18.03 19.33 17.71 18.93 17.71ZM12 20.39C11.4 20.39 10.91 19.91 10.91 19.32H13.09C13.09 19.91 12.6 20.39 12 20.39ZM7.26 17.71V10.12C7.26 8.88 7.75 7.72 8.65 6.84C9.54 5.96 10.73 5.48 12 5.48C13.27 5.48 14.46 5.96 15.35 6.84C16.25 7.72 16.74 8.88 16.74 10.12V17.71H7.26Z" fill="currentColor"/></svg>;
