@@ -7,7 +7,7 @@ import { Menu } from './Menu.jsx';
 export function MenuItem({ icon: Icon, label, type = 'Default', highlighted, ...props }) {
   return (
     <button type="button" role="menuitem" className={cx('cl-option is-item', type === 'Danger' && 'is-danger', highlighted && 'is-selected')} {...props}>
-      <Icon size={20} />
+      <Icon size={16} />
       {label}
     </button>
   );

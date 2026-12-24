@@ -39,8 +39,10 @@ function topOf(record, rows) {
 export const topTexts = ({ name, head }, editing) =>
   head.variant === 'Show=Blank' ? [...head.texts, { from: BLANK_TOP.title, at: 0, to: name }, ...(editing ? [] : [{ from: BLANK_TOP.description, at: 0, to: '' }])] : head.texts;
 
+// Contact Us left the library's menu for the profile menu. One that someone renamed, gave another icon or added stays.
+const moved = (o) => [o.key, o.label, o.icon].every((v) => v === 'Contact Us');
 // null stands for the menu as the library has it.
-const tidySide = (side) => (Array.isArray(side) ? list(side).filter((o) => typeof o.label === 'string').map((o) => ({ key: String(o.key ?? crypto.randomUUID()), label: o.label.slice(0, MAX_TEXT), icon: String(o.icon ?? '') })) : null);
+const tidySide = (side) => (Array.isArray(side) ? list(side).filter((o) => typeof o.label === 'string' && !moved(o)).map((o) => ({ key: String(o.key ?? crypto.randomUUID()), label: o.label.slice(0, MAX_TEXT), icon: String(o.icon ?? '') })) : null);
 
 // Puts the item at `from` before the one that is at `to` now.
 export function moveTo(items, from, to) {
@@ -52,8 +54,10 @@ export function moveTo(items, from, to) {
 // The first templates had no rows: their components sit freely on the screen, and they stay that way.
 export function tidy(record) {
   const { rows, head } = topOf(record, tidyRows(record?.rows));
+  const side = tidySide(record?.side);
+  const menu = typeof record?.menu === 'string' && (record.menu !== 'Contact Us' || side?.some((o) => o.key === record.menu)) ? record.menu : 'Dashboard';
   const items = list(record?.items).filter((o) => known(o) && Number.isFinite(o.x) && Number.isFinite(o.y)).map((o) => ({ ...piece(o), x: o.x, y: o.y }));
-  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', side: tidySide(record?.side), head, shares: list(record?.shares).filter((o) => typeof o.id === 'string').map((o) => ({ id: o.id, at: Number(o.at) || 0 })), items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
+  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu, side, head, shares: list(record?.shares).filter((o) => typeof o.id === 'string').map((o) => ({ id: o.id, at: Number(o.at) || 0 })), items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
 }
 
 // Texts someone changed: { from, at, to }. `from` is the component's own text, `at` counts the same text again.

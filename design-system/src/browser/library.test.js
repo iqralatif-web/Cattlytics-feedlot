@@ -94,6 +94,11 @@ test('the side menu keeps its own items and their order', () => {
   const side = [{ key: 'a', label: 'Pens', icon: 'Lots' }];
   assert.deepEqual(tidy({ side: [...side, null, { key: 'b' }] }).side, side);
   assert.deepEqual(tidy({ side: [] }).side, []);
+  const contact = { key: 'Contact Us', label: 'Contact Us', icon: 'Contact Us' };
+  const old = tidy({ menu: 'Contact Us', side: [...side, contact] });
+  assert.deepEqual([old.side, old.menu], [side, 'Dashboard']);
+  const own = [{ ...contact, label: 'Help' }, { ...contact, key: 'new' }];
+  assert.deepEqual(tidy({ side: own }).side, own);
   assert.deepEqual([moveTo('abc'.split(''), 0, 3), moveTo('abc'.split(''), 2, 0), moveTo('abc'.split(''), 0, -1)].map((o) => o.join('')), ['bca', 'cab', 'abc']);
 });
 
