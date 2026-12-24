@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 106 web components, 66 mobile components and 143 icons.
+- **Contents:** 108 web components, 66 mobile components and 145 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
-- **Frontend status:** 106 web components and 143 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
+- **Frontend status:** 108 web components and 144 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only. Also Figma only: `Icons/Barn`.
 - **Last checked against Figma:** 24 December 2026.
 
 ## How to use this file
@@ -64,6 +64,7 @@ Use the web table unless the request is for a mobile screen or the phone app. If
 | status, status pill | `Data Display/Status Badge` |
 | tag, label | `Data Display/Tag` |
 | dashboard widget | `Data Display/Widget/Default` |
+| history, activity log, timeline | `Data Display/History Accordion` |
 | stat, KPI, count | `Data Display/KPI Card/Default` |
 | animal card, cattle card | `Data Display/Cattle Card` |
 | pasture, pen, building card | `Data Display/Location Card` |
@@ -194,7 +195,9 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Data Display/Import Status Card` | `ImportStatusCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
 | `Data Display/Set-up Step Card` | `SetupStepCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
 | `Data Display/Progress Bar` | `ProgressBar` | `design-system/src/components/DataDisplay/ProgressBar.jsx` | Implemented |
+| `Data Display/History Accordion` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
 | `Data Display/History Row` | `HistoryRow` | `design-system/src/components/DataDisplay/HistoryRow.jsx` | Implemented |
+| `Data Display/Timeline Item` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
 | `Data Display/Widget/Default` | `Widget` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
 | `Data Display/Widget/Calving Item` | `CalvingItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
 | `Data Display/Widget/Pasture Alert Item` | `PastureAlertItem` | `design-system/src/components/DataDisplay/Widget.jsx` | Implemented |
@@ -293,7 +296,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Mobile/States/Empty Card` | – | – | Figma only |
 | `Mobile/States/Importing` | – | – | Figma only |
 
-143 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`.
+144 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`. Not there yet: `Icons/Barn`.
 
 ## Components
 
@@ -330,7 +333,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Show buttons` (true/false), default `true`
 - **States:** Default, Notifications open (`State`)
 - **Note:** in React, the page buttons come from `actions` and are hidden when there are none. The icons always show.
-- **Dependencies:** `Icons/Accessibility`, `Icons/Video`, `Icons/Help Outline`, `Navigation/Header/Notification Button`, `Icons/Bell`, `Icons/Bell Filled`, `Navigation/Header/Button`, `Icons/Download`, `Icons/Plus`, `Navigation/Header/Profile`, `Icons/Down Chevron`
+- **Dependencies:** `Icons/Phone`, `Icons/Video`, `Icons/Help Outline`, `Navigation/Header/Notification Button`, `Icons/Bell`, `Icons/Bell Filled`, `Navigation/Header/Button`, `Icons/Download`, `Icons/Plus`, `Navigation/Header/Profile`, `Icons/Down Chevron`
 
 #### Navigation/Header/Button
 
@@ -422,7 +425,8 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Variants:** `State` = Expanded, Collapsed
 - **Properties:** none
 - **States:** Expanded, Collapsed (`State`)
-- **Dependencies:** `Foundations/Logo/Default`, `Navigation/Sidebar/Item`, `Icons/Dashboard`, `Icons/Scheduler`, `Icons/Purchase Order`, `Icons/Lots`, `Icons/Cattle`, `Icons/Locations`, `Icons/Activities`, `Icons/Inventory`, `Icons/Protocols`, `Icons/Ration`, `Icons/Feed Plan`, `Icons/Feed Call`, `Icons/Media Library`, `Icons/Ingestion Monitoring`, `Icons/Scales`, `Icons/Feeding Data`, `Icons/Weight Data`, `Icons/Shipping`, `Icons/Groups`, `Icons/Analytics`, `Icons/Cattle Counting`, `Icons/Reports`, `Icons/Finances`, `Icons/Users`, `Icons/Contact Us`, `Icons/Menus Planner`, `Icons/Dropdown Configuration`, `Icons/Collapse`
+- **Note:** `Icons/Barn` is not in React yet, so the React side menu shows `RanchManagement` for History.
+- **Dependencies:** `Foundations/Logo/Default`, `Navigation/Sidebar/Item`, `Icons/Dashboard`, `Icons/Scheduler`, `Icons/Purchase Order`, `Icons/Lots`, `Icons/Cattle`, `Icons/Locations`, `Icons/Activities`, `Icons/Inventory`, `Icons/Protocols`, `Icons/Ration`, `Icons/Feed Plan`, `Icons/Feed Call`, `Icons/Media Library`, `Icons/Ingestion Monitoring`, `Icons/Scales`, `Icons/Feeding Data`, `Icons/Weight Data`, `Icons/Shipping`, `Icons/Groups`, `Icons/Analytics`, `Icons/Cattle Counting`, `Icons/Reports`, `Icons/Finances`, `Icons/Users`, `Icons/Barn`, `Icons/Menus Planner`, `Icons/Dropdown Configuration`, `Icons/Collapse`
 
 #### Navigation/Sidebar/Item
 
@@ -566,8 +570,10 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Variants:** none
 - **Properties:**
   - `Count label` (text), default `Cattle selected: 04`
+  - `Action label` (text), default `Select Activity`
+  - `Action icon` (icon or component swap), default `Icons/Activities`
 - **States:** default only
-- **Dependencies:** `Actions/Button`, `Icons/Activities`
+- **Dependencies:** `Icons/Activities`
 
 ### Actions
 
@@ -1444,9 +1450,24 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** none
 
+#### Data Display/History Accordion
+
+**Purpose and usage:** Activities of one month on a timeline. Open a month to see its activities, then open an activity to see its details.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49080:4709](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49080-4709)
+- **React:** `HistoryAccordion` in `design-system/src/components/DataDisplay/HistoryAccordion.jsx`
+- **Variants:** `Open` = Activity, Month, None
+- **Properties:**
+  - `Month` (text), default `December 2026`
+  - `Count` (text), default `4 Activities`
+- **States:** Activity, Month, None (`Open`)
+- **Dependencies:** `Data Display/History Row`, `Data Display/Timeline Item`, `Data Display/Chip`, `Icons/Minus`, `Icons/Plus`, `Icons/History`, `Icons/Edit Line`, `Icons/Tag Filled`, `Icons/Down Caret`, `Icons/Up Caret`
+
 #### Data Display/History Row
 
-**Purpose and usage:** Accordion row on History and animal detail pages.
+**Purpose and usage:** One activity in the history. Expanded shows the details, four to a row.
 
 - **Category:** Data Display
 - **Figma section:** Web, E. Data Display
@@ -1454,12 +1475,29 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **React:** `HistoryRow` in `design-system/src/components/DataDisplay/HistoryRow.jsx`
 - **Variants:** `Expanded` = No, Yes
 - **Properties:**
-  - `Day` (text), default `12`
-  - `Month` (text), default `Aug`
-  - `Title` (text), default `Entry title`
-  - `Meta` (text), default `Entry meta`
+  - `Day` (text), default `23`
+  - `Weekday` (text), default `Wed`
+  - `Title` (text), default `Weight Measurement`
+  - `Meta` (text), default `Weight: 550 lbs · Animal count: 90`
+  - `Show notes` (true/false), default `false`
 - **States:** No, Yes (`Expanded`)
-- **Dependencies:** `Icons/Down Caret`, `Icons/Up Caret`, `Data Display/Detail Item/Default`
+- **Note:** in React, the weekday goes in the `month` prop.
+- **Dependencies:** `Data Display/Chip`, `Icons/History`, `Icons/Edit Line`, `Icons/Tag Filled`, `Icons/Down Caret`, `Icons/Up Caret`
+
+#### Data Display/Timeline Item
+
+**Purpose and usage:** Dot and line beside a history row. Open marks the activity whose details are showing.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49080:4432](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49080-4432)
+- **React:** `HistoryAccordion` in `design-system/src/components/DataDisplay/HistoryAccordion.jsx`
+- **Variants:** `State` = Default, Open
+- **Properties:**
+  - `Show line` (true/false), default `true`
+- **States:** Default, Open (`State`)
+- **Note:** in React, `HistoryAccordion` draws the dots and line. There is no separate component to import.
+- **Dependencies:** none
 
 #### Data Display/Widget/Default
 
@@ -2952,6 +2990,7 @@ All icons are under Web, in section A. Foundations. Mobile components use them t
 | `Icons/Analytics` |  | [48961:3736](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48961-3736) |
 | `Icons/Arrow Down` |  | [48926:191936](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191936) |
 | `Icons/Back` |  | [48926:191461](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191461) |
+| `Icons/Barn` |  | [49080:4891](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49080-4891) |
 | `Icons/Bell` |  | [48927:2797](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2797) |
 | `Icons/Bell Filled` |  | [48927:2801](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48927-2801) |
 | `Icons/Breeding Soundness Exam` |  | [48926:191339](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191339) |
@@ -3038,6 +3077,7 @@ All icons are under Web, in section A. Foundations. Mobile components use them t
 | `Icons/Password` |  | [48926:191718](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191718) |
 | `Icons/Pasture Maintenance` |  | [48926:191723](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191723) |
 | `Icons/Pens` |  | [48926:191749](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191749) |
+| `Icons/Phone` |  | [49066:4367](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49066-4367) |
 | `Icons/Plus` |  | [48926:191754](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191754) |
 | `Icons/Preference` |  | [48926:191760](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191760) |
 | `Icons/Pregnancy Check` |  | [48926:191764](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191764) |
