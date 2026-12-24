@@ -1,4 +1,4 @@
-// The 140 icons, drawn from their Figma exports. They take the text colour unless Figma fixes one.
+// 140 icons drawn from their Figma exports, and Chatbot, which Figma does not have. They take the text colour unless Figma fixes one.
 import { useId } from 'react';
 
 const svg = (size, props) => ({ width: size, height: size, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true, ...props });
@@ -66,6 +66,26 @@ export function Change({ size = 24, ...props }) {
 export function ChartPie({ size = 24, ...props }) {
   return <svg {...svg(size, props)}><path d="M18.54 11.56H12.44V5.46C12.44 5.22 12.63 5 12.88 5C16.24 5 19 7.76 19 11.13C19 11.37 18.78 11.56 18.54 11.56ZM9.81 12.88V7.49C7.76 8.23 6.31 10.17 6.31 12.44C6.31 15.34 8.66 17.69 11.56 17.69C13.83 17.69 15.77 16.24 16.51 14.19H11.13C10.39 14.19 9.81 13.61 9.81 12.88ZM11.13 6.83V12.88H17.17C17.66 12.88 18.07 13.31 17.96 13.8C17.33 16.79 14.71 19 11.56 19C7.93 19 5 16.07 5 12.44C5 9.29 7.21 6.67 10.2 6.04C10.69 5.93 11.13 6.34 11.13 6.83Z" fill="currentColor"/></svg>;
 }
+// Redrawn in Cattlytics green from a picture, on its own 358px grid.
+export function Chatbot({ size = 24, ...props }) {
+  return (
+    <svg {...svg(size, props)}>
+      <g transform="scale(.0670391) translate(-127 -127)">
+        <circle cx="306" cy="306" r="179" fill="#1F9A63" />
+        <g fill="#C1E4D1"><path d="M302 190h8v32h-8z" /><rect x="185" y="276" width="40" height="56" rx="18" /><path d="M279 227a79 79 0 0 0 0 158Z" /></g>
+        <g fill="#fff">
+          <circle cx="306" cy="184" r="13" />
+          <rect x="387" y="276" width="40" height="56" rx="18" />
+          <path d="M277 228q29-21 58 0Z" />
+          <path d="M279 227h55a79 79 0 0 1 79 79c0 40-28 66-68 81-20 7-45 16-66 22v-24a69 79 0 0 1 0-158Z" />
+        </g>
+        <rect x="224" y="264" width="164" height="85" rx="42.5" fill="#1F9A63" />
+        <g fill="#fff"><circle cx="268" cy="306" r="11.5" /><circle cx="344" cy="306" r="11.5" /></g>
+      </g>
+    </svg>
+  );
+}
+
 export function Clock({ size = 24, ...props }) {
   return <svg {...svg(size, props)}><path d="M12 24.3C9.63 24.3 7.31 23.6 5.33 22.28C3.36 20.96 1.82 19.09 0.91 16.89C0.01 14.7 -0.23 12.29 0.23 9.96C0.69 7.63 1.84 5.49 3.51 3.81C5.19 2.14 7.33 0.99 9.66 0.53C11.99 0.07 14.4 0.31 16.59 1.21C18.78 2.12 20.66 3.66 21.98 5.63C23.3 7.61 24 9.93 24 12.3C24 15.48 22.74 18.53 20.49 20.79C18.23 23.04 15.18 24.3 12 24.3ZM12 2.01C9.97 2.01 7.98 2.62 6.29 3.75C4.59 4.88 3.28 6.48 2.5 8.36C1.72 10.24 1.52 12.31 1.91 14.31C2.31 16.3 3.29 18.13 4.73 19.57C6.17 21.01 8 21.99 9.99 22.39C11.99 22.79 14.06 22.58 15.94 21.8C17.82 21.02 19.42 19.71 20.55 18.01C21.68 16.32 22.29 14.33 22.29 12.3C22.29 9.57 21.2 6.96 19.27 5.03C17.34 3.1 14.73 2.01 12 2.01V2.01Z" fill="currentColor"/><path d="M15.93 17.44L11.14 12.65V4.59H12.86V11.94L17.14 16.23L15.93 17.44Z" fill="currentColor"/></svg>;
 }
