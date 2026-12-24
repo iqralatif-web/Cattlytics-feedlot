@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 105 web components, 66 mobile components and 143 icons.
+- **Contents:** 106 web components, 66 mobile components and 143 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
-- **Frontend status:** 105 web components and 143 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
+- **Frontend status:** 106 web components and 143 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
 - **Last checked against Figma:** 24 December 2026.
 
 ## How to use this file
@@ -122,6 +122,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 |---|---|---|---|
 | `Foundations/Logo/Default` | `Logo` | `design-system/src/components/Foundations/Logo.jsx` | Implemented |
 | `Navigation/Header` | `Header` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
+| `Navigation/Header/Button` | `Header` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
 | `Navigation/Header/Notification Button` | `NotificationButton` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
 | `Navigation/Header/Profile` | `Profile` | `design-system/src/components/Navigation/Header.jsx` | Implemented |
 | `Navigation/Header/Ranch Switcher` | `RanchSwitcher` | `design-system/src/components/Navigation/RanchSwitcher.jsx` | Implemented |
@@ -329,7 +330,24 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Show buttons` (true/false), default `true`
 - **States:** Default, Notifications open (`State`)
 - **Note:** in React, the page buttons come from `actions` and are hidden when there are none. The icons always show.
-- **Dependencies:** `Icons/Accessibility`, `Icons/Video`, `Icons/Help Outline`, `Navigation/Header/Notification Button`, `Icons/Bell`, `Icons/Bell Filled`, `Actions/Button`, `Icons/Download`, `Icons/Plus`, `Navigation/Header/Profile`, `Icons/Caret Small`
+- **Dependencies:** `Icons/Accessibility`, `Icons/Video`, `Icons/Help Outline`, `Navigation/Header/Notification Button`, `Icons/Bell`, `Icons/Bell Filled`, `Navigation/Header/Button`, `Icons/Download`, `Icons/Plus`, `Navigation/Header/Profile`, `Icons/Down Chevron`
+
+#### Navigation/Header/Button
+
+**Purpose and usage:** Small page button in the header.
+
+- **Category:** Navigation
+- **Figma section:** Web, B. Navigation
+- **Figma node:** [49064:4366](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49064-4366)
+- **React:** `Header` in `design-system/src/components/Navigation/Header.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Add Animal`
+  - `Icon` (icon or component swap), default `Icons/Plus`
+  - `Show icon` (true/false), default `true`
+- **States:** default only
+- **Note:** in React, `Header` draws these buttons from its `actions`. There is no separate component to import.
+- **Dependencies:** `Icons/Plus`
 
 #### Navigation/Header/Notification Button
 
@@ -362,7 +380,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Show name` (true/false), default `false`
 - **States:** default only
 - **Note:** the React `Profile` has no `Show name` option. It shows the initials, and the name appears on hover.
-- **Dependencies:** `Icons/Caret Small`
+- **Dependencies:** `Icons/Down Chevron`
 
 #### Navigation/Header/Ranch Switcher
 
