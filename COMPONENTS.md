@@ -1508,9 +1508,12 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Side panel that View details opens: ear tags, the details two in a row, and who recorded and changed the activity.
 
 - **Category:** Data Display
-- **Figma node:** not in Figma yet
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49091:4856](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49091-4856)
 - **React:** `ActivityDetails` in `design-system/src/components/DataDisplay/ActivityDetails.jsx`
 - **Variants:** none
+- **Properties:**
+  - `Title` (text), default `New Treatment`
 - **States:** default only
 - **Note:** in React, put it in `Backdrop` to show it over a page.
 - **Dependencies:** `Feedback/Filter Drawer/Default`, `Data Display/Chip`, `Data Display/Detail Item/Default`, `Icons/Close`
