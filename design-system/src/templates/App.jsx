@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AddRanch, Backdrop, Header, IconButton, Icons as I, NotificationPanel, ProfileMenu, RanchSwitcher, Sidebar, Toast } from '../components';
+import { Header, NotificationPanel, ProfileMenu, Sidebar, Toast } from '../components';
 import { Analytics } from './Analytics.jsx';
 import { Dashboard } from './Dashboard.jsx';
-import { CATTLE, NOTICES, ORGANIZATIONS, RANCHES } from './data.js';
+import { CATTLE, NOTICES, TOPS } from './data.js';
 import { ManageCattle } from './ManageCattle.jsx';
 import { SampleChatbot } from './SampleChatbot.jsx';
 
@@ -12,14 +12,12 @@ const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() 
 export function App() {
   const [page, setPage] = useState(pageFromHash);
   const [cattle, setCattle] = useState(CATTLE);
-  const [ranches, setRanches] = useState(RANCHES);
-  const [ranch, setRanch] = useState(RANCHES[1]);
   const [adding, setAdding] = useState(false);
   const [toast, setToast] = useState(null);
   const [notices, setNotices] = useState(NOTICES);
   const [header, setHeader] = useState('Default');
   const [sidebar, setSidebar] = useState(() => (window.innerWidth < 1100 ? 'Collapsed' : 'Expanded'));
-  const top = useRef(null);
+  const bar = useRef(null);
   const side = useRef(null);
 
   useEffect(() => {
@@ -35,7 +33,8 @@ export function App() {
     const item = side.current.querySelector('[aria-current]');
     const { top: from, height } = side.current.getBoundingClientRect();
     const at = item.getBoundingClientRect().top - from;
-    if (at < 0 || at > height - 120) side.current.scrollTop += at - height / 2;
+    // 80 is the logo, which stays on top.
+    if (at < 80 || at > height - 120) side.current.scrollTop += at - height / 2;
   }, [page]);
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 1100px)');
@@ -58,7 +57,7 @@ export function App() {
   }, [toast]);
   useEffect(() => {
     if (header === 'Default') return;
-    const outside = (e) => top.current.contains(e.target) || setHeader('Default');
+    const outside = (e) => bar.current.contains(e.target) || setHeader('Default');
     const escape = (e) => e.key === 'Escape' && setHeader('Default');
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
@@ -79,20 +78,19 @@ export function App() {
   };
   const unread = [...notices.today, ...notices.earlier].filter((n) => n.state === 'Unread').length;
   const Page = PAGES[page];
+  const top = TOPS[page === 'Cattle' ? 'Manage Cattle' : page];
+  const actions = top.actions.map((o) => (o.label === 'Add Animal' ? { ...o, onClick: () => setAdding(true) } : o));
 
   return (
     <div className="tpl">
-      <div className="tpl-header" ref={top}>
-        <Header state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')}>
-          <div className="tpl-ranches" onClickCapture={() => setHeader('Default')}><RanchSwitcher ranches={ranches} current={ranch} onChange={setRanch} /><IconButton type="Soft" icon={I.Plus} label="Add Ranch" title="Add Ranch" onClick={() => setAdding(true)} /></div>
-        </Header>
+      <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
+      <div className="tpl-header" ref={bar}>
+        <Header {...top} actions={actions} state={header} onStateChange={setHeader} count={unread} initials="BC" name="Ben Carter" profileOpen={header === 'Profile open'} onProfile={() => setHeader(header === 'Profile open' ? 'Default' : 'Profile open')} />
         {header === 'Profile open' && <div className="tpl-profile"><ProfileMenu autoFocus onSelect={() => setHeader('Default')} /></div>}
         {header === 'Notifications open' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
       </div>
-      <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
-      <main className="tpl-main"><Page ranch={ranch.name} cattle={cattle} setCattle={setCattle} notify={notify} go={go} /></main>
+      <main className="tpl-main"><Page cattle={cattle} setCattle={setCattle} notify={notify} go={go} adding={adding} onAddingChange={setAdding} /></main>
       {page === 'Dashboard' && <div className="tpl-chat"><SampleChatbot /></div>}
-      {adding && <Backdrop label="Add Ranch" onClose={() => setAdding(false)}><AddRanch ranches={ranches} organizations={ORGANIZATIONS} onClose={() => setAdding(false)} onAdd={(added) => { setRanches([...ranches, added]); setRanch(added); setAdding(false); notify(`${added.name} added.`); }} /></Backdrop>}
       {toast && <div className="tpl-toast"><Toast key={toast.key} type={toast.type} onClose={() => setToast(null)}>{toast.message}</Toast></div>}
     </div>
   );

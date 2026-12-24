@@ -22,6 +22,23 @@ function tidyRows(rows) {
   });
 }
 
+// The top bar shows the page's title. Templates from before that had it in a container, which moves up with its texts.
+export const TOP = 'Widgets/Page Header';
+export const BLANK_TOP = { title: 'Page title', description: 'Short description of the page' };
+const RENAMED = { 'Open an animal to view its details. Add animals one by one or as a whole herd.': 'View details by clicking Ear Tag. Add animals or use Bulk Import.' };
+function topOf(record, rows) {
+  const old = cellsOf(rows).flatMap((c) => c.items).filter((o) => o.component === TOP);
+  const { variant = 'Show=Blank', texts = [] } = record?.head?.component === TOP ? piece(record.head) : old[0] ?? {};
+  for (const { key } of old) {
+    const from = cellOf(rows, key);
+    rows = from.items.length > 1 ? withItems(rows, from.key, (items) => items.filter((o) => o.key !== key)) : removeCell(rows, from.key);
+  }
+  return { rows, head: { component: TOP, variant, texts: texts.map((t) => ({ ...t, from: RENAMED[t.from] ?? t.from })) } };
+}
+// A blank one takes the template's name, and leaves the description out until someone writes one.
+export const topTexts = ({ name, head }, editing) =>
+  head.variant === 'Show=Blank' ? [...head.texts, { from: BLANK_TOP.title, at: 0, to: name }, ...(editing ? [] : [{ from: BLANK_TOP.description, at: 0, to: '' }])] : head.texts;
+
 // null stands for the menu as the library has it.
 const tidySide = (side) => (Array.isArray(side) ? list(side).filter((o) => typeof o.label === 'string').map((o) => ({ key: String(o.key ?? crypto.randomUUID()), label: o.label.slice(0, MAX_TEXT), icon: String(o.icon ?? '') })) : null);
 
@@ -34,9 +51,9 @@ export function moveTo(items, from, to) {
 // Saved templates come from outside the page, so anything that does not fit is dropped.
 // The first templates had no rows: their components sit freely on the screen, and they stay that way.
 export function tidy(record) {
+  const { rows, head } = topOf(record, tidyRows(record?.rows));
   const items = list(record?.items).filter((o) => known(o) && Number.isFinite(o.x) && Number.isFinite(o.y)).map((o) => ({ ...piece(o), x: o.x, y: o.y }));
-  const rows = tidyRows(record?.rows);
-  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', side: tidySide(record?.side), shares: list(record?.shares).filter((o) => typeof o.id === 'string').map((o) => ({ id: o.id, at: Number(o.at) || 0 })), items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
+  return { id: String(record?.id), name: String(record?.name ?? ''), at: Number(record?.at) || 0, menu: typeof record?.menu === 'string' ? record.menu : 'Dashboard', side: tidySide(record?.side), head, shares: list(record?.shares).filter((o) => typeof o.id === 'string').map((o) => ({ id: o.id, at: Number(o.at) || 0 })), items, ...((rows.length || !items.length) && { rows: rows.length ? rows : startRows() }) };
 }
 
 // Texts someone changed: { from, at, to }. `from` is the component's own text, `at` counts the same text again.

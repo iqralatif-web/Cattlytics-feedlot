@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Backdrop, BulkActionBar, Button, CattleCard, CheckboxField, CATTLE_FILTERS, CattleFilters, Dropdown, EmptyState, FilterButton, FilterDropdown, Icons as I, InputSearch, InputText, KpiCard, Modal, PageHeader, Pagination, Table, UtilityButton, ViewSwitch,
+  Backdrop, BulkActionBar, Button, CattleCard, CheckboxField, CATTLE_FILTERS, CattleFilters, Dropdown, EmptyState, FilterButton, FilterDropdown, Icons as I, InputSearch, InputText, KpiCard, Modal, Pagination, Table, UtilityButton, ViewSwitch,
 } from '../components';
 import { BREEDS, GROUPS, LOCATIONS, TYPE_ICONS, VACCINES } from './data.js';
 import { filterCattle } from './filterCattle.js';
@@ -68,7 +68,7 @@ function ChooseAction({ count, onClose, onRun }) {
   );
 }
 
-export function ManageCattle({ cattle, setCattle, notify }) {
+export function ManageCattle({ cattle, setCattle, notify, adding, onAddingChange }) {
   const [query, setQuery] = useState('');
   const [searchBy, setSearchBy] = useState('Ear Tag');
   const [filters, setFilters] = useState(NONE);
@@ -95,7 +95,7 @@ export function ManageCattle({ cattle, setCattle, notify }) {
   const add = (animal) => {
     setCattle([{ status: 'Active', detail: '', name: 'N/A', electronicId: 'N/A', group: '', ...animal, id: Math.max(0, ...cattle.map((c) => c.id)) + 1 }, ...cattle]);
     clear();
-    setDialog(null);
+    onAddingChange(false);
     notify(`${animal.earTag} added.`);
   };
   const run = (action, location) => {
@@ -109,7 +109,6 @@ export function ManageCattle({ cattle, setCattle, notify }) {
 
   return (
     <>
-      <PageHeader title="Manage Cattle" titleSize="Large" description="Open an animal to view its details. Add animals one by one or as a whole herd." secondaryAction="Add Whole Herd" primaryAction="Add Animal" onPrimary={() => setDialog('add')} />
       <div className="tpl-kpis">
         {KPIS.map(([label, type, illustration]) => <KpiCard key={label} illustration={illustration} value={count(type)} label={label} aria-pressed={filters.type === type} onClick={() => filter({ type })} />)}
       </div>
@@ -156,7 +155,7 @@ export function ManageCattle({ cattle, setCattle, notify }) {
           <CattleFilters defaultValue={filters} breeds={BREEDS} vaccines={VACCINES} onClose={() => setFiltering(false)} onApply={(chosen) => { filter({ ...chosen, ...(chosen.types.length && { type: '' }) }); setFiltering(false); }} />
         </Backdrop>
       )}
-      {dialog === 'add' && <AddAnimal cattle={cattle} onClose={() => setDialog(null)} onAdd={add} />}
+      {adding && <AddAnimal cattle={cattle} onClose={() => onAddingChange(false)} onAdd={add} />}
       {dialog === 'action' && <ChooseAction count={picked.length} onClose={() => setDialog(null)} onRun={run} />}
     </>
   );

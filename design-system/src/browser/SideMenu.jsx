@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Backdrop, Icons, InputSearch, Modal, SIDEBAR_ITEMS, SidebarItem } from '../components';
+import { Backdrop, Icons, InputSearch, Modal, SIDEBAR_ITEMS, SidebarItem, SidebarLogo } from '../components';
 import { DeleteButton, useParts } from './BuilderFrame.jsx';
 import { iconExport } from './demos.jsx';
 import { Icon } from './Figma.jsx';
@@ -68,6 +68,7 @@ export function SideMenu({ items, active, onChange }) {
   return (
     <div className="tpl-side" ref={side} onDragOver={onDragOver} onDragLeave={(e) => side.current.contains(e.relatedTarget) || setTarget(null)} onDrop={onDrop}>
       <nav className="cl-sidebar" aria-label="Main">
+        <SidebarLogo />
         {own.map((item, at) => (
           <div
             key={item.key}

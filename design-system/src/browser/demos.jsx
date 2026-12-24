@@ -2,6 +2,7 @@ import { useState } from 'react';
 import * as C from '../components';
 import * as I from '../components/Icons';
 import { BREEDS, VACCINES } from '../templates/data.js';
+import { TOPS } from '../templates/data.js';
 import { SampleChatbot } from '../templates/SampleChatbot.jsx';
 
 const EAR_TAGS = ['Ear-7546', 'Ear-1986', 'Ear-1765'];
@@ -69,7 +70,7 @@ export const DEMOS = {
 
   'Navigation/Sidebar': demo('Navigation/Sidebar', 'Sidebar', (v) => <C.Sidebar defaultState={v.State} />),
   'Navigation/Sidebar/Item': demo('Navigation/Sidebar', 'SidebarItem', (v) => <C.SidebarItem label="Dashboard" icon={I.Dashboard} layout={v.Layout} state={v.State} />),
-  'Navigation/Header': demo('Navigation/Header', 'Header', (v) => <C.Header defaultState={v.State} count={2} initials="AJ" name="Alex Johnson" />),
+  'Navigation/Header': demo('Navigation/Header', 'Header', (v) => <C.Header {...TOPS['Manage Cattle']} defaultState={v.State} count={2} initials="AJ" name="Alex Johnson" />),
   'Navigation/Page Header': demo('Navigation/PageHeader', 'PageHeader', (v) => <C.PageHeader titleSize={v.Title} title="Page title" description="Short description of the page" primaryAction="Save" secondaryAction="Cancel" />),
   'Navigation/Bulk Action Bar/Default': demo('Navigation/BulkActionBar', 'BulkActionBar', () => <C.BulkActionBar countLabel="Cattle selected: 04" action="Select Activity" icon={I.Activities} />),
   'Navigation/Header/Notification Button': demo('Navigation/Header', 'NotificationButton', (v) => <C.NotificationButton state={v.State} count={v.State === 'Default' ? undefined : 2} />),

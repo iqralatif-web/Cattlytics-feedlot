@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CATEGORIES, closestVariant, componentsIn, indexLibrary, matchesAll, parseVariant, promptFor, resolveRoute } from './library.js';
-import { addBelow, addBeside, cellsOf, merge, movePiece, moveTo, removeCell, resizeCell, snap, startRows, stepPiece, textOf, tidy, withItems, withText } from './screen.js';
+import { addBelow, addBeside, cellsOf, merge, movePiece, moveTo, removeCell, resizeCell, snap, startRows, stepPiece, textOf, tidy, topTexts, withItems, withText } from './screen.js';
 
 const library = indexLibrary(JSON.parse(readFileSync(new URL('../../public/library.json', import.meta.url))));
 
@@ -13,7 +13,7 @@ test('every entry has a unique address, a known category and sized variants', ()
     for (const v of o.variants) assert.ok(v.w > 0 && v.h > 0, o.name);
     for (const d of o.deps) assert.ok(library.byName[d], `${o.name} uses ${d}`);
   }
-  assert.equal(componentsIn(library.items, '').length, 247);
+  assert.equal(componentsIn(library.items, '').length, 250);
 });
 
 test('choosing a value picks the closest variant that exists', () => {
@@ -97,6 +97,16 @@ test('the side menu keeps its own items and their order', () => {
   assert.deepEqual([moveTo('abc'.split(''), 0, 3), moveTo('abc'.split(''), 2, 0), moveTo('abc'.split(''), 0, -1)].map((o) => o.join('')), ['bca', 'cab', 'abc']);
 });
 
+test('a page title in a container moves to the top bar', () => {
+  const old = { key: 'h', component: 'Widgets/Page Header', variant: 'Show=Analytics', texts: [{ from: 'Export Report', at: 0, to: 'Print' }] };
+  const card = { key: 'c', component: 'X', variant: '' };
+  const { head, rows } = tidy({ rows: [{ key: 'r', cells: [{ key: 'a', f: 1, items: [old] }] }, { key: 's', cells: [{ key: 'b', f: 1, items: [card] }] }] });
+  assert.deepEqual(head, { component: old.component, variant: old.variant, texts: old.texts });
+  assert.deepEqual(rows.map((r) => r.key), ['s']);
+  assert.deepEqual(tidy({ head, rows }), { ...tidy({ rows }), head });
+  assert.equal(textOf(topTexts({ name: 'Mine', head: tidy({}).head }), 'Page title', 0), 'Mine');
+});
+
 test('every component is in one folder of the builder', async () => {
   const { foldersOf } = await import('./folders.js');
   const names = ['Widgets/KPI Card', 'Widgets/Rainfall', 'Data Display/Table/Row', 'Data Display/Tag', 'Data Display/Widget/Task Item', 'Foundations/Logo/Default', 'Something/New'];
@@ -107,8 +117,9 @@ test('every component is in one folder of the builder', async () => {
 test('editable copies of the ready-made screens survive being saved', async () => {
   const { COPIES } = await import('./copies.js');
   for (const copy of Object.values(COPIES)) {
-    const { menu, rows } = copy();
-    const kept = tidy({ id: 'my-1', menu, rows }).rows;
+    const { menu, head, rows } = copy();
+    const { rows: kept, head: top } = tidy({ id: 'my-1', menu, head, rows });
+    assert.equal(top.variant, head.variant);
     assert.deepEqual(kept.map((r) => r.cells.map((c) => c.items.map((o) => o.component))), rows.map((r) => r.cells.map((c) => c.items.map((o) => o.component))));
   }
 });

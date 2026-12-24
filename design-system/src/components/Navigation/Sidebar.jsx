@@ -1,3 +1,4 @@
+import { Logo } from '../Foundations/Logo.jsx';
 import * as I from '../Icons';
 import { cx, drawIcon, useValue } from '../shared.jsx';
 
@@ -21,12 +22,16 @@ export function SidebarItem({ label, icon, state = 'Default', layout = 'Expanded
   );
 }
 
+// Collapsed, only the mark at the start of the logo has room.
+export const SidebarLogo = ({ collapsed }) => <div className="cl-side-logo">{collapsed ? <Logo width="26" viewBox="0 0 26 23.4" /> : <Logo />}</div>;
+
 export function Sidebar({ items = SIDEBAR_ITEMS, active, defaultActive = items[0]?.label, onSelect, state, defaultState = 'Expanded', onStateChange }) {
   const [current, select] = useValue(active, defaultActive, onSelect);
   const [layout, setLayout] = useValue(state, defaultState, onStateChange);
   const collapsed = layout === 'Collapsed';
   return (
     <nav className={cx('cl-sidebar', collapsed && 'is-collapsed')} aria-label="Main">
+      <SidebarLogo collapsed={collapsed} />
       {items.map((item) => (
         <SidebarItem key={item.label} {...item} layout={layout} state={item.label === current ? 'Active' : 'Default'} onClick={() => select(item.label)} />
       ))}

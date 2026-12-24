@@ -1,15 +1,14 @@
 import { useState } from 'react';
-import { Icons as I, LocationCard, PageHeader, SegmentedControl, SummaryCard } from '../components';
+import { Icons as I, LocationCard, SegmentedControl, SummaryCard } from '../components';
 import { PENS, PERIODS } from './data.js';
 import { CattleByType, FeedUsage, Rainfall, useChartWidth, WeightChange } from './widgets.jsx';
 
-export function Analytics({ ranch, cattle, go }) {
+export function Analytics({ cattle, go }) {
   const [period, setPeriod] = useState('Month');
   const { metrics } = PERIODS[period];
   const [row, width] = useChartWidth();
   return (
     <>
-      <PageHeader title="Feedlot Analytics" titleSize="Large" description={`Feed, growth and pen use across ${ranch}.`} primaryAction="Export Report" />
       <SegmentedControl options={Object.keys(PERIODS)} selected={period} onChange={setPeriod} />
       <div className="tpl-stats is-four">
         <SummaryCard icon={I.Cattle} value={cattle.length} label="Head on feed" />

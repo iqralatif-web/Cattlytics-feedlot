@@ -1,7 +1,8 @@
-import { Icons as I, KpiCard, LatestActivityCard, LocationCard, PageHeader, SegmentedControl, SummaryCard } from '../components';
-import { CATTLE, GROUPS, LOCATIONS, PENS, PERIODS, RANCHES } from '../templates/data.js';
+import { Header, Icons as I, KpiCard, LatestActivityCard, LocationCard, SegmentedControl, SummaryCard } from '../components';
+import { CATTLE, GROUPS, LOCATIONS, PENS, PERIODS, TOPS } from '../templates/data.js';
 import { filterCattle } from '../templates/filterCattle.js';
 import { ManageCattle } from '../templates/ManageCattle.jsx';
+import { BLANK_TOP, TOP } from './screen.js';
 import { ActivityAlerts, ActivityTracker, AnimalsToWatch, CattleByType, CowsReady, FeedUsage, Finances, KPIS, LATEST, PastureRotation, Rainfall, UpcomingTasks, useChartWidth, WeightChange, Workers } from '../templates/widgets.jsx';
 
 const { gain, conversion, cost } = PERIODS.Month.metrics;
@@ -51,15 +52,11 @@ const OWN = [
   widget('Cattle by Type', 391, 300, () => <CattleByType />),
   widget('Rainfall', 1218, 317, () => <Rainfall period="Month" />),
 ];
-const HEADERS = {
-  Dashboard: { title: RANCHES[1].name, description: "Welcome back. Here's what's happening on your ranch today.", secondaryAction: 'Request a Widget', primaryAction: 'Dashboard Settings' },
-  'Manage Cattle': { title: 'Manage Cattle', description: 'Open an animal to view its details. Add animals one by one or as a whole herd.', secondaryAction: 'Add Whole Herd', primaryAction: 'Add Animal' },
-  Analytics: { title: 'Feedlot Analytics', description: `Feed, growth and pen use across ${RANCHES[1].name}.`, primaryAction: 'Export Report' },
-};
 const nothing = () => {};
 // Parts of the ready-made screens that only their editable copies use. The list does not offer them.
 const PARTS = [
-  widget('Page Header', 1218, 86, ({ Show }) => <PageHeader titleSize="Large" {...HEADERS[Show]} />, { names: Object.keys(HEADERS) }),
+  // The top bar. It has a place of its own above the containers.
+  widget(TOP.slice('Widgets/'.length), 1264, 72, ({ Show }) => <Header {...(TOPS[Show] || BLANK_TOP)} count={2} initials="BC" name="Ben Carter" />, { names: ['Blank', ...Object.keys(TOPS)] }),
   widget('Heading', 1218, 32, ({ Show }) => <h2>{Show}</h2>, { names: ['Latest Activities', 'Needs Attention', 'Team and Finances', 'Pen Occupancy'] }),
   widget('Period', 1218, 48, () => <SegmentedControl options={Object.keys(PERIODS)} selected="Month" onChange={nothing} />),
   widget('Pen', 303, 140, ({ Show }) => {

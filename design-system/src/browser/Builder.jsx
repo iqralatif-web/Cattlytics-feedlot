@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Header, IconButton, Icons as I, RanchSwitcher } from '../components';
-import { RANCHES } from '../templates/data.js';
 import '../templates/templates.css';
 import { BuilderFrame, DeleteButton, label, NEW, useParts, useScale, useSteps, VariantSelect, variantOf } from './BuilderFrame.jsx';
 import { Icon } from './Figma.jsx';
@@ -9,25 +7,25 @@ import { demoFor } from './demos.jsx';
 import { parseVariant } from './library.js';
 import { SideMenu } from './SideMenu.jsx';
 import { EditText, TextLayer } from './TextLayer.jsx';
-import { addBelow, addBeside, cellOf, cellsOf, MAX_CELLS, movePiece, removeCell, resizeCell, SCREEN, stepPiece, withItems } from './screen.js';
+import { addBelow, addBeside, cellOf, cellsOf, MAX_CELLS, movePiece, removeCell, resizeCell, SCREEN, stepPiece, TOP, topTexts, withItems } from './screen.js';
 
 const PLACED = 'application/x-cattlytics-placed';
 
 export const Builder = (props) => (props.record.rows ? <LayoutBuilder {...props} /> : <FreeBuilder {...props} />);
 
-// The same top bar and side menu as in the screen templates.
-export function Shell({ side, children }) {
-  return (
-    <div className="tpl">
-      <div className="tpl-header" inert>
-        <Header count={2} initials="BC" name="Ben Carter">
-          <div className="tpl-ranches"><RanchSwitcher ranches={RANCHES} current={RANCHES[1]} /><IconButton type="Soft" icon={I.Plus} label="Add Ranch" /></div>
-        </Header>
-      </div>
-      {side}
-      <main className="tpl-main">{children}</main>
-    </div>
-  );
+// The same side menu and top bar as in the screen templates.
+export const Shell = ({ side, top, children }) => (
+  <div className="tpl">
+    {side}
+    <div className="tpl-header">{top}</div>
+    <main className="tpl-main">{children}</main>
+  </div>
+);
+
+export function TopBar({ record, editing, ...layer }) {
+  const { byName } = useParts();
+  const shown = variantOf(byName[TOP], record.head.variant);
+  return <TextLayer key={shown.name} texts={topTexts(record, editing)} {...layer}>{byName[TOP].render(parseVariant(shown.name))}</TextLayer>;
 }
 
 // Widgets fill their container. Smaller components keep their own width, or share the line.
@@ -162,7 +160,14 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
     e.stopPropagation();
   };
 
-  const tools = part && (
+  const setHead = (patch) => save({ head: { ...record.head, ...patch } });
+  const tools = picked === TOP ? (
+    <>
+      <b>Top bar</b>
+      <VariantSelect item={byName[TOP]} shown={variantOf(byName[TOP], record.head.variant)} onChange={(variant) => setHead({ variant })} />
+      <EditText />
+    </>
+  ) : part && (
     <>
       <b>{label(part)}</b>
       <VariantSelect item={part} shown={variantOf(part, piece.variant)} onChange={(variant) => change(withItems(rows, holder.key, (items) => items.map((o) => (o === piece ? { ...o, variant } : o))))} />
@@ -176,11 +181,18 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
 
   return (
     <BuilderFrame {...frame} {...{ record, onSave, onBrowse, listed, tools, undo }} onDelete={part ? () => dropPiece(picked) : cell && (() => dropCell(picked))} onAdd={(item) => insert(addTo(), item)}>
-      <div className="canvas" onPointerDown={(e) => !e.target.closest('.lay-cell') && setPicked(null)}>
+      <div className="canvas" onPointerDown={(e) => !e.target.closest('.lay-cell, .placed') && setPicked(null)}>
         <div ref={area}>
           <div className="board" style={{ width: SCREEN.w * scale, height: height * scale }}>
             <div ref={screen} style={{ width: SCREEN.w, transform: `scale(${scale})`, '--px': `${1 / scale}px` }}>
-              <Shell side={<SideMenu items={record.side} active={record.menu} onChange={save} />}>
+              <Shell
+                side={<SideMenu items={record.side} active={record.menu} onChange={save} />}
+                top={
+                  <div className={'placed' + (picked === TOP ? ' on' : '')} role="group" tabIndex={0} aria-label="Top bar" onClick={() => setPicked(TOP)} onKeyDown={(e) => e.key === 'Enter' && e.target === e.currentTarget && setPicked(TOP)}>
+                    <TopBar record={record} editing selected={picked === TOP} onChange={(texts) => setHead({ texts })} />
+                  </div>
+                }
+              >
                 {rows.map((row, r) => (
                   <div key={row.key} className="lay-row" style={{ '--h': row.h && `${row.h}px` }}>
                     {row.cells.map((c, i) => (

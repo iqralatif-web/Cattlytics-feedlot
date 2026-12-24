@@ -89,8 +89,8 @@ export function useSaved() {
   // A shared template is a copy in a file of its own that anyone with its id can read. Nothing else is in it.
   // A file cannot be changed, so a template that changed since its last link gets another. Gives the id, or nothing.
   async function share(record) {
-    const { name, menu, side, items, rows } = tidy(record);
-    const copy = JSON.stringify({ name, menu, side, items, rows });
+    const { name, menu, side, head, items, rows } = tidy(record);
+    const copy = JSON.stringify({ name, menu, side, head, items, rows });
     try {
       const last = record.shares.at(-1)?.id;
       const stored = last && (await fetch('/_blob/' + last, { cache: 'no-store' }).then((r) => r.ok && r.text(), () => ''));

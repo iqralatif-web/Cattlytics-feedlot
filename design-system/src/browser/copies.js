@@ -11,8 +11,8 @@ export const COPIES = {
     last.cells[1].f = 2 / 3;
     return {
       menu: 'Dashboard',
+      head: widget('Page Header', 'Dashboard'),
       rows: [
-        row(widget('Page Header', 'Dashboard')),
         cards('Summary Card', ['Animals', 'Activities', 'Workers', 'Groups', 'Locations']),
         heading('Latest Activities'),
         cards('Latest Activity Card', ['Weight Measurement', 'Pregnancy Check', 'Pasture Movement']),
@@ -26,16 +26,16 @@ export const COPIES = {
   },
   't-cattle': () => ({
     menu: 'Cattle',
+    head: widget('Page Header', 'Manage Cattle'),
     rows: [
-      row(widget('Page Header', 'Manage Cattle')),
       cards('KPI Card', ['Total Animals', 'Bulls', 'Cows', 'Calves', 'Repl. Heifers', 'Steers', 'Pregnant Cows']),
       row(widget('Cattle List')),
     ],
   }),
   't-analytics': () => ({
     menu: 'Analytics',
+    head: widget('Page Header', 'Analytics'),
     rows: [
-      row(widget('Page Header', 'Analytics')),
       row(widget('Period')),
       row(widget('Summary Card', 'Animals', [{ from: 'Animals', at: 0, to: 'Head on feed' }]), widget('Summary Card', 'Daily gain'), widget('Summary Card', 'Feed conversion'), widget('Summary Card', 'Cost per lb gain')),
       row(widget('Feed usage'), widget('Weight change'), widget('Cattle by Type')),

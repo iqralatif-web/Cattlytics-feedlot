@@ -1,11 +1,10 @@
-import { Icons as I, LatestActivityCard, PageHeader, SummaryCard } from '../components';
+import { Icons as I, LatestActivityCard, SummaryCard } from '../components';
 import { GROUPS, LOCATIONS } from './data.js';
 import { ActivityAlerts, ActivityTracker, AnimalsToWatch, CowsReady, Finances, LATEST, PastureRotation, UpcomingTasks, Workers } from './widgets.jsx';
 
-export function Dashboard({ ranch, cattle, notify, go }) {
+export function Dashboard({ cattle, notify, go }) {
   return (
     <>
-      <PageHeader title={ranch} titleSize="Large" description="Welcome back. Here's what's happening on your ranch today." secondaryAction="Request a Widget" primaryAction="Dashboard Settings" />
       <div className="tpl-stats">
         <SummaryCard icon={I.Cattle} value={cattle.length} label="Animals" />
         <SummaryCard icon={I.Activities} value="24" label="Activities" />

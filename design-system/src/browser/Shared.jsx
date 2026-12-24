@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Backdrop, Button, EmptyState, Modal, Sidebar, Spinner } from '../components';
-import { Shell, sizeOf } from './Builder.jsx';
+import { Shell, sizeOf, TopBar } from './Builder.jsx';
 import { useParts, useScale, variantOf } from './BuilderFrame.jsx';
 import { useCopy } from './copy.js';
 import { demoFor } from './demos.jsx';
@@ -50,7 +50,7 @@ export function Page({ record, side = window.innerWidth < 1100 ? 'Collapsed' : '
   const active = record.side?.find((o) => o.key === record.menu)?.label ?? (record.side ? '' : record.menu);
   const items = record.side?.map((o) => ({ label: o.label, icon: drawing(o.icon) }));
   return (
-    <Shell side={<div className="tpl-side" ref={menu}><Sidebar items={items} defaultActive={active} defaultState={side} /></div>}>
+    <Shell side={<div className="tpl-side" ref={menu}><Sidebar items={items} defaultActive={active} defaultState={side} /></div>} top={<div><TopBar record={record} usable /></div>}>
       {record.rows.map((row) => (
         <div key={row.key} className="lay-row" style={{ '--h': row.h && `${row.h}px` }}>
           {row.cells.map((c) => (

@@ -1,6 +1,6 @@
 // Sample data for the templates. Replace it with the product's own.
 import { TAG_COLORS } from '../components/Feedback/CattleFilters.jsx';
-import { Cow, FeederHeifer, PregnantCows, ReplacementHeifer, Steer, Yearling } from '../components/Icons';
+import { Cow, Download, FeederHeifer, Plus, PregnantCows, ReplacementHeifer, Settings, Steer, Yearling } from '../components/Icons';
 
 export const TYPE_ICONS = { Bull: Yearling, Cow, Calf: FeederHeifer, 'Replacement Heifer': ReplacementHeifer, Steer, 'Pregnant Cow': PregnantCows };
 export const BREEDS = ['Africander', 'Angus', 'Hereford', 'Simmental'];
@@ -73,17 +73,18 @@ export const PENS = [
   { name: LOCATIONS[3], area: '4 acres', max: 75 },
 ];
 
-// Made-up addresses: this page is public.
-export const ORGANIZATIONS = ['dairy.example.com', 'cattle.example.com', 'poultry.example.com'];
-export const RANCHES = [
-  { name: 'Mexico Yard', organization: ORGANIZATIONS[1] },
-  { name: 'Texas Farm', organization: ORGANIZATIONS[1] },
-];
-
 export const NOTICES = {
   today: [
     { id: 1, title: 'Calving due', earTag: CATTLE.find((c) => c.detail === 'Pregnant').earTag, time: '2h ago', message: 'Expected to calve on 26 Dec, 2026.', state: 'Unread' },
     { id: 2, title: 'Pasture alert', time: '5h ago', message: 'Moorland Pasture has 2 grazing days left.', state: 'Unread' },
   ],
   earlier: [{ id: 3, title: 'Weight recorded', earTag: 'K2008', time: '1d ago', message: 'John Doe recorded a new weight.' }],
+};
+
+// The top bar of each screen: its heading, one line about it, and its buttons.
+const RANCH = 'Texas Farm';
+export const TOPS = {
+  Dashboard: { title: RANCH, description: "Welcome back. Here's what's happening on your ranch today.", actions: [{ label: 'Dashboard Settings', icon: Settings }, { label: 'Request a Widget', icon: Plus }] },
+  'Manage Cattle': { title: 'Manage Cattle', description: 'View details by clicking Ear Tag. Add animals or use Bulk Import.', actions: [{ label: 'Add Animal', icon: Plus }, { label: 'Add Whole Herd', icon: Download }] },
+  Analytics: { title: 'Feedlot Analytics', description: `Feed, growth and pen use across ${RANCH}.`, actions: [{ label: 'Export Report', icon: Download }] },
 };
