@@ -1,5 +1,5 @@
 import { Button } from '../Actions/Button.jsx';
-import { Bell, BellFilled, DownChevron, Headset, HelpOutline, Video } from '../Icons';
+import { Bell, BellFilled, DownChevron, HelpOutline, Phone, Video } from '../Icons';
 import { useValue } from '../shared.jsx';
 
 // State: Default, Unread or Open. The count is for screen readers; the button shows a dot.
@@ -37,7 +37,7 @@ export function Header({ title, description, actions = [], state, defaultState =
         <div className="cl-header-icons">
           <button type="button" className="cl-header-icon" aria-label="Video guides" title="Video guides"><Video /></button>
           <button type="button" className="cl-header-icon" aria-label="FAQ" title="FAQ"><HelpOutline /></button>
-          <button type="button" className="cl-header-icon" aria-label="Call support" title="Call support"><Headset /></button>
+          <button type="button" className="cl-header-icon" aria-label="Call support" title="Call support"><Phone /></button>
           <NotificationButton state={open ? 'Open' : count ? 'Unread' : 'Default'} count={count} title="Notifications" onClick={() => setCurrent(open ? 'Default' : 'Notifications open')} />
         </div>
         {actions.length > 0 && <div className="cl-header-actions">{actions.map(({ label, ...action }) => <Button key={label} size="Medium" title={label} {...action}><span>{label}</span></Button>)}</div>}

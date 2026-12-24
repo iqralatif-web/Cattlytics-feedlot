@@ -1,4 +1,4 @@
-// The 143 icons, drawn from their Figma exports. They take the text colour unless Figma fixes one.
+// The 144 icons, drawn from their Figma exports. They take the text colour unless Figma fixes one.
 import { useId } from 'react';
 
 const svg = (size, props) => ({ width: size, height: size, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true, ...props });
@@ -292,6 +292,10 @@ export function PastureMaintenance({ size = 24, ...props }) {
 }
 export function Pens({ size = 24, ...props }) {
   return <svg {...svg(size, props)}><path d="M21.6 6.92C21.81 6.92 22 6.75 22 6.52V5.4C22 5.19 21.83 5 21.6 5H2.4C2.19 5 2 5.17 2 5.4V6.52C2 6.73 2.17 6.92 2.4 6.92H3.18V17.97H2.4C2.19 17.97 2 18.14 2 18.37V19.48C2 19.69 2.17 19.88 2.4 19.88H21.6C21.81 19.88 22 19.72 22 19.48V18.37C22 18.16 21.83 17.97 21.6 17.97H20.82V6.92H21.6ZM14.34 17.95H12.46V6.92H14.34V17.95ZM11.56 6.92V17.97H9.68V6.92H11.56ZM8.76 6.92V17.97H6.88V6.92H8.76ZM15.24 17.95V14.52H17.12V17.95H15.24ZM16.67 13.34C16.69 13.38 16.67 13.42 16.65 13.46C16.63 13.51 16.59 13.53 16.55 13.53H15.83C15.79 13.53 15.75 13.51 15.73 13.46C15.71 13.42 15.68 13.38 15.71 13.34L15.94 12.45C15.75 12.35 15.62 12.16 15.62 11.93C15.62 11.59 15.89 11.34 16.21 11.34C16.55 11.34 16.8 11.61 16.8 11.93C16.8 12.16 16.67 12.35 16.48 12.45L16.67 13.34ZM17.12 10.35H15.24V6.92H17.12V10.35ZM4.08 6.92H5.96V17.97H4.08V6.92ZM19.92 17.95H18.04V6.92H19.92V17.95Z" fill="currentColor"/></svg>;
+}
+// Not from Figma: the phone of the Feather icons (MIT), at the size and weight of the other top bar icons.
+export function Phone({ size = 24, ...props }) {
+  return <svg {...svg(size, props)}><path d="M20.5 16.18v2.55a1.7 1.7 0 0 1 -1.85 1.7a16.82 16.82 0 0 1 -7.34 -2.61a16.57 16.57 0 0 1 -5.1 -5.1a16.82 16.82 0 0 1 -2.61 -7.37A1.7 1.7 0 0 1 5.29 3.5h2.55a1.7 1.7 0 0 1 1.7 1.46a10.91 10.91 0 0 0 0.59 2.39a1.7 1.7 0 0 1 -0.38 1.79L8.68 10.22a13.6 13.6 0 0 0 5.1 5.1l1.08 -1.08a1.7 1.7 0 0 1 1.79 -0.38a10.91 10.91 0 0 0 2.39 0.59A1.7 1.7 0 0 1 20.5 16.18Z" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></svg>;
 }
 export function Plus({ size = 24, ...props }) {
   return <svg {...svg(size, props)}><path d="M11.57 4.19C12.2 4.19 12.71 4.68 12.71 5.29L12.71 19.1C12.71 19.71 12.2 20.19 11.57 20.19C10.94 20.19 10.43 19.71 10.43 19.1L10.43 5.29C10.43 4.68 10.94 4.19 11.57 4.19Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor"/><path d="M3.57 12.19C3.57 11.56 4.06 11.05 4.66 11.05H18.48C19.08 11.05 19.57 11.56 19.57 12.19C19.57 12.83 19.08 13.34 18.48 13.34H4.66C4.06 13.34 3.57 12.83 3.57 12.19Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor"/></svg>;
