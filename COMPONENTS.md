@@ -5,7 +5,7 @@ The lookup reference for the Cattlytics component library. Read it before buildi
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
 - **Contents:** 105 web components, 66 mobile components and 143 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
-- **Frontend status:** 105 web components and 140 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only. Also Figma only: `Icons/Accessibility`, `Icons/Video`, `Icons/Help Outline`.
+- **Frontend status:** 105 web components and 143 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
 - **Last checked against Figma:** 24 December 2026.
 
 ## How to use this file
@@ -292,7 +292,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Mobile/States/Empty Card` | – | – | Figma only |
 | `Mobile/States/Importing` | – | – | Figma only |
 
-140 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`. Not there yet: `Icons/Accessibility`, `Icons/Video`, `Icons/Help Outline`.
+143 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`.
 
 ## Components
 
@@ -328,7 +328,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Show icons` (true/false), default `true`
   - `Show buttons` (true/false), default `true`
 - **States:** Default, Notifications open (`State`)
-- **Note:** the React `Header` still has the earlier design, with the logo and without the title, description, extra icons and page buttons.
+- **Note:** in React, the page buttons come from `actions` and are hidden when there are none. The icons always show.
 - **Dependencies:** `Icons/Accessibility`, `Icons/Video`, `Icons/Help Outline`, `Navigation/Header/Notification Button`, `Icons/Bell`, `Icons/Bell Filled`, `Actions/Button`, `Icons/Download`, `Icons/Plus`, `Navigation/Header/Profile`, `Icons/Caret Small`
 
 #### Navigation/Header/Notification Button
@@ -344,7 +344,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Count` (text), default `2`
   - `Show count` (true/false), default `false`
 - **States:** Default, Unread, Open (`State`)
-- **Note:** the React version shows the count whenever there are unread notifications. It has no `Show count` option yet.
+- **Note:** the React version has no `Show count` option. It shows a dot when there are unread notifications.
 - **Dependencies:** `Icons/Bell`, `Icons/Bell Filled`
 
 #### Navigation/Header/Profile
@@ -361,7 +361,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Name` (text), default `Alex Johnson`
   - `Show name` (true/false), default `false`
 - **States:** default only
-- **Note:** the React `Profile` always shows the name. It has no `Show name` option yet.
+- **Note:** the React `Profile` has no `Show name` option. It shows the initials, and the name appears on hover.
 - **Dependencies:** `Icons/Caret Small`
 
 #### Navigation/Header/Ranch Switcher
@@ -404,7 +404,6 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Variants:** `State` = Expanded, Collapsed
 - **Properties:** none
 - **States:** Expanded, Collapsed (`State`)
-- **Note:** the React `Sidebar` does not have the logo on top yet.
 - **Dependencies:** `Foundations/Logo/Default`, `Navigation/Sidebar/Item`, `Icons/Dashboard`, `Icons/Scheduler`, `Icons/Purchase Order`, `Icons/Lots`, `Icons/Cattle`, `Icons/Locations`, `Icons/Activities`, `Icons/Inventory`, `Icons/Protocols`, `Icons/Ration`, `Icons/Feed Plan`, `Icons/Feed Call`, `Icons/Media Library`, `Icons/Ingestion Monitoring`, `Icons/Scales`, `Icons/Feeding Data`, `Icons/Weight Data`, `Icons/Shipping`, `Icons/Groups`, `Icons/Analytics`, `Icons/Cattle Counting`, `Icons/Reports`, `Icons/Finances`, `Icons/Users`, `Icons/Contact Us`, `Icons/Menus Planner`, `Icons/Dropdown Configuration`, `Icons/Collapse`
 
 #### Navigation/Sidebar/Item
