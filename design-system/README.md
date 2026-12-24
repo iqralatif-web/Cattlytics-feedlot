@@ -1,6 +1,6 @@
 # Cattlytics Design System in React
 
-The 109 Cattlytics components and 145 icons as React components, and the page that browses them. Figma is the source of truth: names, variants and looks come from the "Cattlytics – Design System" page. Filter Drawer/Cattle and Chat/AI Chatbot are the exceptions: they were built from a picture and a reference site, because Figma does not have them.
+The 111 Cattlytics components and 145 icons as React components, and the page that browses them. Figma is the source of truth: names, variants and looks come from the "Cattlytics – Design System" page. Filter Drawer/Cattle and Chat/AI Chatbot are the exceptions: they were built from a picture and a reference site, because Figma does not have them.
 
 ```jsx
 import { Button, LineChart, Icons } from './src/components';

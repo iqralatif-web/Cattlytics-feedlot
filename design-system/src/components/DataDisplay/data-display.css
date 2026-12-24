@@ -168,12 +168,12 @@ i.cl-avatar { font-style: normal; }
 
 .cl-timeline { width: 100%; container-type: inline-size; margin: 0; padding: 0; list-style: none; }
 .cl-timeline > li { position: relative; padding: 0 0 4px 48px; }
+.cl-timeline > li:last-child { padding-bottom: 0; }
 .cl-timeline > li > i { position: absolute; top: 10px; left: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; }
-/* The circles take turns in four colors. */
-.cl-timeline > li:nth-child(4n + 1) > i { background: var(--cl-primary-50); color: var(--cl-primary-700); }
-.cl-timeline > li:nth-child(4n + 2) > i { background: var(--cl-secondary-50); color: var(--cl-secondary-900); }
-.cl-timeline > li:nth-child(4n + 3) > i { background: var(--cl-tertiary-50); color: var(--cl-tertiary-800); }
-.cl-timeline > li:nth-child(4n) > i { background: var(--cl-black-100); color: var(--cl-black-700); }
+.cl-timeline > li.is-primary > i { background: var(--cl-primary-50); color: var(--cl-primary-700); }
+.cl-timeline > li.is-secondary > i { background: var(--cl-secondary-50); color: var(--cl-secondary-900); }
+.cl-timeline > li.is-tertiary > i { background: var(--cl-tertiary-50); color: var(--cl-tertiary-800); }
+.cl-timeline > li.is-black > i { background: var(--cl-black-100); color: var(--cl-black-700); }
 .cl-timeline > li:not(:last-child)::before { content: ''; position: absolute; top: 52px; bottom: -4px; left: 17px; width: 2px; border-radius: 2px; background: var(--cl-black-200); }
 .cl-timeline > li > div { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; }
 .cl-timeline > li > div:hover, .cl-timeline > .is-selected > div { background: var(--cl-black-50); }

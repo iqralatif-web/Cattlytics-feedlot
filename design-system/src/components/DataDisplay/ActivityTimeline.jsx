@@ -3,7 +3,7 @@ import { IconButton } from '../Actions/IconButton.jsx';
 import { TextLink } from '../Actions/TextLink.jsx';
 import { ActionMenu, MenuItem } from '../Forms/ProfileMenu.jsx';
 import { EditLine, History, Home, NotificationOption } from '../Icons';
-import { cx, drawIcon } from '../shared.jsx';
+import { cx, drawIcon, kebab } from '../shared.jsx';
 
 function More({ title, onHistory, onEdit }) {
   const [open, setOpen] = useState(false);
@@ -36,10 +36,11 @@ function More({ title, onHistory, onEdit }) {
   );
 }
 
-function Entry({ activity, selected, onView, onHistory, onEdit }) {
+// One activity, for inside a list with the class cl-timeline. Color: Primary, Secondary, Tertiary or Black.
+export function ActivityTimelineItem({ activity, color = 'Primary', selected, onView, onHistory, onEdit }) {
   const { icon, when, title, user, count, place } = activity;
   return (
-    <li className={cx(selected && 'is-selected')}>
+    <li className={cx(`is-${kebab(color)}`, selected && 'is-selected')}>
       <i>{drawIcon(icon, 20)}</i>
       <div>
         <div>
@@ -54,11 +55,14 @@ function Entry({ activity, selected, onView, onHistory, onEdit }) {
   );
 }
 
+const COLORS = ['Primary', 'Secondary', 'Tertiary', 'Black'];
+
+// The circles take turns in four colors.
 // An activity is { id, icon, when, title, user, count, place }. `selected` is the id of the one whose details are open.
 export function ActivityTimeline({ activities, selected, ...actions }) {
   return (
     <ol className="cl-timeline">
-      {activities.map((activity) => <Entry key={activity.id} activity={activity} selected={activity.id === selected} {...actions} />)}
+      {activities.map((activity, i) => <ActivityTimelineItem key={activity.id} activity={activity} color={COLORS[i % 4]} selected={activity.id === selected} {...actions} />)}
     </ol>
   );
 }

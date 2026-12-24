@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityTimeline, Backdrop, EarTags, EmptyState, FilterButton, FilterDrawer, FilterDropdown, HistoryDetails, Icons as I, InputDate, InputSearch, UtilityButton } from '../components';
+import { ActivityDetails, ActivityTimeline, Backdrop, EmptyState, FilterButton, FilterDrawer, FilterDropdown, Icons as I, InputDate, InputSearch, UtilityButton } from '../components';
 import { TYPE_ICONS } from './data.js';
 import { filterHistory, NO_HISTORY_FILTERS } from './filterHistory.js';
 import { ACTIVITIES, HISTORY, USERS } from './history.js';
@@ -14,18 +14,6 @@ function DateFilter({ dates, onClose, onApply }) {
     <Backdrop label="Filters" onClose={onClose}>
       <FilterDrawer onClose={onClose} onClear={() => setRange(NO_HISTORY_FILTERS.dates)} onApply={() => onApply(range)}>
         <InputDate type="Range" label="Activity date" value={range} onChange={setRange} />
-      </FilterDrawer>
-    </Backdrop>
-  );
-}
-
-function ActivityDetails({ activity: { title, category, tags, more, details, log }, onClose }) {
-  return (
-    <Backdrop label={title} onClose={onClose}>
-      <FilterDrawer title={title} onClose={onClose}>
-        <EarTags tags={tags} more={more} />
-        <HistoryDetails items={[{ label: 'Category', value: category }, ...details]} />
-        <HistoryDetails items={log} />
       </FilterDrawer>
     </Backdrop>
   );
@@ -51,7 +39,7 @@ export function History() {
         {!found.length && <div className="tpl-empty"><EmptyState title="No activities found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={() => setFilters(NO_HISTORY_FILTERS)}>Clear search and filters</UtilityButton></div>}
         {found.length > 0 && <div className="tpl-timeline"><ActivityTimeline activities={found} selected={viewed?.id} onView={setViewed} onHistory={nothing} onEdit={nothing} /></div>}
       </div>
-      {viewed && <ActivityDetails activity={viewed} onClose={() => setViewed(null)} />}
+      {viewed && <Backdrop label={viewed.title} onClose={() => setViewed(null)}><ActivityDetails activity={viewed} onClose={() => setViewed(null)} /></Backdrop>}
       {filtering && <DateFilter dates={filters.dates} onClose={() => setFiltering(false)} onApply={(dates) => { set('dates')(dates); setFiltering(false); }} />}
     </>
   );

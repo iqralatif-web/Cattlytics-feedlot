@@ -74,7 +74,7 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl-toolbar .cl-filter-button:not(:hover) { background: #fff; }
 .tpl-toolbar .cl-filter-button svg { width: 18px; height: 18px; }
 /* Stays in view above the bulk action bar while the rows scroll. */
-.tpl-timeline { padding: 8px 12px 4px 16px; border-top: 1px solid var(--cl-black-200); }
+.tpl-timeline { padding: 8px 12px 8px 16px; border-top: 1px solid var(--cl-black-200); }
 .tpl-pages { position: sticky; bottom: 44px; z-index: 5; background: #fff; border-radius: 0 0 7px 7px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 6px 12px 6px 16px; border-top: 1px solid var(--cl-black-200); }
 .tpl-pages p { margin: 0; color: var(--cl-black-600); font-size: 12px; line-height: 20px; }
 .tpl-bulk { position: sticky; bottom: 0; z-index: 10; margin: auto -16px -16px; }
