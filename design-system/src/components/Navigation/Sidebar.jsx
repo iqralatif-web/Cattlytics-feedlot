@@ -16,7 +16,7 @@ export function SidebarItem({ label, icon, state = 'Default', layout = 'Expanded
   const collapsed = layout === 'Collapsed';
   return (
     <button type="button" className={cx('cl-side-item', active && 'is-active', collapsed && 'is-collapsed')} aria-current={active ? 'page' : undefined} aria-label={label} title={collapsed ? label : undefined} {...props}>
-      {drawIcon(icon, 24)}
+      {drawIcon(icon, 20)}
       {!collapsed && <span>{label}</span>}
     </button>
   );
