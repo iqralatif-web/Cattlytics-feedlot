@@ -12,6 +12,9 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl-side .cl-side-collapse { position: sticky; bottom: 0; margin-top: auto; background: #fff; }
 .tpl-main { container-type: inline-size; display: flex; flex-direction: column; gap: 8px; padding: 16px; }
 .tpl h2:not([class^='cl-'] h2) { margin: 8px 0 0; font-size: 18px; line-height: 24px; font-weight: 500; }
+/* Between the header and the bottom edge. The page ends above the button, so it never hides the last card for good. */
+.tpl-chat { position: fixed; z-index: 25; top: calc(var(--header) + 8px); bottom: 16px; right: 16px; width: min(400px, 100vw - 32px); display: flex; align-items: flex-end; justify-content: flex-end; pointer-events: none; }
+.tpl:has(.tpl-chat) .tpl-main { padding-bottom: 88px; }
 .tpl-toast { position: fixed; z-index: 40; left: 50%; bottom: 96px; width: min(384px, 100vw - 32px); transform: translateX(-50%); }
 
 .tpl-stats, .tpl-thirds, .tpl-halves, .tpl-quarters, .tpl-kpis, .tpl-cards { display: grid; gap: 8px; }

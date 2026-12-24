@@ -4,6 +4,7 @@ import { Analytics } from './Analytics.jsx';
 import { Dashboard } from './Dashboard.jsx';
 import { CATTLE, NOTICES, ORGANIZATIONS, RANCHES } from './data.js';
 import { ManageCattle } from './ManageCattle.jsx';
+import { SampleChatbot } from './SampleChatbot.jsx';
 
 const PAGES = { Dashboard, Cattle: ManageCattle, Analytics };
 const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() === window.location.hash.slice(1)) || 'Dashboard';
@@ -90,6 +91,7 @@ export function App() {
       </div>
       <div className="tpl-side" ref={side}><Sidebar active={page} onSelect={go} state={sidebar} onStateChange={setSidebar} /></div>
       <main className="tpl-main"><Page ranch={ranch.name} cattle={cattle} setCattle={setCattle} notify={notify} go={go} /></main>
+      {page === 'Dashboard' && <div className="tpl-chat"><SampleChatbot /></div>}
       {adding && <Backdrop label="Add Ranch" onClose={() => setAdding(false)}><AddRanch ranches={ranches} organizations={ORGANIZATIONS} onClose={() => setAdding(false)} onAdd={(added) => { setRanches([...ranches, added]); setRanch(added); setAdding(false); notify(`${added.name} added.`); }} /></Backdrop>}
       {toast && <div className="tpl-toast"><Toast key={toast.key} type={toast.type} onClose={() => setToast(null)}>{toast.message}</Toast></div>}
     </div>

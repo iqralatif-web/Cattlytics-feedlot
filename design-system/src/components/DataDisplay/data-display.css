@@ -245,6 +245,8 @@ i.cl-avatar { font-style: normal; }
 .cl-ai.is-open form { width: 300px; padding: 0 6px 0 16px; opacity: 1; pointer-events: auto; }
 .cl-ai-bar form:focus-within { border-color: var(--cl-black-400); }
 .cl-ai-bar input { flex: 1; width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--cl-black-900); }
+/* The bar's border shows the focus. */
+.cl-ai .cl-ai-bar input:focus-visible { outline: 0; }
 .cl-ai-bar input::placeholder { color: var(--cl-black-600); opacity: 1; }
 .cl-ai-bar form button { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
 .cl-ai-bar form button:hover:enabled { background: var(--cl-black-100); }
