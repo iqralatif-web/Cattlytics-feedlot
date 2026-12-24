@@ -130,12 +130,10 @@ i.cl-avatar { font-style: normal; }
 .cl-history > div + div { margin: 0 8px 8px; padding: 0 12px; border-radius: 8px; background: #fff; }
 .cl-history > div + div > * { padding: 10px 0; }
 .cl-history > div + div > * + * { border-top: 1px solid var(--cl-black-200); }
-.cl-history-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 21px 25px; overflow: hidden; }
-/* Each detail has a line before it and one above it. Those of the first column and row fall outside and are cut off. */
+.cl-history-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 21px 16px; overflow: hidden; }
+/* Each detail has a line above it that runs on to the right. Those of the first row fall outside and are cut off. */
 .cl-history-details > div { position: relative; }
-.cl-history-details > div::before, .cl-history-details > div::after { content: ''; position: absolute; background: var(--cl-black-200); }
-.cl-history-details > div::before { inset: 0 auto 0 -13px; width: 1px; }
-.cl-history-details > div::after { inset: -11px -100vw auto -13px; height: 1px; }
+.cl-history-details > div::before { content: ''; position: absolute; inset: -11px -100vw auto 0; height: 1px; background: var(--cl-black-200); }
 .cl-history-details > .is-long { grid-column: span 3; }
 .cl-history .cl-detail { gap: 2px; padding: 0; line-height: 18px; overflow-wrap: anywhere; }
 .cl-history .cl-detail dt { font-size: 12px; }
