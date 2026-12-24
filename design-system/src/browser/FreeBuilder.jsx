@@ -120,7 +120,7 @@ export function FreeBuilder({ record, onSave, ...frame }) {
                   onPointerUp={onPieceUp}
                   onPointerCancel={() => setDrag(null)}
                 >
-                  <TextLayer key={o.shown.node} texts={o.texts} selected={o.key === selected} onChange={(texts) => edit(o.key, { texts })}>
+                  <TextLayer key={o.shown.name} texts={o.texts} selected={o.key === selected} onChange={(texts) => edit(o.key, { texts })}>
                     <Live item={o.item} variant={o.shown} />
                   </TextLayer>
                   <DeleteButton name={label(o.item)} onDelete={() => drop(o.key)} />

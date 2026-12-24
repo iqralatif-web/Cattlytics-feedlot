@@ -119,13 +119,13 @@ export function DetailPage({ item }) {
         </div>
         <div className={/^Forms\/Dropdown(\/(Multi-select|Filter))?$/.test(item.name) ? 'stage roomy' : 'stage'} id="stage" ref={stage} tabIndex={0} role="region" aria-label="Preview">
           <div>
-            <Live key={variant.node} item={item} variant={variant} scale={scale} />
+            <Live key={variant.name} item={item} variant={variant} scale={scale} />
           </div>
           {item.category === 'Icons' && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'), item.id)} />}
         </div>
       </div>
       {!item.ref && (
-        <div className="code" key={variant.node}>
+        <div className="code" key={variant.name}>
           <code id="snip">{promptFor(item, variant, source)}</code>
           <CopyButton item={item} what="prompt" text={promptFor(item, variant, source)} />
         </div>
@@ -137,7 +137,7 @@ export function DetailPage({ item }) {
           <div className="vs">
             {variants.map((v, i) => (
               <button
-                key={v.node}
+                key={v.name}
                 className="v"
                 aria-pressed={i === picked}
                 onClick={() => {

@@ -159,7 +159,7 @@ export const DEMOS = {
   'Data Display/Calendar/Event': demo('DataDisplay/Calendar', 'CalendarEvent', (v) => <C.CalendarEvent type={v.Type} label="Event name" />),
   'Data Display/Calendar/Day': demo('DataDisplay/Calendar', 'CalendarDay', (v) => <C.CalendarDay day="12" today={v.Today === 'Yes'} events={['Green', 'Orange', 'Blue', 'Blue', 'Blue'].map((type) => ({ type, label: 'Event name' }))} />),
   'Data Display/Chat/Bubble': demo('DataDisplay/Chat', 'ChatBubble', () => <C.ChatBubble>Message text</C.ChatBubble>),
-  'Data Display/Chat/AI Chatbot': demo('DataDisplay/AiChatbot', 'AiChatbot', () => <SampleChatbot defaultOpen defaultQuestion="Which animals are pregnant?" />),
+  'Data Display/Chat/AI Chatbot': demo('DataDisplay/AiChatbot', 'AiChatbot', (v) => v.State === 'Closed' ? <C.ChatbotButton /> : <SampleChatbot defaultOpen defaultQuestion="Which animals are pregnant?" />),
   'Data Display/Chat/Input': demo('DataDisplay/Chat', 'ChatInput', () => <C.ChatInput />),
 
   'Feedback/Modal/Add Ranch': demo('Feedback/AddRanch', 'AddRanch', () => <C.AddRanch organizations={ORGANIZATIONS} defaultOrganization={ORGANIZATIONS[1]} />),

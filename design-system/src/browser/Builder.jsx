@@ -227,7 +227,7 @@ function LayoutBuilder({ record, onSave, onBrowse, ...frame }) {
                               }}
                               onDragEnd={() => setTarget(null)}
                             >
-                              <TextLayer key={shown.node} texts={o.texts} selected={o.key === picked} onChange={(texts) => change(withItems(rows, c.key, (items) => items.map((i) => (i === o ? { ...o, texts } : i))))}>
+                              <TextLayer key={shown.name} texts={o.texts} selected={o.key === picked} onChange={(texts) => change(withItems(rows, c.key, (items) => items.map((i) => (i === o ? { ...o, texts } : i))))}>
                                 {(item.render || demoFor(item).render)(parseVariant(shown.name))}
                               </TextLayer>
                             </div>

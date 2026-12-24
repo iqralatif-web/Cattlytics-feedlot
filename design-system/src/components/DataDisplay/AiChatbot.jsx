@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Chatbot, Close, Microphone } from '../Icons';
+import { Close, Microphone } from '../Icons';
 import { cx } from '../shared.jsx';
 import { csvOf } from './csv.js';
 
@@ -11,6 +11,27 @@ const draw = (children, viewBox = 24) => ({ size }) => (
 const Paperclip = draw(<path strokeWidth="1.3" d="m13.5 7.5-6 6a4 4 0 0 1-5.66-5.66l6.5-6.5a2.5 2.5 0 0 1 3.54 3.54l-6.5 6.5a1 1 0 0 1-1.42-1.42l6-6" />, 16);
 const ArrowUp = draw(<path strokeWidth="1.4" d="M6 10V2M2.5 5.5 6 2l3.5 3.5" />, 12);
 const Download = draw(<path strokeWidth="1.4" d="M7 1v8M4 6l3 3 3-3M2 11h10" />, 14);
+
+// Redrawn in Cattlytics green from the picture of the icon that was asked for.
+const Robot = ({ size }) => (
+  <svg width={size} height={size} viewBox="127 127 358 358" aria-hidden="true">
+    <circle cx="306" cy="306" r="179" fill="var(--cl-primary-600)" />
+    <g fill="var(--cl-primary-100)"><path d="M302 190h8v32h-8z" /><rect x="185" y="276" width="40" height="56" rx="18" /><path d="M279 227a79 79 0 0 0 0 158Z" /></g>
+    <g fill="#fff">
+      <circle cx="306" cy="184" r="13" />
+      <rect x="387" y="276" width="40" height="56" rx="18" />
+      <path d="M277 228q29-21 58 0Z" />
+      <path d="M279 227h55a79 79 0 0 1 79 79c0 40-28 66-68 81-20 7-45 16-66 22v-24a69 79 0 0 1 0-158Z" />
+    </g>
+    <rect x="224" y="264" width="164" height="85" rx="42.5" fill="var(--cl-primary-600)" />
+    <g fill="#fff"><circle cx="268" cy="306" r="11.5" /><circle cx="344" cy="306" r="11.5" /></g>
+  </svg>
+);
+
+// The chatbot when it is closed: its icon, in the corner of a screen.
+export function ChatbotButton({ label = 'Ask Cattlytics', ...props }) {
+  return <button type="button" className="cl-ai-launcher" aria-label={label} {...props}><Robot size={48} /></button>;
+}
 
 const TICK = 18;
 // The table follows the text above it by this many ticks.
@@ -112,7 +133,7 @@ export function AiChatbot({
     >
       <section className="cl-ai-panel" aria-label={title} inert={!open || !chatting}>
         <header>
-          <Chatbot size={28} />
+          <Robot size={28} />
           <h2>{title}</h2>
           <span role="status">{typing && 'Typing...'}</span>
           <button type="button" aria-label="Close chat" onClick={close}><Close size={16} /></button>
@@ -129,7 +150,7 @@ export function AiChatbot({
             follow.current = scrollHeight - scrollTop - clientHeight < 24;
           }}
         >
-          <Chatbot size={24} />
+          <Robot size={24} />
           {answer ? (
             <div>
               {answer.intro && <p>{answer.intro}</p>}
@@ -156,9 +177,7 @@ export function AiChatbot({
           <button type="button" aria-label="Attach a file" onClick={onAttach}><Paperclip size={13} /></button>
           <button className="cl-ai-send" aria-label="Send" disabled={!question.trim() || typing}><ArrowUp size={12} /></button>
         </form>
-        <button type="button" className="cl-ai-launcher" ref={launcher} aria-expanded={open} aria-label={title} onClick={() => toggle(!open)}>
-          <Chatbot size={48} />
-        </button>
+        <ChatbotButton ref={launcher} aria-expanded={open} label={title} onClick={() => toggle(!open)} />
       </div>
     </div>
   );

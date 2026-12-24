@@ -89,7 +89,7 @@ export function Preview({ item, variants, width = 300, height = 190, least = 0.5
   }
   return (
     <div className={'pv' + edges} ref={box} inert>
-      {seen && variants.slice(0, shown).map((v) => <Live key={v.node} item={item} variant={v} scale={scale} />)}
+      {seen && variants.slice(0, shown).map((v) => <Live key={v.name} item={item} variant={v} scale={scale} />)}
     </div>
   );
 }
