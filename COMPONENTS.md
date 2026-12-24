@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 108 web components, 66 mobile components and 145 icons.
+- **Contents:** 112 web components, 66 mobile components and 145 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
-- **Frontend status:** 108 web components and 145 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
+- **Frontend status:** 112 web components and 145 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
 - **Last checked against Figma:** 24 December 2026.
 
 ## How to use this file
@@ -64,7 +64,9 @@ Use the web table unless the request is for a mobile screen or the phone app. If
 | status, status pill | `Data Display/Status Badge` |
 | tag, label | `Data Display/Tag` |
 | dashboard widget | `Data Display/Widget/Default` |
-| history, activity log, timeline | `Data Display/History Accordion` |
+| history, activity log, timeline | `Data Display/Activity Timeline` |
+| activity details, side panel | `Data Display/Activity Timeline/Details Panel` |
+| history by month, accordion | `Data Display/History Accordion` |
 | stat, KPI, count | `Data Display/KPI Card/Default` |
 | animal card, cattle card | `Data Display/Cattle Card` |
 | pasture, pen, building card | `Data Display/Location Card` |
@@ -195,6 +197,10 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Data Display/Import Status Card` | `ImportStatusCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
 | `Data Display/Set-up Step Card` | `SetupStepCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
 | `Data Display/Progress Bar` | `ProgressBar` | `design-system/src/components/DataDisplay/ProgressBar.jsx` | Implemented |
+| `Data Display/Activity Timeline` | `ActivityTimeline` | `design-system/src/components/DataDisplay/ActivityTimeline.jsx` | Implemented |
+| `Data Display/Activity Timeline/Item` | `ActivityTimelineItem` | `design-system/src/components/DataDisplay/ActivityTimeline.jsx` | Implemented |
+| `Data Display/Activity Timeline/Menu` | `ActivityTimeline` | `design-system/src/components/DataDisplay/ActivityTimeline.jsx` | Implemented |
+| `Data Display/Activity Timeline/Details Panel` | `ActivityDetails` | `design-system/src/components/DataDisplay/ActivityDetails.jsx` | Implemented |
 | `Data Display/History Accordion` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
 | `Data Display/History Row` | `HistoryRow` | `design-system/src/components/DataDisplay/HistoryRow.jsx` | Implemented |
 | `Data Display/Timeline Item` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
@@ -1448,6 +1454,70 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Capacity` (text), default `100 capacity`
 - **States:** default only
 - **Dependencies:** none
+
+#### Data Display/Activity Timeline
+
+**Purpose and usage:** Activities on the History page, newest first.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49085:5476](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5476)
+- **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Note:** the History template shows the details in `Data Display/Activity Timeline/Details Panel`.
+- **Dependencies:** `Data Display/Activity Timeline/Item`, `Icons/Weight Measurement`, `Icons/Transfer`, `Icons/Scales`, `Icons/Home`, `Icons/Notification Option`
+
+#### Data Display/Activity Timeline/Item
+
+**Purpose and usage:** One activity on the timeline. The four circle colors take turns down the list and do not show the category. Swap the icon for the activity.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49085:4950](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-4950)
+- **React:** `ActivityTimelineItem` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
+- **Variants:** `Color` = Primary, Black, Tertiary, Secondary; `State` = Default, Hover
+- **Properties:**
+  - `Date` (text), default `Wed, 23 Dec, 2026 | 16:10`
+  - `Activity` (text), default `Weight Measurement`
+  - `Name` (text), default `Alex Johnson`
+  - `Animals` (text), default `on 90 animals`
+  - `Farm` (text), default `Texas Farm`
+  - `Icon` (icon or component swap), default `Icons/Weight Measurement`
+  - `Show line` (true/false), default `true`
+- **States:** Default, Hover (`State`)
+- **Note:** in React, put it in a list with the class `cl-timeline`. `ActivityTimeline` does that for a list of activities, and sets the circle colors by position. `selected` marks the activity whose details are open.
+- **Dependencies:** `Icons/Weight Measurement`, `Icons/Home`, `Icons/Notification Option`
+
+#### Data Display/Activity Timeline/Menu
+
+**Purpose and usage:** Opens from the round button on an activity.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49085:5491](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5491)
+- **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Note:** in React, `ActivityTimeline` opens this menu when `onHistory` or `onEdit` is passed. There is no separate component to import.
+- **Dependencies:** `Forms/Dropdown/Menu Item`, `Icons/History`, `Icons/Edit Line`
+
+#### Data Display/Activity Timeline/Details Panel
+
+**Purpose and usage:** Side panel that opens from View details on an activity.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49091:4856](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49091-4856)
+- **React:** `ActivityDetails` in `design-system/src/components/DataDisplay/ActivityDetails.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `New Treatment`
+- **States:** default only
+- **Note:** in React, put it in `Backdrop` to show it over a page. It is built on `FilterDrawer`, without the buttons.
+- **Dependencies:** `Data Display/Chip`, `Data Display/Detail Item/Default`, `Icons/Close`, `Icons/Tag Filled`
 
 #### Data Display/History Accordion
 

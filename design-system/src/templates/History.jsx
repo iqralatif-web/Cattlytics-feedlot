@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Backdrop, EmptyState, FilterButton, FilterDrawer, FilterDropdown, HistoryAccordion, Icons as I, InputDate, InputSearch, UtilityButton } from '../components';
+import { ActivityDetails, ActivityTimeline, Backdrop, EmptyState, FilterButton, FilterDrawer, FilterDropdown, Icons as I, InputDate, InputSearch, UtilityButton } from '../components';
 import { TYPE_ICONS } from './data.js';
 import { filterHistory, NO_HISTORY_FILTERS } from './filterHistory.js';
 import { ACTIVITIES, HISTORY, USERS } from './history.js';
@@ -22,8 +22,9 @@ function DateFilter({ dates, onClose, onApply }) {
 export function History() {
   const [filters, setFilters] = useState(NO_HISTORY_FILTERS);
   const [filtering, setFiltering] = useState(false);
+  const [viewed, setViewed] = useState(null);
   const set = (key) => (value) => setFilters({ ...filters, [key]: value });
-  const months = filterHistory(HISTORY, filters);
+  const found = filterHistory(HISTORY, filters).flatMap((m) => m.activities);
   return (
     <>
       <div className="tpl-panel">
@@ -35,9 +36,10 @@ export function History() {
           <span />
           <FilterButton state={filters.dates.some(Boolean) ? 'Applied' : 'Default'} onClick={() => setFiltering(true)} />
         </div>
-        {!months.length && <div className="tpl-empty"><EmptyState title="No activities found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={() => setFilters(NO_HISTORY_FILTERS)}>Clear search and filters</UtilityButton></div>}
+        {!found.length && <div className="tpl-empty"><EmptyState title="No activities found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={() => setFilters(NO_HISTORY_FILTERS)}>Clear search and filters</UtilityButton></div>}
+        {found.length > 0 && <div className="tpl-timeline"><ActivityTimeline activities={found} selected={viewed?.id} onView={setViewed} onHistory={nothing} onEdit={nothing} /></div>}
       </div>
-      {months.map((m) => <HistoryAccordion key={m.title} title={m.title} activities={m.activities} defaultExpanded={m.title === HISTORY[0].title} defaultOpen={HISTORY[0].activities[0].id} onHistory={nothing} onEdit={nothing} />)}
+      {viewed && <Backdrop label={viewed.title} onClose={() => setViewed(null)}><ActivityDetails activity={viewed} onClose={() => setViewed(null)} /></Backdrop>}
       {filtering && <DateFilter dates={filters.dates} onClose={() => setFiltering(false)} onApply={(dates) => { set('dates')(dates); setFiltering(false); }} />}
     </>
   );

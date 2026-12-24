@@ -54,6 +54,17 @@ function Reopen({ children }) {
   return <div style={{ visibility: open ? undefined : 'hidden' }} key={open}>{children(close)}</div>;
 }
 
+function Timeline() {
+  const [viewed, setViewed] = useState(null);
+  const close = () => setViewed(null);
+  return (
+    <>
+      <C.ActivityTimeline activities={HISTORY[0].activities.slice(0, 3)} selected={viewed?.id} onView={setViewed} onHistory={() => {}} onEdit={() => {}} />
+      {viewed && <C.Backdrop label={viewed.title} onClose={close}><C.ActivityDetails activity={viewed} onClose={close} /></C.Backdrop>}
+    </>
+  );
+}
+
 function Uncontrolled({ of: Component, on, children, ...props }) {
   const [state, setState] = useState(on);
   return <Component {...props} {...children(state, () => setState(!state))} />;
@@ -140,6 +151,9 @@ export const DEMOS = {
   'Data Display/Import Status Card': demo('DataDisplay/Cards', 'ImportStatusCard', (v) => <Uncontrolled of={C.ImportStatusCard} on={v.Selected === 'Yes'} status={v.Status} count="24" title={CARD_TITLES[v.Status]} description="Short explanation of this group.">{(selected, onClick) => ({ selected, onClick })}</Uncontrolled>),
   'Data Display/KPI Card/Default': demo('DataDisplay/Cards', 'KpiCard', () => <C.KpiCard value="477" label="Total Animals" />),
   'Data Display/Set-up Step Card': demo('DataDisplay/Cards', 'SetupStepCard', (v) => <C.SetupStepCard {...step} status={v.Status} />),
+  'Data Display/Activity Timeline': demo('DataDisplay/ActivityTimeline', 'ActivityTimeline', () => <Timeline />),
+  'Data Display/Activity Timeline/Item': demo('DataDisplay/ActivityTimeline', 'ActivityTimelineItem', (v) => <ol className="cl-timeline"><C.ActivityTimelineItem activity={HISTORY[0].activities[1]} color={v.Color} selected={v.State === 'Hover'} onView={() => {}} onHistory={() => {}} onEdit={() => {}} /></ol>),
+  'Data Display/Activity Timeline/Details Panel': demo('DataDisplay/ActivityDetails', 'ActivityDetails', () => <Reopen>{(close) => <C.ActivityDetails activity={HISTORY[0].activities[1]} onClose={close} />}</Reopen>),
   'Data Display/History Row': demo('DataDisplay/HistoryRow', 'HistoryRow', (v) => <C.HistoryRow {...HISTORY[0].activities[0]} defaultExpanded={v.Expanded === 'Yes'} onHistory={() => {}} onEdit={() => {}} />),
   'Data Display/History Accordion': demo('DataDisplay/HistoryAccordion', 'HistoryAccordion', (v) => <C.HistoryAccordion title={HISTORY[0].title} activities={HISTORY[0].activities.slice(0, 4)} defaultExpanded={v.Open !== 'None'} defaultOpen={v.Open === 'Activity' ? HISTORY[0].activities[1].id : undefined} onHistory={() => {}} onEdit={() => {}} />),
   'Data Display/Widget/Default': demo('DataDisplay/Widget', 'Widget', () => <C.Widget title="Widget title" help="Help">{[1, 2].map((i) => <div key={i}>{pastureAlert('Warning', '04 Grazing Days left')}</div>)}</C.Widget>),
