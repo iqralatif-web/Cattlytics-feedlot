@@ -56,25 +56,25 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl-toolbar > .cl-view-switch { width: 72px; }
 .tpl-toolbar > .cl-view-switch svg { width: 18px; height: 18px; }
 .tpl-toolbar > .tpl-columns { position: relative; width: auto; }
-.tpl-columns > div { position: absolute; z-index: 10; top: 34px; right: 0; width: max-content; display: grid; gap: 12px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); white-space: nowrap; }
+.tpl-columns > div { position: absolute; z-index: 10; top: 36px; right: 0; width: max-content; display: grid; gap: 12px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); white-space: nowrap; }
 /* One height for every control in this row, and one corner and border for all but the pill buttons. */
-.tpl-toolbar :is(.cl-search, .cl-view-switch, .cl-filter-button) { height: 30px; border: 1px solid var(--cl-black-300); border-radius: 8px; }
+.tpl-toolbar :is(.cl-search, .cl-view-switch, .cl-filter-button) { height: 32px; border: 1px solid var(--cl-black-300); border-radius: 8px; }
 .tpl-toolbar .cl-search { padding: 0 12px; background: #fff; box-shadow: none; }
 .tpl-toolbar .cl-search input { font-size: 13px; }
 .tpl-toolbar :is(.cl-search input::placeholder, .is-placeholder) { color: var(--cl-black-600); }
-.tpl-toolbar .cl-filter > button { height: 30px; }
-.tpl-toolbar .cl-button { height: 30px; gap: 6px; padding: 0 12px 0 10px; font-size: 13px; }
+.tpl-toolbar .cl-filter > button { height: 32px; }
+.tpl-toolbar .cl-button { height: 32px; gap: 6px; padding: 0 12px 0 10px; font-size: 13px; }
 .tpl-toolbar .cl-button:enabled { border-color: var(--cl-black-900); }
 .tpl-toolbar .cl-button:hover:not(:active) { background: var(--cl-black-100); }
 .tpl-toolbar .cl-button svg { width: 18px; height: 18px; }
-.tpl-toolbar .cl-filter-button { width: 30px; }
+.tpl-toolbar .cl-filter-button { width: 32px; }
 .tpl-toolbar .cl-filter-button:not(:hover) { background: #fff; }
 .tpl-toolbar .cl-filter-button svg { width: 18px; height: 18px; }
 .tpl-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .tpl-pages p { margin: 0; color: var(--cl-black-600); font-size: 14px; line-height: 20px; }
 .tpl-pages .cl-pagination { gap: 4px; }
-.tpl-pages .cl-page { width: 28px; height: 28px; font-size: 13px; }
-.tpl-pages .cl-pagination > button:not(.cl-page) { height: 28px; gap: 4px; padding: 0 8px; font-size: 13px; }
+.tpl-pages .cl-page { width: 32px; height: 32px; font-size: 13px; }
+.tpl-pages .cl-pagination > button:not(.cl-page) { height: 32px; gap: 4px; padding: 0 8px; font-size: 13px; }
 .tpl-bulk { position: sticky; bottom: 0; z-index: 10; margin: auto -16px -16px; }
 .tpl-empty { display: grid; justify-items: center; gap: 16px; padding: 40px 16px; border-top: 1px solid var(--cl-black-200); }
 
@@ -92,13 +92,13 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl .cl-widget > header { height: 48px; padding: 0; }
 .tpl .cl-widget > div { gap: 8px; }
 .tpl .cl-item { gap: 8px; padding: 12px; }
-.tpl .cl-item.is-alert .cl-button { height: 30px; min-width: 0; padding: 0 8px; font-size: 13px; }
+.tpl .cl-item.is-alert .cl-button { height: 32px; min-width: 0; padding: 0 8px; font-size: 13px; }
 .tpl .cl-item.is-pasture > div:last-child { flex-wrap: wrap; }
 .tpl .cl-tracker { height: auto; gap: 6px; padding: 8px 12px; }
 .tpl .cl-chart { padding: 12px; }
 .tpl .cl-chart.is-bar, .tpl .cl-chart.is-line { gap: 8px; }
 .tpl .cl-bulk { min-height: 48px; padding: 0 16px; }
-.tpl .cl-bulk button { height: 30px; padding: 0 12px; gap: 6px; font-size: 13px; }
+.tpl .cl-bulk button { height: 32px; padding: 0 12px; gap: 6px; font-size: 13px; }
 .tpl .cl-bulk svg { width: 14px; height: 14px; }
 
 /* Manage Cattle keeps its seven cards on one line, and its toolbar on another, down to this content width. */
