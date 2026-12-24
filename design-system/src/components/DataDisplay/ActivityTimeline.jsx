@@ -4,10 +4,6 @@ import { TextLink } from '../Actions/TextLink.jsx';
 import { ActionMenu, MenuItem } from '../Forms/ProfileMenu.jsx';
 import { EditLine, History, Home, NotificationOption } from '../Icons';
 import { cx, drawIcon, useValue } from '../shared.jsx';
-import { Tag } from './Badges.jsx';
-
-// The color of an activity's circle and tag.
-const TONES = { Health: 'tertiary-600', Movement: 'primary-600', 'Sales & losses': 'secondary-900', Other: 'tertiary-900' };
 
 function More({ title, onHistory, onEdit }) {
   const [open, setOpen] = useState(false);
@@ -41,20 +37,15 @@ function More({ title, onHistory, onEdit }) {
 }
 
 function Entry({ activity, selected, onView, onHistory, onEdit, children }) {
-  const { icon, when, title, user, count, category, place } = activity;
+  const { icon, when, title, user, count, place } = activity;
   return (
-    <li className={cx(selected && 'is-selected')} style={{ '--tone': `var(--cl-${TONES[category] ?? 'black-700'})` }}>
+    <li className={cx(selected && 'is-selected')}>
       <i>{drawIcon(icon, 20)}</i>
       <div>
         <div>
           <time>{when}</time>
-          <h3>{title}</h3>
-          <p>
-            <span><b aria-hidden="true">{user.split(' ').map((word) => word[0]).join('').slice(0, 2)}</b>{user}</span>
-            <span>{count} {count === 1 ? 'animal' : 'animals'}</span>
-            <Tag type="Category">{category}</Tag>
-            {place && <span><Home size={14} />{place}</span>}
-          </p>
+          <h3><b>{user}</b> recorded <b>{title}</b> on {count} {count === 1 ? 'animal' : 'animals'}</h3>
+          {place && <p><Home size={14} />{place}</p>}
         </div>
         {onView && <TextLink aria-label={`View details of ${title}, ${when}`} onClick={() => onView(activity)}>View details</TextLink>}
         {(onHistory || onEdit) && <More title={title} onHistory={onHistory && (() => onHistory(activity))} onEdit={onEdit && (() => onEdit(activity))} />}
@@ -64,7 +55,7 @@ function Entry({ activity, selected, onView, onHistory, onEdit, children }) {
   );
 }
 
-// An activity is { id, icon, when, title, user, count, category, place, similar }. `similar` holds activities
+// An activity is { id, icon, when, title, user, count, place, similar }. `similar` holds activities
 // of the same kind, which stay behind a button. `selected` is the id of the activity whose details are open.
 export function ActivityTimeline({ activities, selected, shown, defaultShown = [], onShownChange, ...actions }) {
   const [open, setOpen] = useValue(shown, defaultShown, onShownChange);

@@ -20,12 +20,12 @@ function DateFilter({ dates, onClose, onApply }) {
   );
 }
 
-function ActivityDetails({ activity: { title, tags, more, details, log }, onClose }) {
+function ActivityDetails({ activity: { title, category, tags, more, details, log }, onClose }) {
   return (
     <Backdrop label={title} onClose={onClose}>
       <FilterDrawer title={title} onClose={onClose}>
         <EarTags tags={tags} more={more} />
-        <HistoryDetails items={details} />
+        <HistoryDetails items={[{ label: 'Category', value: category }, ...details]} />
         <HistoryDetails items={log} />
       </FilterDrawer>
     </Backdrop>

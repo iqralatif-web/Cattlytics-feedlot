@@ -166,20 +166,18 @@ i.cl-avatar { font-style: normal; }
 .cl-drawer .cl-history-details + .cl-history-details { margin-top: -14px; padding-top: 10px; border-top: 1px solid var(--cl-black-200); }
 .cl-drawer .cl-ear-tags { flex-wrap: wrap; }
 
-/* --tone is the color of the activity's category. */
 .cl-timeline { width: 100%; container-type: inline-size; margin: 0; padding: 0; list-style: none; }
 .cl-timeline > li { position: relative; padding: 0 0 4px 48px; }
-.cl-timeline > li > i { position: absolute; top: 10px; left: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--tone); color: #fff; }
+.cl-timeline > li > i { position: absolute; top: 10px; left: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cl-primary-50); color: var(--cl-primary-700); }
 .cl-timeline > li:not(:last-child)::before { content: ''; position: absolute; top: 52px; bottom: -4px; left: 17px; width: 2px; border-radius: 2px; background: var(--cl-black-200); }
 .cl-timeline > li > div { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; }
 .cl-timeline > li > div:hover, .cl-timeline > .is-selected > div { background: var(--cl-black-50); }
 .cl-timeline > li > div > div:first-child { flex: 1; min-width: 0; }
 .cl-timeline time { display: block; color: var(--cl-black-600); font-size: 12px; line-height: 16px; }
-.cl-timeline h3 { margin: 2px 0 6px; color: var(--cl-black-900); font-size: 15px; line-height: 20px; font-weight: 500; }
-.cl-timeline p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--cl-black-600); font-size: 12px; line-height: 20px; }
-.cl-timeline p > span:not(.cl-tag) { display: inline-flex; align-items: center; gap: 6px; }
-.cl-timeline p b { width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--cl-primary-600); color: #fff; font-size: 9px; font-weight: 500; text-align: center; }
-.cl-timeline .cl-tag { background: color-mix(in srgb, var(--tone) 12%, #fff); }
+.cl-timeline h3 { margin: 2px 0 4px; color: var(--cl-black-800); font-size: 15px; line-height: 20px; font-weight: 400; }
+.cl-timeline h3 b { color: var(--cl-black-900); font-weight: 500; }
+.cl-timeline h3 b + b { color: var(--cl-primary-600); }
+.cl-timeline p { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--cl-black-600); font-size: 12px; line-height: 20px; }
 .cl-timeline .cl-link { font-size: 13px; line-height: 20px; }
 /* A click anywhere on the row opens the details. The menu lies above it. */
 .cl-timeline .cl-link::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
