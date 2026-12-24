@@ -1,6 +1,6 @@
 .cl-sidebar { width: 176px; display: flex; flex-direction: column; gap: 4px; background: #fff; box-shadow: 2px 0 4px rgb(0 0 0 / .15); overflow: clip; overflow-clip-margin: 8px; }
 .cl-sidebar.is-collapsed { width: 56px; padding-bottom: 8px; }
-.cl-side-logo { position: sticky; top: 0; z-index: 1; height: 72px; flex: none; display: flex; align-items: center; padding-left: 20px; background: #fff; box-shadow: 0 1px 0 var(--cl-black-200); }
+.cl-side-logo { position: sticky; top: 0; z-index: 1; height: 72px; flex: none; display: flex; align-items: center; padding-left: 20px; background: #fff; }
 .is-collapsed > .cl-side-logo { justify-content: center; padding: 0; }
 .cl-side-item { width: 100%; height: 44px; flex: none; display: flex; align-items: center; gap: 16px; padding: 8px 12px 8px 20px; background: #fff; color: var(--cl-black-600); font-size: 14px; line-height: 22px; }
 .cl-side-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
