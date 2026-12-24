@@ -173,7 +173,7 @@ export function AiChatbot({
           <button className="cl-ai-send" aria-label="Send" disabled={!question.trim() || typing}><ArrowUp size={12} /></button>
         </form>
         <button type="button" className="cl-ai-launcher" ref={launcher} aria-expanded={open} aria-label={title} onClick={() => toggle(!open)}>
-          <Robot size={56} />
+          <Robot size={48} />
         </button>
       </div>
     </div>
