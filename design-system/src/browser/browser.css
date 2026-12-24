@@ -260,6 +260,7 @@ iframe.shared{display:block;width:100%;border:0}
 .template>.shared{flex:1;height:auto;min-height:0}
 /* Only the list of the Manage Cattle screen; its copy has the header and the cards as widgets of their own. */
 .cattle-list :is(.tpl-bulk,.tpl-pages){position:static}.cattle-list .tpl-bulk{margin:0 -16px -16px}.cattle-list{display:flex;flex-direction:column;gap:8px}.cattle-list>.tpl-kpis{display:none}
+.history-list{display:flex;flex-direction:column;gap:8px}
 /* As high as the link field, and as wide as its longest word, so it stays put when it says Copied. */
 .cl-modal .share-link .cl-button{width:auto;min-width:80px;padding:0 16px;font-size:14px}
 .share-link>button:last-child:not(.cl-button){justify-self:start;font-size:13px;color:var(--mute);text-decoration:underline}

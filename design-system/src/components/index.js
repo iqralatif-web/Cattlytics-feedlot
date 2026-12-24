@@ -55,6 +55,7 @@ export * from './DataDisplay/AiChatbot.jsx';
 export * from './DataDisplay/Chat.jsx';
 export * from './DataDisplay/DetailItem.jsx';
 export * from './DataDisplay/DonutChart.jsx';
+export * from './DataDisplay/HistoryAccordion.jsx';
 export * from './DataDisplay/HistoryRow.jsx';
 export * from './DataDisplay/LatestActivityCard.jsx';
 export * from './DataDisplay/LineChart.jsx';

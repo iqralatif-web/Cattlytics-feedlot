@@ -5,6 +5,7 @@ export const TEMPLATES = [
   { id: 't-dashboard', name: 'Dashboard', page: 'Dashboard' },
   { id: 't-cattle', name: 'Manage Cattle', page: 'Cattle' },
   { id: 't-analytics', name: 'Analytics', page: 'Analytics' },
+  { id: 't-history', name: 'History', page: 'History' },
 ];
 
 // Ends the address of an own template that is open for editing.

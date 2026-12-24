@@ -86,5 +86,6 @@ const RANCH = 'Texas Farm';
 export const TOPS = {
   Dashboard: { title: RANCH, description: "Welcome back. Here's what's happening on your ranch today.", actions: [{ label: 'Dashboard Settings', icon: Settings }, { label: 'Request a Widget', icon: Plus }] },
   'Manage Cattle': { title: 'Manage Cattle', description: 'View details by clicking Ear Tag. Add animals or use Bulk Import.', actions: [{ label: 'Add Animal', icon: Plus }, { label: 'Add Whole Herd', icon: Download }] },
+  History: { title: 'History', description: 'Open a month to see its activities, then an activity to see its details.', actions: [] },
   Analytics: { title: 'Feedlot Analytics', description: `Feed, growth and pen use across ${RANCH}.`, actions: [{ label: 'Export Report', icon: Download }] },
 };

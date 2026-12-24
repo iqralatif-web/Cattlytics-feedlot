@@ -3,10 +3,11 @@ import { Header, NotificationPanel, ProfileMenu, Sidebar, Toast } from '../compo
 import { Analytics } from './Analytics.jsx';
 import { Dashboard } from './Dashboard.jsx';
 import { CATTLE, NOTICES, TOPS } from './data.js';
+import { History } from './History.jsx';
 import { ManageCattle } from './ManageCattle.jsx';
 import { SampleChatbot } from './SampleChatbot.jsx';
 
-const PAGES = { Dashboard, Cattle: ManageCattle, Analytics };
+const PAGES = { Dashboard, Cattle: ManageCattle, Analytics, History };
 const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() === window.location.hash.slice(1)) || 'Dashboard';
 
 export function App() {
@@ -41,7 +42,7 @@ export function App() {
     const fit = () => setSidebar(wide.matches ? 'Expanded' : 'Collapsed');
     // The design system page leaves full screen on Escape, unless Escape closes something here first.
     const escape = (e) => {
-      if (e.key === 'Escape' && window.parent !== window && !document.querySelector('dialog[open], [role=dialog], [aria-expanded=true]:not(.cl-side-collapse, .cl-history *)')) window.parent.postMessage({ escape: true }, '*');
+      if (e.key === 'Escape' && window.parent !== window && !document.querySelector('dialog[open], [role=dialog], [aria-expanded=true]:not(.cl-side-collapse, :is(.cl-history, .cl-history-month) *)')) window.parent.postMessage({ escape: true }, '*');
     };
     wide.addEventListener('change', fit);
     window.addEventListener('keydown', escape, true);

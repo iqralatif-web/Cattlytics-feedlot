@@ -115,14 +115,46 @@ i.cl-avatar { font-style: normal; }
 .cl-inventory > div:nth-child(2) > span { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 50px; background: #eff4fa; color: var(--cl-black-900); font-size: 12px; line-height: 16px; white-space: nowrap; }
 .cl-inventory > div:nth-child(2) > span > span { display: flex; align-items: center; gap: 8px; color: var(--cl-black-600); }
 .cl-inventory > div:nth-child(2) > span > span::before { content: ''; width: 1px; height: 10px; background: #515558; }
-.cl-history { width: 100%; display: grid; gap: 16px; padding: 16px; background: #f6f9fc; border: 1px solid var(--cl-black-200); border-radius: 8px; }
-.cl-history > button { width: 100%; display: flex; align-items: center; gap: 16px; color: var(--cl-black-800); }
-.cl-history i { width: 44px; height: 44px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50px; background: #fff; color: var(--cl-black-600); font-size: 11px; line-height: 13px; font-style: normal; }
-.cl-history i b { color: var(--cl-black-800); font-size: 14px; line-height: 16px; font-weight: 500; }
-.cl-history > button > span { flex: 1; color: var(--cl-black-600); font-size: 13px; line-height: 20px; }
-.cl-history > button > span b { display: block; color: var(--cl-black-800); font-size: 16px; line-height: 24px; font-weight: 400; }
-.cl-history > div { display: flex; border-radius: 8px; background: #fff; }
-.cl-history .cl-detail { flex: 1; }
+.cl-history { width: 100%; container-type: inline-size; background: #f6f9fc; border: 1px solid var(--cl-black-200); border-radius: 8px; }
+.cl-history > div:first-child { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: var(--cl-black-800); }
+.cl-history > div > button:first-child { flex: 1; display: flex; align-items: center; gap: 12px; }
+/* The whole row opens the entry. Its other buttons lie above this. */
+.cl-history > div > button:first-child::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.cl-history .cl-icon-button { position: relative; width: 32px; height: 32px; color: var(--cl-black-800); }
+.cl-history .cl-icon-button:hover { background: #fff; }
+.cl-history i { width: 40px; height: 40px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50px; background: #fff; color: var(--cl-black-600); font-size: 11px; line-height: 13px; font-style: normal; }
+.cl-history i b { color: var(--cl-black-800); font-size: 13px; line-height: 15px; font-weight: 500; }
+.cl-history button > span { flex: 1; color: var(--cl-black-600); font-size: 12px; line-height: 18px; }
+.cl-history button > span b { display: block; color: var(--cl-black-800); font-size: 14px; line-height: 20px; font-weight: 500; }
+.cl-history > div + div { margin: 0 8px 8px; padding: 0 12px; border-radius: 8px; background: #fff; }
+.cl-history > div + div > * { padding: 10px 0; }
+.cl-history > div + div > * + * { border-top: 1px solid var(--cl-black-200); }
+.cl-history-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px; }
+.cl-history-details > .is-long { grid-column: span 3; }
+.cl-history .cl-detail { gap: 2px; padding: 0; line-height: 18px; overflow-wrap: anywhere; }
+.cl-history .cl-detail dt { font-size: 12px; }
+.cl-history .cl-detail dd { font-size: 13px; }
+@container (max-width: 559px) {
+  .cl-history-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cl-history-details > .is-long { grid-column: 1 / -1; }
+  /* The text needs the room, so the buttons wait until the entry is open. The date stays level with its dot. */
+  .cl-history button[aria-expanded='false'] ~ .cl-icon-button { display: none; }
+  .cl-history > div > button:first-child { align-items: flex-start; }
+  .cl-history > div + div > .cl-ear-tags { flex-wrap: wrap; }
+}
+
+.cl-history-month { width: 100%; background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; }
+.cl-history-month > h3 > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; border-radius: 8px; color: var(--cl-black-900); font-size: 15px; line-height: 20px; font-weight: 500; }
+.cl-history-month small { display: block; color: var(--cl-black-600); font-size: 12px; line-height: 16px; font-weight: 400; }
+.cl-history-month > h3 i { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50px; }
+.cl-history-month > h3 > button:hover i { background: var(--cl-black-100); }
+.cl-history-month.is-open > h3 i { background: var(--cl-primary-600); color: #fff; }
+.cl-history-month > ol { display: grid; gap: 8px; margin: 0; padding: 4px 16px 16px; list-style: none; }
+/* The timeline. A dot is level with its row's date, 29px down, and the line runs to just above the next one. */
+.cl-history-month li { position: relative; padding-left: 28px; }
+.cl-history-month li::before { content: ''; position: absolute; top: 24px; left: 3px; width: 10px; height: 10px; border: 2px solid var(--cl-primary-600); border-radius: 50%; background: #fff; }
+.cl-history-month li.is-open::before { top: 21px; left: 0; width: 16px; height: 16px; background: var(--cl-primary-600); background-clip: content-box; padding: 2px; }
+.cl-history-month li:not(:last-child)::after { content: ''; position: absolute; top: 41px; bottom: -25px; left: 7px; width: 2px; border-radius: 2px; background: var(--cl-primary-300); }
 .cl-widget { width: 100%; height: 300px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; padding: 0 16px 0; background: #fff; border: 1px solid #eaebf2; border-radius: 12px; box-shadow: 0 -2px 20px rgb(0 0 0 / .04); }
 .cl-widget > header { height: 65px; flex: none; display: flex; align-items: center; gap: 8px; padding: 16px 0 15px; border-bottom: 1px solid #eaebf2; color: var(--cl-black-900); }
 .cl-widget h3 { font-size: 16px; line-height: 24px; font-weight: 500; }

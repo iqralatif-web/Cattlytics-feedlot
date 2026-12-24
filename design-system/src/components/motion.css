@@ -27,7 +27,7 @@
   .cl-drawer { animation: cl-slide .28s cubic-bezier(.2, .8, .2, 1); }
   .cl-backdrop { animation: cl-fade .2s ease-out; }
   .cl-bulk, .cl-toast, .cl-bubble, .cl-empty, .cl-locked { animation: cl-rise .28s ease-out; }
-  .cl-history > div, .cl-alert, .cl-field-note[role='alert'] { animation: cl-drop .2s ease-out; }
+  .cl-history > div + div, .cl-history-month > ol, .cl-alert, .cl-field-note[role='alert'] { animation: cl-drop .2s ease-out; }
   /* controls */
   .cl-check input:checked + svg, .cl-radio:checked::before, .cl-pill :is(svg, i) { animation: cl-tick .16s ease-out; }
   .cl-toggle, .cl-toggle::before, .cl-segmented::before, .cl-button, .cl-icon-button, .cl-filter-chip, .cl-side-item { transition: background-color .16s, border-color .16s, color .16s, transform .18s ease-out; }

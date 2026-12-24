@@ -1,6 +1,7 @@
 import { Header, Icons as I, KpiCard, LatestActivityCard, LocationCard, SegmentedControl, SummaryCard } from '../components';
 import { CATTLE, GROUPS, LOCATIONS, PENS, PERIODS, TOPS } from '../templates/data.js';
 import { filterCattle } from '../templates/filterCattle.js';
+import { History } from '../templates/History.jsx';
 import { ManageCattle } from '../templates/ManageCattle.jsx';
 import { BLANK_TOP, TOP } from './screen.js';
 import { ActivityAlerts, ActivityTracker, AnimalsToWatch, CattleByType, CowsReady, FeedUsage, Finances, KPIS, LATEST, PastureRotation, Rainfall, UpcomingTasks, useChartWidth, WeightChange, Workers } from '../templates/widgets.jsx';
@@ -65,6 +66,7 @@ const PARTS = [
     return <LocationCard name={name} area={area} animals={`${animals} animals`} value={animals} max={max} capacity={`${max} capacity`} />;
   }, { names: PENS.map((p) => p.name), line: true }),
   widget('Cattle List', 1218, 760, () => <div className="cattle-list"><ManageCattle cattle={CATTLE} setCattle={nothing} notify={nothing} /></div>),
+  widget('History List', 1218, 1200, () => <div className="history-list"><History /></div>),
 ];
 const FROM_LIBRARY = { 'Data Display/Table/Default': false, 'Data Display/Chart/Area': false, 'Data Display/Location Card': true, 'Data Display/Inventory Card/Default': true };
 const REPLACED = ['Data Display/Summary Card/Default', 'Data Display/KPI Card/Default', 'Data Display/Latest Activity Card/Default'];

@@ -44,4 +44,5 @@ export const COPIES = {
       cards('Pen', ['Prairie Pasture', 'Moorland Pasture', 'North Pen', 'South Pen']),
     ],
   }),
+  't-history': () => ({ menu: 'History', head: widget('Page Header', 'History'), rows: [row(widget('History List'))] }),
 };

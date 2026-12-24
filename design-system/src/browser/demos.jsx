@@ -3,6 +3,7 @@ import * as C from '../components';
 import * as I from '../components/Icons';
 import { BREEDS, VACCINES } from '../templates/data.js';
 import { TOPS } from '../templates/data.js';
+import { HISTORY } from '../templates/history.js';
 import { SampleChatbot } from '../templates/SampleChatbot.jsx';
 
 const EAR_TAGS = ['Ear-7546', 'Ear-1986', 'Ear-1765'];
@@ -139,7 +140,8 @@ export const DEMOS = {
   'Data Display/Import Status Card': demo('DataDisplay/Cards', 'ImportStatusCard', (v) => <Uncontrolled of={C.ImportStatusCard} on={v.Selected === 'Yes'} status={v.Status} count="24" title={CARD_TITLES[v.Status]} description="Short explanation of this group.">{(selected, onClick) => ({ selected, onClick })}</Uncontrolled>),
   'Data Display/KPI Card/Default': demo('DataDisplay/Cards', 'KpiCard', () => <C.KpiCard value="477" label="Total Animals" />),
   'Data Display/Set-up Step Card': demo('DataDisplay/Cards', 'SetupStepCard', (v) => <C.SetupStepCard {...step} status={v.Status} />),
-  'Data Display/History Row': demo('DataDisplay/HistoryRow', 'HistoryRow', (v) => <C.HistoryRow day="12" month="Aug" title="Entry title" meta="Entry meta" defaultExpanded={v.Expanded === 'Yes'} details={[{ label: 'Type', value: 'Cow' }, { label: 'Weight', value: '550 kgs' }]} />),
+  'Data Display/History Row': demo('DataDisplay/HistoryRow', 'HistoryRow', (v) => <C.HistoryRow {...HISTORY[0].activities[0]} defaultExpanded={v.Expanded === 'Yes'} onHistory={() => {}} onEdit={() => {}} />),
+  'Data Display/History Accordion': demo('DataDisplay/HistoryAccordion', 'HistoryAccordion', (v) => <C.HistoryAccordion title={HISTORY[0].title} activities={HISTORY[0].activities.slice(0, 4)} defaultExpanded={v.Open !== 'None'} defaultOpen={v.Open === 'Activity' ? HISTORY[0].activities[1].id : undefined} onHistory={() => {}} onEdit={() => {}} />),
   'Data Display/Widget/Default': demo('DataDisplay/Widget', 'Widget', () => <C.Widget title="Widget title" help="Help">{[1, 2].map((i) => <div key={i}>{pastureAlert('Warning', '04 Grazing Days left')}</div>)}</C.Widget>),
   'Data Display/Latest Activity Card/Default': demo('DataDisplay/LatestActivityCard', 'LatestActivityCard', () => <C.LatestActivityCard title="Activity Name" meta="2hr ago by John Doe" tags={EAR_TAGS} more={10} suggestion="Consider doing [Activity Name] on these animals" />),
   'Data Display/Tracker Tile': demo('DataDisplay/Cards', 'TrackerTile', (v) => <C.TrackerTile tint={v.Tint} icon={I.Castration} caption="Caption" value="100" />),

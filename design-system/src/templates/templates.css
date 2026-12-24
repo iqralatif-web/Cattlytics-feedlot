@@ -51,7 +51,8 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl-toolbar > div { width: 124px; }
 .tpl-toolbar > .tpl-search { width: 180px; }
 .tpl-search input:focus-visible { outline: 0; }
-.tpl-toolbar > .is-wide { width: 144px; }
+/* A toolbar without a view switch has room for this at every size. */
+.tpl-toolbar > .is-wide, .tpl-toolbar:not(:has(.cl-view-switch)) > .is-wide { width: 144px; }
 .tpl-toolbar > span { flex: 1; }
 .tpl-toolbar > .cl-view-switch { width: 72px; height: 32px; }
 .tpl-toolbar > .cl-view-switch button[aria-pressed='false'] { border-block-color: var(--cl-black-300); }

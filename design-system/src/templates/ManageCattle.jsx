@@ -29,7 +29,7 @@ const ColumnsIcon = ({ size }) => (
 );
 
 // A dropdown whose first option clears it.
-const Choice = ({ as: Component, clear, options, value, onChange, ...props }) => (
+export const Choice = ({ as: Component, clear, options, value, onChange, ...props }) => (
   <Component options={[clear, ...options]} value={value} onChange={(v) => onChange(v === clear ? '' : v)} {...props} />
 );
 
