@@ -126,7 +126,7 @@ i.cl-avatar { font-style: normal; }
 .cl-history i { width: 40px; height: 40px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50px; background: #fff; color: var(--cl-black-600); font-size: 11px; line-height: 13px; font-style: normal; }
 .cl-history i b { color: var(--cl-black-800); font-size: 13px; line-height: 15px; font-weight: 500; }
 .cl-history button > span { flex: 1; color: var(--cl-black-600); font-size: 12px; line-height: 18px; }
-.cl-history button > span b { display: block; color: var(--cl-black-800); font-size: 14px; line-height: 20px; font-weight: 500; }
+.cl-history button > span b { display: block; margin-bottom: 2px; color: var(--cl-black-800); font-size: 14px; line-height: 20px; font-weight: 500; }
 .cl-history > div + div { margin: 0 8px 8px; padding: 0 12px; border-radius: 8px; background: #fff; }
 .cl-history > div + div > * { padding: 10px 0; }
 .cl-history > div + div > * + * { border-top: 1px solid var(--cl-black-200); }
@@ -149,8 +149,8 @@ i.cl-avatar { font-style: normal; }
 }
 
 .cl-history-month { width: 100%; background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; }
-.cl-history-month > h3 > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; border-radius: 8px; color: var(--cl-black-900); font-size: 15px; line-height: 20px; font-weight: 500; }
-.cl-history-month small { display: block; color: var(--cl-black-600); font-size: 12px; line-height: 16px; font-weight: 400; }
+.cl-history-month > h3 > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; border-radius: 8px; color: var(--cl-black-900); font-size: 15px; line-height: 20px; font-weight: 500; }
+.cl-history-month small { display: block; margin-top: 4px; color: var(--cl-black-600); font-size: 12px; line-height: 16px; font-weight: 400; }
 .cl-history-month > h3 i { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50px; }
 .cl-history-month > h3 > button:hover i { background: var(--cl-black-100); }
 .cl-history-month.is-open > h3 i { background: var(--cl-primary-600); color: #fff; }
