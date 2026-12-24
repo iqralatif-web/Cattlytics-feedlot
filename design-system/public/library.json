@@ -95,7 +95,7 @@
 {"name":"Icons/Password","node":"48926:191718","section":"A. Foundations","group":"Icons","desc":"","states":"","deps":[],"props":[],"variants":[{"name":"","node":"48926:191718","w":24,"h":24}]},
 {"name":"Icons/Pasture Maintenance","node":"48926:191723","section":"A. Foundations","group":"Icons","desc":"","states":"","deps":[],"props":[],"variants":[{"name":"","node":"48926:191723","w":24,"h":24}]},
 {"name":"Icons/Pens","node":"48926:191749","section":"A. Foundations","group":"Icons","desc":"","states":"","deps":[],"props":[],"variants":[{"name":"","node":"48926:191749","w":24,"h":24}]},
-{"name":"Icons/Phone","node":"","section":"A. Foundations","group":"Icons","desc":"Used in the top bar, for call support.","states":"","deps":[],"props":[],"variants":[{"name":"","node":"","w":24,"h":24}]},
+{"name":"Icons/Phone","node":"49066:4367","section":"A. Foundations","group":"Icons","desc":"Used in the top bar, for call support.","states":"","deps":[],"props":[],"variants":[{"name":"","node":"49066:4367","w":24,"h":24}]},
 {"name":"Icons/Plus","node":"48926:191754","section":"A. Foundations","group":"Icons","desc":"","states":"","deps":[],"props":[],"variants":[{"name":"","node":"48926:191754","w":24,"h":24}]},
 {"name":"Icons/Preference","node":"48926:191760","section":"A. Foundations","group":"Icons","desc":"","states":"","deps":[],"props":[],"variants":[{"name":"","node":"48926:191760","w":24,"h":24}]},
 {"name":"Icons/Pregnancy Check","node":"48926:191764","section":"A. Foundations","group":"Icons","desc":"","states":"","deps":[],"props":[],"variants":[{"name":"","node":"48926:191764","w":24,"h":24}]},
