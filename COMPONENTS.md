@@ -3,9 +3,9 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 109 web components, 66 mobile components and 145 icons.
+- **Contents:** 111 web components, 66 mobile components and 145 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
-- **Frontend status:** 109 web components and 145 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only. `Data Display/Activity Timeline` exists in React only, until it is added to Figma.
+- **Frontend status:** 111 web components and 145 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
 - **Last checked against Figma:** 24 December 2026.
 
 ## How to use this file
@@ -197,6 +197,8 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Data Display/Set-up Step Card` | `SetupStepCard` | `design-system/src/components/DataDisplay/Cards.jsx` | Implemented |
 | `Data Display/Progress Bar` | `ProgressBar` | `design-system/src/components/DataDisplay/ProgressBar.jsx` | Implemented |
 | `Data Display/Activity Timeline` | `ActivityTimeline` | `design-system/src/components/DataDisplay/ActivityTimeline.jsx` | Implemented |
+| `Data Display/Activity Timeline/Item` | `ActivityTimeline` | `design-system/src/components/DataDisplay/ActivityTimeline.jsx` | Implemented |
+| `Data Display/Activity Timeline/Menu` | `ActivityTimeline` | `design-system/src/components/DataDisplay/ActivityTimeline.jsx` | Implemented |
 | `Data Display/History Accordion` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
 | `Data Display/History Row` | `HistoryRow` | `design-system/src/components/DataDisplay/HistoryRow.jsx` | Implemented |
 | `Data Display/Timeline Item` | `HistoryAccordion` | `design-system/src/components/DataDisplay/HistoryAccordion.jsx` | Implemented |
@@ -1456,12 +1458,50 @@ Adjust the path to where your file is. A new Figma component without an implemen
 **Purpose and usage:** Activities on one timeline, newest first. The icon shows the kind of activity and its color the category: Health, Movement, Sales & losses or Other. Used on the History page.
 
 - **Category:** Data Display
-- **Figma node:** not in Figma yet
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49085:5477](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5477)
 - **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
 - **Variants:** `Similar` = Hidden, Shown
-- **States:** Hidden, Shown (`Similar`), and hover or selected on an activity
+- **States:** Hidden, Shown (`Similar`)
 - **Note:** activities of the same kind on one day go in the `similar` list of the first one. The History template shows the details in `Feedback/Filter Drawer/Default`, without its buttons.
 - **Dependencies:** `Data Display/Tag`, `Actions/Text Link`, `Actions/Icon Button`, `Forms/Dropdown/Menu Item`, `Icons/Notification Option`, `Icons/Home`, `Icons/History`, `Icons/Edit Line`
+
+#### Data Display/Activity Timeline/Item
+
+**Purpose and usage:** One activity on the timeline. The circle color follows the category. Swap the icon for the activity.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49085:4950](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-4950)
+- **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
+- **Variants:** `Category` = Health, Movement, Sales & losses, Other; `State` = Default, Hover
+- **Properties:**
+  - `Date` (text), default `Wed, 23 Dec, 2026 | 16:10`
+  - `Title` (text), default `Weight Measurement`
+  - `Initials` (text), default `AJ`
+  - `Name` (text), default `Alex Johnson`
+  - `Animals` (text), default `90 animals`
+  - `Farm` (text), default `Texas Farm`
+  - `Similar label` (text), default `Show 2 similar activities`
+  - `Icon` (icon)
+  - `Show line` (true/false), default `true`
+  - `Show similar` (true/false), default `false`
+- **States:** Default, Hover (`State`)
+- **Note:** in React, `ActivityTimeline` draws the items from its `activities`. There is no separate component to import.
+- **Dependencies:** `Data Display/Tag`, `Actions/Text Link`, `Actions/Icon Button`, `Icons/Notification Option`, `Icons/Home`
+
+#### Data Display/Activity Timeline/Menu
+
+**Purpose and usage:** Opens from the round button on an activity, with View changes and Edit.
+
+- **Category:** Data Display
+- **Figma section:** Web, E. Data Display
+- **Figma node:** [49085:5491](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5491)
+- **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
+- **Variants:** none
+- **States:** default only
+- **Note:** in React, `ActivityTimeline` opens it. There is no separate component to import.
+- **Dependencies:** `Forms/Dropdown/Menu Item`, `Icons/History`, `Icons/Edit Line`
 
 #### Data Display/History Accordion
 
