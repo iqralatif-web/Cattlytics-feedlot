@@ -169,6 +169,11 @@ i.cl-avatar { font-style: normal; }
 .cl-timeline { width: 100%; container-type: inline-size; margin: 0; padding: 0; list-style: none; }
 .cl-timeline > li { position: relative; padding: 0 0 4px 48px; }
 .cl-timeline > li > i { position: absolute; top: 10px; left: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; }
+/* The circles take turns in four colors. */
+.cl-timeline > li:nth-child(4n + 1) > i { background: var(--cl-primary-50); color: var(--cl-primary-700); }
+.cl-timeline > li:nth-child(4n + 2) > i { background: var(--cl-secondary-50); color: var(--cl-secondary-900); }
+.cl-timeline > li:nth-child(4n + 3) > i { background: var(--cl-tertiary-50); color: var(--cl-tertiary-800); }
+.cl-timeline > li:nth-child(4n) > i { background: var(--cl-black-100); color: var(--cl-black-700); }
 .cl-timeline > li:not(:last-child)::before { content: ''; position: absolute; top: 52px; bottom: -4px; left: 17px; width: 2px; border-radius: 2px; background: var(--cl-black-200); }
 .cl-timeline > li > div { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; }
 .cl-timeline > li > div:hover, .cl-timeline > .is-selected > div { background: var(--cl-black-50); }
@@ -185,6 +190,7 @@ i.cl-avatar { font-style: normal; }
 .cl-timeline .cl-icon-button { width: 28px; height: 28px; color: var(--cl-black-800); }
 .cl-timeline .cl-icon-button:is(:hover, [aria-expanded='true']) { background: var(--cl-black-200); }
 .cl-timeline .cl-menu { position: absolute; z-index: 10; top: 32px; right: 0; width: 160px; }
+.cl-timeline > li:last-child:not(:first-child) .cl-menu { top: auto; bottom: 32px; }
 @container (max-width: 559px) {
   .cl-timeline > li { padding-left: 44px; }
   .cl-timeline > li > div { flex-wrap: wrap; gap: 4px 8px; padding: 10px 8px; }

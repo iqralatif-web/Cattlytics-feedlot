@@ -5,14 +5,6 @@ import { ActionMenu, MenuItem } from '../Forms/ProfileMenu.jsx';
 import { EditLine, History, Home, NotificationOption } from '../Icons';
 import { cx, drawIcon } from '../shared.jsx';
 
-// The circle of a category: its fill, and its icon in a darker shade of the same color.
-const TONES = {
-  Health: ['tertiary-50', 'tertiary-800'],
-  Movement: ['primary-50', 'primary-700'],
-  'Sales & losses': ['secondary-50', 'secondary-900'],
-  Other: ['black-100', 'black-700'],
-};
-
 function More({ title, onHistory, onEdit }) {
   const [open, setOpen] = useState(false);
   const box = useRef(null);
@@ -45,11 +37,10 @@ function More({ title, onHistory, onEdit }) {
 }
 
 function Entry({ activity, selected, onView, onHistory, onEdit }) {
-  const { icon, when, title, user, count, category, place } = activity;
-  const [fill, color] = TONES[category] ?? TONES.Other;
+  const { icon, when, title, user, count, place } = activity;
   return (
     <li className={cx(selected && 'is-selected')}>
-      <i style={{ background: `var(--cl-${fill})`, color: `var(--cl-${color})` }}>{drawIcon(icon, 20)}</i>
+      <i>{drawIcon(icon, 20)}</i>
       <div>
         <div>
           <time>{when}</time>
@@ -63,7 +54,7 @@ function Entry({ activity, selected, onView, onHistory, onEdit }) {
   );
 }
 
-// An activity is { id, icon, when, title, user, count, category, place }. `selected` is the id of the one whose details are open.
+// An activity is { id, icon, when, title, user, count, place }. `selected` is the id of the one whose details are open.
 export function ActivityTimeline({ activities, selected, ...actions }) {
   return (
     <ol className="cl-timeline">

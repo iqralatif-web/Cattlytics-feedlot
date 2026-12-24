@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { ActivityTimeline, Backdrop, EarTags, EmptyState, FilterButton, FilterDrawer, FilterDropdown, HistoryDetails, Icons as I, InputDate, InputSearch, Pagination, UtilityButton } from '../components';
+import { ActivityTimeline, Backdrop, EarTags, EmptyState, FilterButton, FilterDrawer, FilterDropdown, HistoryDetails, Icons as I, InputDate, InputSearch, UtilityButton } from '../components';
 import { TYPE_ICONS } from './data.js';
 import { filterHistory, NO_HISTORY_FILTERS } from './filterHistory.js';
 import { ACTIVITIES, HISTORY, USERS } from './history.js';
 import { Choice } from './ManageCattle.jsx';
 
 const TYPES = Object.keys(TYPE_ICONS).filter((type) => type !== 'Pregnant Cow');
-const PAGE_SIZE = 10;
 const nothing = () => {};
 
 function DateFilter({ dates, onClose, onApply }) {
@@ -35,16 +34,9 @@ function ActivityDetails({ activity: { title, category, tags, more, details, log
 export function History() {
   const [filters, setFilters] = useState(NO_HISTORY_FILTERS);
   const [filtering, setFiltering] = useState(false);
-  const [page, setPage] = useState(1);
   const [viewed, setViewed] = useState(null);
-  // Every change to what is listed goes back to the first page.
-  const change = (next) => {
-    setFilters(next);
-    setPage(1);
-  };
-  const set = (key) => (value) => change({ ...filters, [key]: value });
+  const set = (key) => (value) => setFilters({ ...filters, [key]: value });
   const found = filterHistory(HISTORY, filters).flatMap((m) => m.activities);
-  const pages = Math.ceil(found.length / PAGE_SIZE);
   return (
     <>
       <div className="tpl-panel">
@@ -56,16 +48,8 @@ export function History() {
           <span />
           <FilterButton state={filters.dates.some(Boolean) ? 'Applied' : 'Default'} onClick={() => setFiltering(true)} />
         </div>
-        {!found.length && <div className="tpl-empty"><EmptyState title="No activities found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={() => change(NO_HISTORY_FILTERS)}>Clear search and filters</UtilityButton></div>}
-        {found.length > 0 && (
-          <>
-            <div className="tpl-timeline"><ActivityTimeline activities={found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} selected={viewed?.id} onView={setViewed} onHistory={nothing} onEdit={nothing} /></div>
-            <div className="tpl-pages">
-              <p>Showing page {page} of {pages}, {found.length} activities total</p>
-              <Pagination count={pages} page={page} onChange={setPage} />
-            </div>
-          </>
-        )}
+        {!found.length && <div className="tpl-empty"><EmptyState title="No activities found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={() => setFilters(NO_HISTORY_FILTERS)}>Clear search and filters</UtilityButton></div>}
+        {found.length > 0 && <div className="tpl-timeline"><ActivityTimeline activities={found} selected={viewed?.id} onView={setViewed} onHistory={nothing} onEdit={nothing} /></div>}
       </div>
       {viewed && <ActivityDetails activity={viewed} onClose={() => setViewed(null)} />}
       {filtering && <DateFilter dates={filters.dates} onClose={() => setFiltering(false)} onApply={(dates) => { set('dates')(dates); setFiltering(false); }} />}
