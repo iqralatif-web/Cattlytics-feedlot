@@ -1,0 +1,81 @@
+.cl-modal { display: flex; flex-direction: column; gap: 16px; width: 398px; max-width: 100%; padding: 24px; background: #fff; border-radius: 8px; color: var(--cl-black-800); }
+.cl-modal.is-success { width: 445px; }
+.cl-modal.is-loading { width: 500px; gap: 20px; }
+.cl-modal.is-import { width: 573px; gap: 20px; }
+.cl-modal.is-form { width: 658px; gap: 24px; }
+.cl-modal h2 { color: #282828; font-size: 24px; line-height: 40px; font-weight: 400; }
+.cl-modal > p:not(.cl-alert) { font-size: 15px; line-height: 32px; }
+.cl-modal.is-loading > p { font-size: 16px; line-height: 24px; text-align: center; }
+.cl-modal > footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 16px; }
+.cl-modal:is(.is-confirm, .is-success) > footer { gap: 12px; }
+.cl-modal.is-confirm .cl-button { width: 110px; }
+.cl-modal:is(.is-import, .is-form) .cl-button { min-width: 180px; }
+.cl-modal-file { height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px; background: var(--cl-secondary-400); border: 1px solid var(--cl-secondary-600); border-radius: 8px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.cl-modal-file b { overflow: hidden; font-size: 16px; line-height: 24px; font-weight: 500; text-overflow: ellipsis; }
+.cl-modal-progress { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--cl-primary-600); font-size: 18px; line-height: 24px; font-weight: 500; }
+.cl-backdrop { width: 100%; height: 100%; min-height: 200px; background: rgb(0 0 0 / .4); }
+dialog.cl-backdrop { position: fixed; inset: 0; max-width: none; max-height: none; padding: 16px; border: 0; overflow: auto; }
+dialog.cl-backdrop[open] { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+dialog.cl-backdrop:has(> .cl-drawer) { padding: 0; place-items: stretch end; }
+dialog.cl-backdrop::backdrop { background: none; }
+.cl-recommend { width: 100%; max-width: 400px; padding: 16px; background: #fff; border-radius: 12px; box-shadow: 0 0 24px rgb(0 0 0 / .34); }
+.cl-recommend h3 { color: var(--cl-black-900); font-size: 16px; line-height: 22px; font-weight: 500; }
+.cl-recommend p { margin: 12px 0; color: var(--cl-black-700); font-size: 14px; line-height: 20px; }
+.cl-recommend > div { display: flex; gap: 12px; }
+.cl-toast { position: relative; width: 384px; max-width: 100%; display: flex; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 2px 2px 4px #0003; color: var(--cl-black-700); font-size: 16px; line-height: 24px; text-align: left; }
+.cl-toast::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--cl-black-200); border-radius: inherit; pointer-events: none; }
+.cl-toast > i { width: 64px; flex: none; display: grid; place-items: center; background: var(--cl-primary-600); color: #fff; }
+.cl-toast.is-error > i { background: #ff4d4f; }
+.cl-toast.is-warning > i { background: var(--cl-secondary-600); color: var(--cl-black-900); }
+.cl-toast.is-info > i { background: var(--cl-tertiary-600); }
+.cl-toast > i > span { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid; border-radius: 50%; }
+.cl-toast > p { flex: 1; min-width: 0; padding: 20px 16px 20px 12px; overflow-wrap: anywhere; }
+.cl-toast > button { width: 24px; height: 24px; flex: none; display: grid; place-items: center; margin: 20px 16px 0 -4px; color: var(--cl-black-600); }
+.cl-alert { padding: 8px 12px; background: #fff7e6; border: 1px solid #ffd591; border-radius: 4px; color: var(--cl-black-800); font-size: 16px; line-height: 24px; }
+.cl-drawer { width: 408px; max-width: 100%; height: 100%; min-height: 720px; display: flex; flex-direction: column; background: #fff; }
+dialog .cl-drawer { min-height: 0; }
+.cl-drawer > header { height: 55px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 20px 9px; border-bottom: 1px solid var(--cl-black-200); color: var(--cl-black-800); }
+.cl-drawer h2 { color: var(--cl-primary-600); font-size: 18px; line-height: 24px; font-weight: 500; }
+.cl-drawer > div { flex: 1; display: flex; flex-direction: column; gap: 24px; padding: 20px; overflow-y: auto; }
+.cl-drawer > footer { height: 79px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-top: 1px solid var(--cl-black-200); }
+.cl-drawer > footer .cl-button { width: 164px; }
+/* Sizes measured in the product, because Figma does not have this panel. */
+.cl-cattle-filters { width: 315px; }
+.cl-cattle-filters > header { padding: 0 16px 0 18px; }
+.cl-cattle-filters > div { gap: 26px; padding: 20px 18px 28px; }
+.cl-cattle-filters > footer { height: 67px; padding: 0 18px; }
+.cl-cattle-filters > footer .cl-button { width: auto; height: 39px; padding: 0 22px; font-size: 14px; }
+.cl-cattle-filters fieldset { display: flex; flex-wrap: wrap; gap: 8px 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cl-cattle-filters legend { padding: 0 0 4px; color: var(--cl-primary-600); font-size: 14px; line-height: 22px; }
+.cl-cattle-filters .cl-pill { height: 32px; padding: 0 16px; font-size: 13px; line-height: 20px; }
+/* The last list opens upwards, because the panel ends below it. */
+.cl-cattle-filters .cl-dropdown:last-child > .cl-menu { top: auto; bottom: 60px; }
+.cl-cattle-filters .cl-tag-colors { position: relative; gap: 7px; padding-right: 40px; margin-bottom: -8px; }
+.cl-tag-colors legend { padding-bottom: 6px; font-size: 12px; line-height: 16px; }
+.cl-tag-colors label { position: relative; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: #fff; cursor: pointer; }
+.cl-tag-colors .is-light { color: var(--cl-black-900); }
+.cl-tag-colors label:first-of-type { box-shadow: inset 0 0 0 1px var(--cl-black-400); }
+.cl-tag-colors input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.cl-tag-colors label:not(:has(:checked)) svg { display: none; }
+.cl-tag-colors label:has(:checked) { outline: 2px solid var(--cl-primary-600); outline-offset: 1px; }
+.cl-tag-colors label:has(:focus-visible) { outline: 2px solid var(--cl-black-900); outline-offset: 2px; }
+.cl-tag-colors .cl-icon-button { position: absolute; top: -4px; right: -4px; width: 28px; height: 28px; }
+.cl-tag-colors .cl-icon-button svg { width: 14px; height: 14px; }
+.cl-notices { width: 100%; max-width: 440px; overflow: hidden; background: #fff; border: 1px solid var(--cl-black-200); border-radius: 8px; box-shadow: 0 30px 20px rgb(0 0 0 / .12); }
+.cl-notices h2 { padding: 16px 20px; color: var(--cl-black-900); font-size: 20px; line-height: 32px; font-weight: 500; }
+.cl-notices h3 { padding: 8px 20px; color: var(--cl-black-800); font-size: 16px; line-height: 24px; font-weight: 500; }
+.cl-notice { width: 100%; display: flex; gap: 16px; padding: 16px 20px; background: #fff; border-bottom: 1px solid var(--cl-black-300); color: var(--cl-black-600); font-size: 13px; line-height: 18px; }
+.cl-notice.is-unread { background: var(--cl-black-100); }
+.cl-notice i { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50px; background: #eff4fa; color: var(--cl-black-800); }
+.cl-notice.is-unread i { background: #fff; }
+.cl-notice > span { flex: 1; display: grid; gap: 4px; }
+.cl-notice > span > span:first-child { display: flex; align-items: center; gap: 8px; }
+.cl-notice b { color: var(--cl-black-800); font-size: 16px; line-height: 24px; font-weight: 400; }
+.cl-notice time { margin-left: auto; font-size: 12px; line-height: 24px; font-weight: 500; white-space: nowrap; }
+.cl-trial { position: relative; width: 100%; min-height: 42px; padding: 9px 30px 9px 10px; background: #f6be38; border-radius: 8px 8px 0 0; color: var(--cl-black-900); font-size: 16px; line-height: 24px; text-align: center; }
+.cl-trial button { position: absolute; right: 10px; top: 11px; color: var(--cl-black-900); }
+.cl-tooltip { display: inline-flex; flex-direction: column; align-items: center; color: var(--cl-primary-600); font-size: 15px; line-height: 24px; white-space: nowrap; }
+.cl-tooltip > span { padding: 10px; border-radius: 2px; background: var(--cl-primary-600); color: #fff; }
+.cl-tooltip-anchor { position: relative; display: inline-flex; }
+.cl-tooltip-anchor > .cl-tooltip { position: absolute; z-index: 20; bottom: 100%; left: 50%; transform: translateX(-50%); pointer-events: none; }
+.cl-tooltip-anchor:not(:hover, :focus-within) > .cl-tooltip { display: none; }

@@ -1,0 +1,162 @@
+import { useState } from 'react';
+import {
+  Backdrop, BulkActionBar, Button, CattleCard, CheckboxField, CATTLE_FILTERS, CattleFilters, Dropdown, EmptyState, FilterButton, FilterDropdown, Icons as I, InputSearch, InputText, KpiCard, Modal, Pagination, Table, UtilityButton, ViewSwitch,
+} from '../components';
+import { BREEDS, GROUPS, LOCATIONS, TYPE_ICONS, VACCINES } from './data.js';
+import { filterCattle } from './filterCattle.js';
+import { KPIS } from './widgets.jsx';
+
+const PAGE_SIZE = 12;
+const SEARCH_BY = { 'Ear Tag': 'earTag', Name: 'name', 'Electronic ID': 'electronicId' };
+const COLUMNS = [
+  { key: 'earTag', label: 'Cattle Eartag', width: 150, type: 'Tag' },
+  { key: 'status', label: 'Status', width: 180, type: 'Status', detail: 'detail' },
+  { key: 'name', label: 'Name', width: 110 },
+  { key: 'type', label: 'Type', width: 180 },
+  { key: 'breed', label: 'Breed', width: 130 },
+  { key: 'weight', label: 'Cattle Weights', width: 150 },
+  { key: 'electronicId', label: 'Electronic ID', width: 160 },
+];
+const NONE = { type: '', location: '', group: '', ...CATTLE_FILTERS };
+
+// Drawn from the reference picture, because the icon library has no sliders in a square. Sized and weighted to match Edit Line.
+const ColumnsIcon = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <path d="M4.75 4.75H19.25V19.25H4.75ZM9.25 7.5V12.5M9.25 16.3V16.8M14.75 7.2V7.7M14.75 11.5V16.5" />
+    <circle cx="9.25" cy="14.4" r="1.9" />
+    <circle cx="14.75" cy="9.6" r="1.9" />
+  </svg>
+);
+
+// A dropdown whose first option clears it.
+export const Choice = ({ as: Component, clear, options, value, onChange, ...props }) => (
+  <Component options={[clear, ...options]} value={value} onChange={(v) => onChange(v === clear ? '' : v)} {...props} />
+);
+
+function AddAnimal({ cattle, onClose, onAdd }) {
+  const [form, setForm] = useState({ earTag: '', type: 'Cow', breed: BREEDS[0], location: LOCATIONS[0] });
+  const [error, setError] = useState('');
+  const set = (key) => (value) => setForm({ ...form, [key]: value });
+  const save = () => {
+    const earTag = form.earTag.trim();
+    if (!earTag) return setError('Enter an ear tag');
+    if (cattle.some((c) => c.earTag.toLowerCase() === earTag.toLowerCase())) return setError('This ear tag is already in use');
+    onAdd({ ...form, earTag });
+  };
+  return (
+    <Backdrop label="Add Animal" onClose={onClose}>
+      <Modal type="Form" title="Add Animal" secondaryAction="Cancel" onSecondary={onClose} primaryAction="Add Animal" onPrimary={save}>
+        <InputText label="Ear Tag" required placeholder="Enter ear tag" value={form.earTag} error={error} onChange={(e) => { setError(''); set('earTag')(e.target.value); }} />
+        <Dropdown label="Type" options={KPIS.slice(1, 6).map(([, type]) => type)} value={form.type} onChange={set('type')} />
+        <Dropdown label="Breed" options={BREEDS} value={form.breed} onChange={set('breed')} />
+        <Dropdown label="Location" options={LOCATIONS} value={form.location} onChange={set('location')} />
+      </Modal>
+    </Backdrop>
+  );
+}
+
+function ChooseAction({ count, onClose, onRun }) {
+  const [action, setAction] = useState('Add Activity');
+  const [location, setLocation] = useState(LOCATIONS[0]);
+  return (
+    <Backdrop label="Choose Action" onClose={onClose}>
+      <Modal type="Form" title="Choose Action" secondaryAction="Cancel" onSecondary={onClose} primaryAction="Continue" onPrimary={() => onRun(action, location)} alert={action === 'Delete' ? `This deletes ${count} of your cattle from the list.` : undefined}>
+        <Dropdown label="Action" options={['Add Activity', 'Move to Location', 'Delete']} value={action} onChange={setAction} />
+        {action === 'Move to Location' && <Dropdown label="Location" options={LOCATIONS} value={location} onChange={setLocation} />}
+      </Modal>
+    </Backdrop>
+  );
+}
+
+export function ManageCattle({ cattle, setCattle, notify, adding, onAddingChange }) {
+  const [query, setQuery] = useState('');
+  const [searchBy, setSearchBy] = useState('Ear Tag');
+  const [filters, setFilters] = useState(NONE);
+  const [filtering, setFiltering] = useState(false);
+  const [view, setView] = useState('Right');
+  const [page, setPage] = useState(1);
+  const [picked, setPicked] = useState([]);
+  const [hidden, setHidden] = useState([]);
+  const [choosing, setChoosing] = useState(false);
+  const [dialog, setDialog] = useState(null);
+
+  // Every change to what is listed goes back to the first page.
+  const filter = (change) => { setFilters({ ...filters, ...change }); setPage(1); };
+  const clear = () => { setQuery(''); filter(NONE); };
+
+  const found = filterCattle(cattle, { ...filters, query, field: SEARCH_BY[searchBy] });
+  const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+  const current = Math.min(page, pages);
+  const rows = found.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((c) => ({ ...c, weight: c.pounds ? `${c.pounds} LBS` : 'N/A' }));
+  const onPage = rows.map((r) => r.id);
+  const columns = COLUMNS.filter((c) => !hidden.includes(c.key));
+  const count = (type) => filterCattle(cattle, { type }).length;
+
+  const add = (animal) => {
+    setCattle([{ status: 'Active', detail: '', name: 'N/A', electronicId: 'N/A', group: '', ...animal, id: Math.max(0, ...cattle.map((c) => c.id)) + 1 }, ...cattle]);
+    clear();
+    onAddingChange(false);
+    notify(`${animal.earTag} added.`);
+  };
+  const run = (action, location) => {
+    const chosen = `${picked.length} cattle`;
+    if (action === 'Delete') setCattle(cattle.filter((c) => !picked.includes(c.id)));
+    if (action === 'Move to Location') setCattle(cattle.map((c) => (picked.includes(c.id) ? { ...c, location } : c)));
+    notify({ Delete: `${chosen} deleted.`, 'Move to Location': `${chosen} moved to ${location}.`, 'Add Activity': `Activity added for ${chosen}.` }[action]);
+    setPicked([]);
+    setDialog(null);
+  };
+
+  return (
+    <>
+      <div className="tpl-kpis">
+        {KPIS.map(([label, type, illustration]) => <KpiCard key={label} illustration={illustration} value={count(type)} label={label} aria-pressed={filters.type === type} onClick={() => filter({ type })} />)}
+      </div>
+      <div className="tpl-panel">
+        <div className="tpl-toolbar">
+          <div className="tpl-search"><InputSearch placeholder={`Search by ${searchBy}`} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} /></div>
+          <div><FilterDropdown placeholder="Search by" options={Object.keys(SEARCH_BY)} value={searchBy} onChange={(v) => { setSearchBy(v); setPage(1); }} /></div>
+          <div className="is-wide"><Choice as={FilterDropdown} clear="All locations" placeholder="Select location" options={LOCATIONS} value={filters.location} onChange={(location) => filter({ location })} /></div>
+          <div className="is-wide"><Choice as={FilterDropdown} clear="All groups" placeholder="Select group" options={GROUPS} value={filters.group} onChange={(group) => filter({ group })} /></div>
+          <span />
+          <ViewSwitch selected={view} onChange={setView} />
+          <div className="tpl-columns" onKeyDown={(e) => e.key === 'Escape' && setChoosing(false)} onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setChoosing(false)}>
+            <Button type="Secondary" size="Medium" icon={ColumnsIcon} aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>Columns ({columns.length})</Button>
+            {choosing && (
+              <div tabIndex={-1} role="group" aria-label="Columns">
+                {COLUMNS.slice(1).map((c) => <CheckboxField key={c.key} label={c.label} checked={!hidden.includes(c.key)} onChange={(e) => setHidden(e.target.checked ? hidden.filter((k) => k !== c.key) : [...hidden, c.key])} />)}
+              </div>
+            )}
+          </div>
+          <Button type="Secondary" size="Medium" icon={I.EditLine}>Edit</Button>
+          <FilterButton state={Object.keys(CATTLE_FILTERS).some((key) => String(filters[key]) !== String(CATTLE_FILTERS[key])) ? 'Applied' : 'Default'} onClick={() => setFiltering(true)} />
+        </div>
+        {!rows.length ? (
+          <div className="tpl-empty"><EmptyState title="No cattle found" description="Try another search or clear the filters." /><UtilityButton icon={I.Close} onClick={clear}>Clear search and filters</UtilityButton></div>
+        ) : view === 'Right' ? (
+          <Table label="Cattle" columns={columns} rows={rows} selected={picked.filter((id) => onPage.includes(id))} onSelect={(ids) => setPicked([...picked.filter((id) => !onPage.includes(id)), ...ids])} />
+        ) : (
+          <div className="tpl-cards">
+            {rows.map((c) => <CattleCard key={c.id} earTag={c.earTag} type={c.type} typeIcon={TYPE_ICONS[c.type]} status={c.status} detail={c.detail} selected={picked.includes(c.id)} onSelect={(on) => setPicked(on ? [...picked, c.id] : picked.filter((id) => id !== c.id))} />)}
+          </div>
+        )}
+        <div className="tpl-pages">
+          <p>Showing page {current} of {pages}, {found.length} animals total</p>
+          <Pagination count={pages} page={current} onChange={setPage} />
+        </div>
+      </div>
+      <div className="tpl-bulk">
+        <BulkActionBar countLabel={`${picked.length}/${found.length} Animals Selected`} onSelectAll={() => setPicked(found.map((c) => c.id))} onDeselectAll={() => setPicked([])} icon={I.Clock} action="Choose Action" onAction={() => (picked.length ? setDialog('action') : notify('Select at least one animal first.', 'Warning'))} />
+      </div>
+
+      {filtering && (
+        <Backdrop label="Filters" onClose={() => setFiltering(false)}>
+          {/* A type chosen here replaces the one of the cards above the list. */}
+          <CattleFilters defaultValue={filters} breeds={BREEDS} vaccines={VACCINES} onClose={() => setFiltering(false)} onApply={(chosen) => { filter({ ...chosen, ...(chosen.types.length && { type: '' }) }); setFiltering(false); }} />
+        </Backdrop>
+      )}
+      {adding && <AddAnimal cattle={cattle} onClose={() => onAddingChange(false)} onAdd={add} />}
+      {dialog === 'action' && <ChooseAction count={picked.length} onClose={() => setDialog(null)} onRun={run} />}
+    </>
+  );
+}

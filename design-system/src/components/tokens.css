@@ -1,0 +1,20 @@
+/* Existing Cattlytics colour styles from Figma. */
+:root {
+  --cl-primary-900: #0e5736; --cl-primary-800: #14774a; --cl-primary-700: #188856; --cl-primary-600: #1f9a63; --cl-primary-500: #25a96d;
+  --cl-primary-400: #4db682; --cl-primary-300: #6ec297; --cl-primary-200: #99d3b4; --cl-primary-100: #c1e4d1; --cl-primary-50: #e5f4ec;
+  --cl-secondary-900: #ef7424; --cl-secondary-800: #f1902c; --cl-secondary-700: #f2a02f; --cl-secondary-600: #f4b133; --cl-secondary-500: #f5be38;
+  --cl-secondary-400: #f7c744; --cl-secondary-300: #f8d25f; --cl-secondary-200: #fade8b; --cl-secondary-100: #fcebb8; --cl-secondary-50: #fef7e3;
+  --cl-tertiary-900: #443dc3; --cl-tertiary-800: #4561e4; --cl-tertiary-700: #4474f7; --cl-tertiary-600: #4287ff; --cl-tertiary-500: #3d97ff;
+  --cl-tertiary-400: #4ca7ff; --cl-tertiary-300: #69b8ff; --cl-tertiary-200: #95ccff; --cl-tertiary-100: #bfdfff; --cl-tertiary-50: #e4f3ff;
+  --cl-black-900: #1b1c1e; --cl-black-800: #3b3c3f; --cl-black-700: #5a5b5d; --cl-black-600: #6e6f71; --cl-black-500: #96979a;
+  --cl-black-400: #b6b7b9; --cl-black-300: #d9dadd; --cl-black-200: #e9eaed; --cl-black-100: #f2f3f6; --cl-black-50: #f8f9fc;
+}
+/* Resets carry no weight, so any component class wins over them. */
+:where([class^='cl-'], [class^='cl-'] *) { box-sizing: border-box; min-width: 0; margin: 0; letter-spacing: 0; }
+:where([class^='cl-'], [class^='cl-'] *)::before, :where([class^='cl-'], [class^='cl-'] *)::after { box-sizing: border-box; }
+:where([class^='cl-']) { font-family: Rubik, sans-serif; font-weight: 400; }
+:where([class^='cl-'] svg) { flex: none; display: block; }
+:where(button, input, textarea):where([class^='cl-'], [class^='cl-'] *) { font: inherit; color: inherit; }
+:where(button[class^='cl-']) { font-family: Rubik, sans-serif; }
+:where(button):where([class^='cl-'], [class^='cl-'] *) { background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+:where(button:disabled):where([class^='cl-'], [class^='cl-'] *) { cursor: not-allowed; }
