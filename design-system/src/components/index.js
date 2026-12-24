@@ -51,6 +51,7 @@ export * from './DataDisplay/AreaChart.jsx';
 export * from './DataDisplay/BarChart.jsx';
 export * from './DataDisplay/Calendar.jsx';
 export * from './DataDisplay/Cards.jsx';
+export * from './DataDisplay/AiChatbot.jsx';
 export * from './DataDisplay/Chat.jsx';
 export * from './DataDisplay/DetailItem.jsx';
 export * from './DataDisplay/DonutChart.jsx';

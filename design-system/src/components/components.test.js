@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { csvOf } from './DataDisplay/csv.js';
 import { dashes, donutSlices, smoothPath, stack } from './DataDisplay/chart.js';
 import { pageList } from './Navigation/pages.js';
 
@@ -26,4 +27,8 @@ test('stacked bars start at 0 and round only the top, and dashes fit the line', 
   assert.deepEqual(stack([2, 0, 3]), [{ from: 0, to: 2, top: false }, { from: 2, to: 2, top: false }, { from: 2, to: 5, top: true }]);
   assert.deepEqual(stack([2, 1, 0]).map((p) => p.top), [false, true, false]);
   assert.equal(dashes(210, 4, 4).strokeDasharray, `${(4 * 210) / 208} ${(4 * 210) / 208}`);
+});
+
+test('a downloaded table keeps commas and quotes inside their cell', () => {
+  assert.equal(csvOf({ columns: ['Tag', 'Name'], rows: [['A1', 'Big "Red", Jr'], [7, '']] }), '"Tag","Name"\n"A1","Big ""Red"", Jr"\n"7",""');
 });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import * as C from '../components';
 import * as I from '../components/Icons';
 import { BREEDS, VACCINES } from '../templates/data.js';
@@ -59,6 +59,29 @@ function Uncontrolled({ of: Component, on, children, ...props }) {
 const filled = (v) => ({ Default: {}, Filled: { defaultValue: 'Value' }, Focused: { defaultValue: 'Value', state: 'Focused' }, Error: { defaultValue: 'Value', error: 'Error message' }, Disabled: { defaultValue: 'Value', disabled: true } })[v.State];
 const TAG_TEXT = { 'Priority High': 'High', 'Priority Low': 'Low', 'Trend Down': '12%', Count: '120' };
 const CARD_TITLES = { Ready: 'Ready records', Duplicate: 'Duplicate records', Failed: 'Failed records' };
+
+// Stands in for the assistant: it knows two questions.
+const answerFor = async (question) => {
+  await new Promise((resolve) => setTimeout(resolve, 900));
+  if (/pregnan|ear tag/i.test(question)) {
+    return {
+      intro: "You asked for a list of the ear tags for the pregnant animals on your ranch. I pulled together the details for you.\n\nHere's what I found:",
+      table: { columns: ['Ear Tag', 'Display Name'], rows: [['C2117', 'Hey'], ['C2118', 'Hic'], ['C2119', 'Hid'], ['H2061', 'Lot'], ['4028777', 'None'], ['EAR002', 'None']] },
+      text: "It looks like there are a few animals with no display names, but they're still part of the pregnant group.\n\nSince the results might not show everything, keep in mind there could be more pregnant animals on the ranch.\n\nYou can always grab the full list anytime using the Download Data option below.",
+    };
+  }
+  if (/activit|today/i.test(question)) return "Looks like you were asking for a summary of today's activities, but there's nothing showing up in the records.\n\nHere are a few things to consider:\n\n• Check the logs: Make sure everything is being recorded properly.\n• Look for updates: Sometimes activities might not get entered right away.\n• Review past days: If today's quiet, maybe see what's been happening recently.";
+  return 'This is a sample assistant. Try "Which animals are pregnant?" or "What activities happened today?"';
+};
+
+// The published page may only save files through the viewer, and not for everyone who opens it.
+function Chatbot() {
+  const [save, setSave] = useState(() => (window.claude?.use ? null : undefined));
+  useEffect(() => {
+    window.claude?.use?.('downloads').then((d) => d && setSave(() => (file) => d.save(file).catch(console.error)), console.error);
+  }, []);
+  return <C.AiChatbot defaultOpen defaultQuestion="Which animals are pregnant?" onAsk={answerFor} onDownload={save} />;
+}
 
 const demo = (file, name, render) => ({ file: `src/components/${file}.jsx`, name, render });
 
@@ -158,6 +181,7 @@ export const DEMOS = {
   'Data Display/Calendar/Event': demo('DataDisplay/Calendar', 'CalendarEvent', (v) => <C.CalendarEvent type={v.Type} label="Event name" />),
   'Data Display/Calendar/Day': demo('DataDisplay/Calendar', 'CalendarDay', (v) => <C.CalendarDay day="12" today={v.Today === 'Yes'} events={['Green', 'Orange', 'Blue', 'Blue', 'Blue'].map((type) => ({ type, label: 'Event name' }))} />),
   'Data Display/Chat/Bubble': demo('DataDisplay/Chat', 'ChatBubble', () => <C.ChatBubble>Message text</C.ChatBubble>),
+  'Data Display/Chat/AI Chatbot': demo('DataDisplay/AiChatbot', 'AiChatbot', () => <Chatbot />),
   'Data Display/Chat/Input': demo('DataDisplay/Chat', 'ChatInput', () => <C.ChatInput />),
 
   'Feedback/Modal/Add Ranch': demo('Feedback/AddRanch', 'AddRanch', () => <C.AddRanch organizations={ORGANIZATIONS} defaultOrganization={ORGANIZATIONS[1]} />),
