@@ -65,6 +65,7 @@ Use the web table unless the request is for a mobile screen or the phone app. If
 | tag, label | `Data Display/Tag` |
 | dashboard widget | `Data Display/Widget/Default` |
 | history, activity log, timeline | `Data Display/Activity Timeline` |
+| activity details, side panel | `Data Display/Activity Timeline/Details Panel` |
 | history by month, accordion | `Data Display/History Accordion` |
 | stat, KPI, count | `Data Display/KPI Card/Default` |
 | animal card, cattle card | `Data Display/Cattle Card` |
@@ -1466,7 +1467,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Properties:** none
 - **States:** default only
 - **Note:** the History template shows the details in `Data Display/Activity Timeline/Details Panel`.
-- **Dependencies:** `Data Display/Activity Timeline/Item`, `Icons/Weight Measurement`, `Icons/Transfer`, `Icons/Tag`, `Icons/Dead Animal`, `Icons/Scales`, `Icons/Home`, `Icons/Notification Option`
+- **Dependencies:** `Data Display/Activity Timeline/Item`, `Icons/Weight Measurement`, `Icons/Transfer`, `Icons/Scales`, `Icons/Home`, `Icons/Notification Option`
 
 #### Data Display/Activity Timeline/Item
 
@@ -1505,7 +1506,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Data Display/Activity Timeline/Details Panel
 
-**Purpose and usage:** Side panel that View details opens: ear tags, the details two in a row, and who recorded and changed the activity.
+**Purpose and usage:** Side panel that opens from View details on an activity.
 
 - **Category:** Data Display
 - **Figma section:** Web, E. Data Display
@@ -1515,8 +1516,8 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Properties:**
   - `Title` (text), default `New Treatment`
 - **States:** default only
-- **Note:** in React, put it in `Backdrop` to show it over a page.
-- **Dependencies:** `Feedback/Filter Drawer/Default`, `Data Display/Chip`, `Data Display/Detail Item/Default`, `Icons/Close`
+- **Note:** in React, put it in `Backdrop` to show it over a page. It is built on `FilterDrawer`, without the buttons.
+- **Dependencies:** `Data Display/Chip`, `Data Display/Detail Item/Default`, `Icons/Close`, `Icons/Tag Filled`
 
 #### Data Display/History Accordion
 
