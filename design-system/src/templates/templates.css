@@ -99,9 +99,6 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl .cl-tracker { height: auto; gap: 6px; padding: 8px 12px; }
 .tpl .cl-chart { padding: 12px; }
 .tpl .cl-chart.is-bar, .tpl .cl-chart.is-line { gap: 8px; }
-.tpl .cl-bulk { min-height: 48px; padding: 0 16px; }
-.tpl .cl-bulk button { height: 32px; padding: 0 12px; gap: 6px; font-size: 13px; }
-.tpl .cl-bulk svg { width: 14px; height: 14px; }
 
 /* Manage Cattle keeps its seven cards on one line, and its toolbar on another, down to this content width. */
 @container (min-width: 860px) {
@@ -137,6 +134,7 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
   .tpl .cl-bulk { padding: 8px 12px; gap: 8px; }
   .tpl .cl-bulk > div { gap: 8px; }
   .tpl .cl-bulk span { flex: none; gap: 6px; }
-  .tpl .cl-bulk span button { padding: 0 8px; font-size: 13px; }
+  .tpl .cl-bulk :is(span button, .cl-button.is-medium) { height: 32px; }
+  .tpl .cl-bulk span button { padding: 0 8px; }
   .tpl-pages .cl-pagination { flex-wrap: wrap; }
 }
