@@ -53,12 +53,14 @@ body:has(> #root > .tpl) { margin: 0; background: var(--cl-black-50); }
 .tpl-search input:focus-visible { outline: 0; }
 .tpl-toolbar > .is-wide { width: 144px; }
 .tpl-toolbar > span { flex: 1; }
-.tpl-toolbar > .cl-view-switch { width: 72px; }
-.tpl-toolbar > .cl-view-switch svg { width: 18px; height: 18px; }
+.tpl-toolbar > .cl-view-switch { width: 72px; height: 32px; }
+.tpl-toolbar > .cl-view-switch button[aria-pressed='false'] { border-block-color: var(--cl-black-300); }
+.tpl-toolbar > .cl-view-switch button[aria-pressed='false']:first-child { border-left-color: var(--cl-black-300); }
+.tpl-toolbar > .cl-view-switch button[aria-pressed='false']:last-child { border-right-color: var(--cl-black-300); }
 .tpl-toolbar > .tpl-columns { position: relative; width: auto; }
 .tpl-columns > div { position: absolute; z-index: 10; top: 36px; right: 0; width: max-content; display: grid; gap: 12px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 20px rgb(0 0 0 / .12); white-space: nowrap; }
 /* One height for every control in this row, and one corner and border for all but the pill buttons. */
-.tpl-toolbar :is(.cl-search, .cl-view-switch, .cl-filter-button) { height: 32px; border: 1px solid var(--cl-black-300); border-radius: 8px; }
+.tpl-toolbar :is(.cl-search, .cl-filter-button) { height: 32px; border: 1px solid var(--cl-black-300); border-radius: 8px; }
 .tpl-toolbar .cl-search { padding: 0 12px; background: #fff; box-shadow: none; }
 .tpl-toolbar .cl-search input { font-size: 13px; }
 .tpl-toolbar :is(.cl-search input::placeholder, .is-placeholder) { color: var(--cl-black-600); }

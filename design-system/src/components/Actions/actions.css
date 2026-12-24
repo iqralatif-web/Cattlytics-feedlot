@@ -31,11 +31,12 @@
 .cl-segmented::before { content: ''; position: absolute; top: 5px; left: 8px; width: calc((100% - 16px) / var(--count)); height: 38px; transform: translateX(calc(100% * var(--at))); background: #fff; border-radius: 8px; box-shadow: 0 2px 14px rgb(158 158 158 / .25); }
 .cl-segmented button { position: relative; flex: 1 1 0; border-radius: 8px; color: #222; font-size: 17px; line-height: 32px; text-align: center; }
 .cl-segmented button[aria-pressed='true'] { font-weight: 500; line-height: 24px; }
-.cl-view-switch { width: 96px; height: 36px; display: flex; overflow: hidden; border: 1px solid var(--cl-black-200); border-radius: 8px; }
-.cl-view-switch button { flex: 1 1 0; display: grid; place-items: center; background: var(--cl-black-50); color: var(--cl-black-900); }
-.cl-view-switch button:first-child:not([aria-pressed='true']) { border-right: 1px solid var(--cl-primary-600); }
-.cl-view-switch button:last-child:not([aria-pressed='true']) { border-left: 1px solid var(--cl-primary-600); }
-.cl-view-switch button[aria-pressed='true'] { background: var(--cl-black-900); color: #fff; }
+.cl-view-switch { width: 96px; height: 36px; display: flex; }
+/* Each half has its own border, so the selected one is filled to its edge. The side where they meet has no line. */
+.cl-view-switch button { flex: 1 1 0; display: grid; place-items: center; border: 1px solid var(--cl-black-200); background: var(--cl-black-50); color: var(--cl-black-900); }
+.cl-view-switch button:first-child { border-right-color: transparent; border-radius: 8px 0 0 8px; }
+.cl-view-switch button:last-child { border-left-color: transparent; border-radius: 0 8px 8px 0; }
+.cl-view-switch button[aria-pressed='true'] { border-color: var(--cl-black-900); background: var(--cl-black-900); color: #fff; }
 .cl-filter-button { width: 40px; height: 40px; flex: none; display: inline-grid; place-items: center; background: #eff4fa; border: 1px solid #dde5ed; border-radius: 8px; color: var(--cl-black-900); }
 .cl-sort { height: 40px; display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; background: #fff; border: 1px solid #dde5ed; border-radius: 8px; color: var(--cl-black-800); font-size: 12px; line-height: 24px; white-space: nowrap; }
 .cl-sort.is-order { gap: 8px; }
