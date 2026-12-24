@@ -1455,16 +1455,17 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Data Display/Activity Timeline
 
-**Purpose and usage:** Activities on one timeline, newest first. The icon shows the kind of activity and its color the category: Health, Movement, Sales & losses or Other. Used on the History page.
+**Purpose and usage:** Activities on the History page, newest first. Similar activities stay folded under the first one until shown.
 
 - **Category:** Data Display
 - **Figma section:** Web, E. Data Display
 - **Figma node:** [49085:5477](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5477)
 - **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
 - **Variants:** `Similar` = Hidden, Shown
+- **Properties:** none
 - **States:** Hidden, Shown (`Similar`)
-- **Note:** activities of the same kind on one day go in the `similar` list of the first one. The History template shows the details in `Feedback/Filter Drawer/Default`, without its buttons.
-- **Dependencies:** `Data Display/Tag`, `Actions/Text Link`, `Actions/Icon Button`, `Forms/Dropdown/Menu Item`, `Icons/Notification Option`, `Icons/Home`, `Icons/History`, `Icons/Edit Line`
+- **Note:** in React, activities of the same kind on one day go in the `similar` list of the first one. The History template shows the details in `Feedback/Filter Drawer/Default`, without its buttons.
+- **Dependencies:** `Data Display/Activity Timeline/Item`, `Icons/Weight Measurement`, `Icons/Transfer`, `Icons/Tag`, `Icons/Dead Animal`, `Icons/Scales`, `Icons/Home`, `Icons/Notification Option`
 
 #### Data Display/Activity Timeline/Item
 
@@ -1483,24 +1484,25 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Animals` (text), default `90 animals`
   - `Farm` (text), default `Texas Farm`
   - `Similar label` (text), default `Show 2 similar activities`
-  - `Icon` (icon)
+  - `Icon` (icon or component swap), default `Icons/Weight Measurement`
   - `Show line` (true/false), default `true`
   - `Show similar` (true/false), default `false`
 - **States:** Default, Hover (`State`)
-- **Note:** in React, `ActivityTimeline` draws the items from its `activities`. There is no separate component to import.
-- **Dependencies:** `Data Display/Tag`, `Actions/Text Link`, `Actions/Icon Button`, `Icons/Notification Option`, `Icons/Home`
+- **Note:** in React, `ActivityTimeline` draws each activity from its `activities`. There is no separate component to import. React also marks the activity whose details are open, through `selected`.
+- **Dependencies:** `Icons/Weight Measurement`, `Icons/Home`, `Icons/Notification Option`
 
 #### Data Display/Activity Timeline/Menu
 
-**Purpose and usage:** Opens from the round button on an activity, with View changes and Edit.
+**Purpose and usage:** Opens from the round button on an activity.
 
 - **Category:** Data Display
 - **Figma section:** Web, E. Data Display
 - **Figma node:** [49085:5491](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49085-5491)
 - **React:** `ActivityTimeline` in `design-system/src/components/DataDisplay/ActivityTimeline.jsx`
 - **Variants:** none
+- **Properties:** none
 - **States:** default only
-- **Note:** in React, `ActivityTimeline` opens it. There is no separate component to import.
+- **Note:** in React, `ActivityTimeline` opens this menu when `onHistory` or `onEdit` is passed. There is no separate component to import.
 - **Dependencies:** `Forms/Dropdown/Menu Item`, `Icons/History`, `Icons/Edit Line`
 
 #### Data Display/History Accordion
