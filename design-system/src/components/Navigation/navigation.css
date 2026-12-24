@@ -23,18 +23,21 @@
 .cl-bell { color: var(--cl-black-900); }
 .cl-profile > svg { color: var(--cl-black-700); }
 .cl-bell i { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cl-primary-600); }
-.cl-header-actions { gap: 8px; }
-.cl-header .cl-button { height: 36px; gap: 8px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.cl-header-actions { gap: 6px; }
+.cl-header .cl-button.is-medium { height: 28px; gap: 6px; padding: 0 12px 0 10px; border-radius: 8px; font-size: 12px; font-weight: 500; }
+.cl-header .cl-button.is-medium svg { width: 16px; height: 16px; }
 .cl-header-icons + *, .cl-header-actions + * { position: relative; margin-left: 25px; }
-:is(.cl-header-icons, .cl-header-actions) + *::before { content: ''; position: absolute; top: 6px; left: -13px; width: 1px; height: 24px; background: var(--cl-black-200); }
-.cl-profile { height: 36px; flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--cl-black-900); }
+:is(.cl-header-icons, .cl-header-actions) + *::before { content: ''; position: absolute; top: calc(50% - 12px); left: -13px; width: 1px; height: 24px; background: var(--cl-black-200); }
+.cl-profile { height: 28px; flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--cl-black-900); }
 .cl-avatar { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50px; background: var(--cl-black-100); color: var(--cl-black-900); font-size: 14px; line-height: 22px; }
-.cl-profile .cl-avatar { width: 36px; height: 36px; background: var(--cl-primary-600); color: #fff; font-weight: 500; }
+.cl-profile .cl-avatar { width: 28px; height: 28px; font-size: 12px; background: var(--cl-primary-600); color: #fff; font-weight: 500; }
 @container (max-width: 859px) {
-  .cl-header .cl-button { width: 36px; padding: 0; }
-  .cl-header .cl-button span { display: none; }
+  .cl-header .cl-button.is-medium { width: 28px; padding: 0; }
+  .cl-header .cl-button.is-medium span { display: none; }
 }
 @container (max-width: 599px) {
+  /* Large enough for a finger. */
+  .cl-header .cl-button.is-medium, .cl-profile .cl-avatar { width: 36px; height: 36px; }
   .cl-header > div { padding: 0 12px; }
   .cl-header-title { margin-right: 4px; }
   .cl-header-title h1 { font-size: 16px; line-height: 20px; white-space: normal; }
