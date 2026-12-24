@@ -19,13 +19,13 @@ export function Pagination({ count, page, defaultPage = 1, onChange }) {
   return (
     <nav className="cl-pagination" aria-label="Pagination">
       <button type="button" aria-label="Previous page" disabled={current <= 1} onClick={() => go(current - 1)}>
-        <LeftCaret size={16} />
+        <LeftCaret size={12} />
         Prev
       </button>
       {pages.map((p, i) => <PaginationItem key={i} label={String(p)} state={p === current ? 'Current' : p === '...' ? 'Ellipsis' : 'Default'} onClick={() => go(p)} />)}
       <button type="button" aria-label="Next page" disabled={current >= count} onClick={() => go(current + 1)}>
         Next
-        <RightCaret size={16} />
+        <RightCaret size={12} />
       </button>
     </nav>
   );
