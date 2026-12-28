@@ -76,6 +76,15 @@ const CARD_TITLES = { Ready: 'Ready records', Duplicate: 'Duplicate records', Fa
 
 const demo = (file, name, render) => ({ file: `src/components/${file}.jsx`, name, render });
 
+const mobile = (file, name, render) => demo(`Mobile/${file}`, `Mobile${name}`, render);
+const entry = <C.MobileHistoryEntry day="23" weekday="Sun" title="Pasture Movement" lines={['Moved to: North field', 'Animal count: 20']} />;
+
+// A card whose check can be ticked.
+function Selectable({ selected, children }) {
+  const [on, setOn] = useState(selected);
+  return children({ selected: on, onSelect: (next) => setOn(next ? 'Yes' : 'No') });
+}
+
 // One entry per Figma component: its source file, its export and the Figma example for a variant.
 export const DEMOS = {
   'Foundations/Logo/Default': demo('Foundations/Logo', 'Logo', () => <C.Logo />),
@@ -214,13 +223,84 @@ export const DEMOS = {
   'States/Empty State/Default': demo('States/EmptyState', 'EmptyState', () => <C.EmptyState title="No Records Available" description="Explain why the list is empty and what to do next." />),
   'States/Locked State/Default': demo('States/LockedState', 'LockedState', () => <C.LockedState message="You don't have access to this feature in your current subscription tier. Upgrade to use it in Cattlytics." secondaryAction="Watch Video Tutorial" primaryAction="View Subscription Plan" />),
   'States/Spinner/Default': demo('States/Spinner', 'Spinner', () => <C.Spinner />),
+
+  'Mobile/Navigation/Status Bar': mobile('Navigation', 'StatusBar', () => <C.MobileStatusBar />),
+  'Mobile/Navigation/Home Indicator': mobile('Navigation', 'HomeIndicator', () => <C.MobileHomeIndicator />),
+  'Mobile/Navigation/Header': mobile('Navigation', 'Header', (v) => <C.MobileHeader type={v.Type} />),
+  'Mobile/Navigation/Tabs': mobile('Navigation', 'Tabs', (v) => <C.MobileTabs key={v.Count} items={{ 2: ['Summary', 'History'], 3: ['Details', 'Animals', 'Containers'], 4: ['Details', 'Timeline', 'AI Chat', 'Pedigree'] }[v.Count]} />),
+  'Mobile/Navigation/Tabs/Item': mobile('Navigation', 'TabItem', (v) => <C.MobileTabItem label="Tab label" state={v.State} />),
+  'Mobile/Navigation/Bottom Navigation': mobile('Navigation', 'BottomNavigation', (v) => <C.MobileBottomNavigation key={v.Active} defaultActive={v.Active} badge="10" />),
+  'Mobile/Navigation/Bottom Navigation/Item': mobile('Navigation', 'BottomNavigationItem', (v) => <C.MobileBottomNavigationItem label="Label" state={v.State} />),
+  'Mobile/Icons/Cow Filled': { file: 'src/components/Mobile/icons.jsx', name: 'MobileCowFilled', render: () => <C.MobileCowFilled color="#1F9A63" /> },
+  'Mobile/Navigation/Menu Item': mobile('Navigation', 'MenuItem', (v) => <C.MobileMenuItem type={v.Type} label={v.Type === 'Sign Out' ? 'Sign Out' : 'Menu item'} />),
+  'Mobile/Navigation/Section Pill': mobile('Navigation', 'SectionPill', (v) => <C.MobileSectionPill label="Section" state={v.State} />),
+  'Mobile/Navigation/Period Pill': mobile('Navigation', 'PeriodPill', (v) => <C.MobilePeriodPill label="6 Months" state={v.State} />),
+  'Mobile/Navigation/Stepper/Item': mobile('Navigation', 'StepperItem', (v) => <C.MobileStepperItem number="02" state={v.State} />),
+  'Mobile/Navigation/Stepper': mobile('Navigation', 'Stepper', () => <C.MobileStepper />),
+
+  'Mobile/Actions/Button': mobile('Actions', 'Button', (v) => <C.MobileButton type={v.Type} size={v.Size}>Button label</C.MobileButton>),
+  'Mobile/Actions/Sync Button': mobile('Actions', 'SyncButton', () => <C.MobileSyncButton />),
+  'Mobile/Actions/Floating Button': mobile('Actions', 'FloatingButton', () => <C.MobileFloatingButton>Add Group</C.MobileFloatingButton>),
+  'Mobile/Actions/Text Link': mobile('Actions', 'TextLink', () => <C.MobileTextLink />),
+  'Mobile/Actions/Social Button': mobile('Actions', 'SocialButton', (v) => <C.MobileSocialButton provider={v.Provider} />),
+  'Mobile/Actions/Assistant Button': mobile('Actions', 'AssistantButton', () => <C.MobileAssistantButton />),
+  'Mobile/Actions/Bottom Actions': mobile('Actions', 'BottomActions', (v) => <C.MobileBottomActions type={v.Type} action={v.Type === 'One Button' ? 'Add Record' : 'Save'} />),
+  'Mobile/Actions/Selection Bar': mobile('Actions', 'SelectionBar', (v) => <C.MobileSelectionBar type={v.Type} />),
+
+  'Mobile/Forms/Input': mobile('Forms', 'Input', (v) => <C.MobileInput key={v.Type + v.State} type={v.Type} options={['30 minutes', '60 minutes', '90 minutes']} required defaultValue={v.State === 'Filled' ? { Text: 'Testing ATY 015', Select: '60 minutes', Date: '23 Oct, 2023', Unit: '400', Password: 'password' }[v.Type] : ''} />),
+  'Mobile/Forms/Text Area': mobile('Forms', 'TextArea', () => <C.MobileTextArea defaultValue="Lorem ipsum" />),
+  'Mobile/Forms/Search': mobile('Forms', 'Search', (v) => <C.MobileSearch background={v.Background} />),
+  'Mobile/Forms/Radio Card': mobile('Forms', 'RadioCard', (v) => <C.MobileRadioCard key={v.Selected} label="Option title" defaultChecked={v.Selected === 'Yes'} />),
+  'Mobile/Forms/Selection Check': mobile('Forms', 'SelectionCheck', (v) => <C.MobileSelectionCheck key={v.Selected} defaultChecked={v.Selected === 'Yes'} />),
+  'Mobile/Forms/Toggle Row': mobile('Forms', 'ToggleRow', (v) => <C.MobileToggleRow key={v.On} label="Show individual weights" defaultChecked={v.On === 'Yes'} />),
+  'Mobile/Forms/File Upload': mobile('Forms', 'FileUpload', () => <C.MobileFileUpload />),
+  'Mobile/Forms/Weight Row': mobile('Forms', 'WeightRow', () => <C.MobileWeightRow tag="EAR-1234567" defaultValue="400" />),
+
+  'Mobile/Data Display/Info Chip': mobile('DataDisplay', 'InfoChip', () => <C.MobileInfoChip>100 acres</C.MobileInfoChip>),
+  'Mobile/Data Display/Status Chip': mobile('DataDisplay', 'StatusChip', (v) => <C.MobileStatusChip status={v.Status} detail="Reference" />),
+  'Mobile/Data Display/Ear Tag': mobile('DataDisplay', 'EarTag', () => <C.MobileEarTag>EAR-1234567</C.MobileEarTag>),
+  'Mobile/Data Display/Count Chip': mobile('DataDisplay', 'CountChip', (v) => <C.MobileCountChip tone={v.Tone}>+13</C.MobileCountChip>),
+  'Mobile/Data Display/Section Header': mobile('DataDisplay', 'SectionHeader', () => <C.MobileSectionHeader title="Section title" />),
+  'Mobile/Data Display/Animal Card': mobile('DataDisplay', 'AnimalCard', (v) => <Selectable key={v.Selected} selected={v.Selected}>{(props) => <C.MobileAnimalCard tag="2839123247654327" detail="Pregnant" {...props} />}</Selectable>),
+  'Mobile/Data Display/Location Card': mobile('DataDisplay', 'LocationCard', () => <C.MobileLocationCard name="North field" area="100 acres" capacity="138/200" fill={55} />),
+  'Mobile/Data Display/Group Card': mobile('DataDisplay', 'GroupCard', () => <C.MobileGroupCard name="Fresh Group" initials="FG" animals="120 Animals" />),
+  'Mobile/Data Display/Plan Card': mobile('DataDisplay', 'PlanCard', () => <C.MobilePlanCard name="Cow Plan" animals="20" />),
+  'Mobile/Data Display/Finance Card': mobile('DataDisplay', 'FinanceCard', (v) => <Selectable key={v.Type + v.Selected} selected={v.Selected}>{(props) => <C.MobileFinanceCard type={v.Type} title={v.Type === 'Income' ? 'Sale of Cattle' : 'Breeding Costs'} date="23 Jan, 2023" amount="$230" {...props} />}</Selectable>),
+  'Mobile/Data Display/List Row': mobile('DataDisplay', 'ListRow', (v) => <C.MobileListRow type={v.Type}>{v.Type === 'Locked' ? 'Fixed option' : 'Your option'}</C.MobileListRow>),
+  'Mobile/Data Display/Action Card': mobile('DataDisplay', 'ActionCard', () => <C.MobileActionCard title="Upload EID File" description="Upload a CSV or XLSX file to import EID tags (max size 50 MB)" action="Upload File" />),
+  'Mobile/Data Display/Tracker Tile': mobile('DataDisplay', 'TrackerTile', (v) => <C.MobileTrackerTile tint={v.Tint} value="20" label="Pregnancy check required" />),
+  'Mobile/Data Display/Stat Card': mobile('DataDisplay', 'StatCard', () => <C.MobileStatCard value="120" label="Cows" />),
+  'Mobile/Data Display/Task Count': mobile('DataDisplay', 'TaskCount', () => <C.MobileTaskCount period="TODAY">4 tasks</C.MobileTaskCount>),
+  'Mobile/Data Display/Due Counts': mobile('DataDisplay', 'DueCounts', () => <C.MobileDueCounts now="04" soon="04" later="04" />),
+  'Mobile/Data Display/Activity Card': mobile('DataDisplay', 'ActivityCard', (v) => <C.MobileActivityCard title="Breeding" description="Record production details in Cattlytics to track breeding." {...(v.Content === 'Animals' ? { animals: '09 Animals' } : { tags: ['EAR-1234567', 'EAR-1234567'] })} />),
+  'Mobile/Data Display/History Entry': mobile('DataDisplay', 'HistoryEntry', () => entry),
+  'Mobile/Data Display/History Month': mobile('DataDisplay', 'HistoryMonth', (v) => <C.MobileHistoryMonth key={v.Open} month="October 2021" count="3 Activities" defaultOpen={v.Open === 'Yes'}>{entry}</C.MobileHistoryMonth>),
+  'Mobile/Data Display/Notification Item': mobile('DataDisplay', 'NotificationItem', (v) => <C.MobileNotificationItem state={v.State} title="Calving Reminder" earTag="EAR-1234567" time="6 h" message="Prepare for the upcoming breeding activity. Act now for a smooth and successful calving process." />),
+  'Mobile/Data Display/Detail Card': mobile('DataDisplay', 'DetailCard', () => <C.MobileDetailCard rows={[['Name:', 'North field'], ['Location Type:', 'Farm Grounds'], ['Total Area:', '200 acres'], ['Total Capacity:', '138/200'], ['Ownership:', 'Owned']]} />),
+  'Mobile/Data Display/Finance Summary': mobile('DataDisplay', 'FinanceSummary', () => <C.MobileFinanceSummary total="-$150" groups={[{ label: 'Income', amount: '$300', items: [['Sale of Cattle', '$200'], ['Pasture Rent', '$50'], ['Product Sales', '$50']] }, { label: 'Expense', amount: '$450', items: [['Purchased Cattle', '$400'], ['Breeding Costs', '$50']] }]} />),
+  'Mobile/Data Display/Calving Record': mobile('DataDisplay', 'CalvingRecord', () => <C.MobileCalvingRecord date="Jan 26, 2025" calf="EAR-123456" sire="EAR-45678" ease="Easy" />),
+  'Mobile/Data Display/Detail Row': mobile('DataDisplay', 'DetailRow', () => <C.MobileDetailRow label="Label:" value="Value" />),
+  'Mobile/Data Display/Summary Line': mobile('DataDisplay', 'SummaryLine', (v) => <C.MobileSummaryLine type={v.Type} label="Label" amount="$200" />),
+  'Mobile/Data Display/Current Plan': mobile('DataDisplay', 'CurrentPlan', () => <C.MobileCurrentPlan price="$11.99" animals="20-99 Animals" due="Due on: 2 March 2024" />),
+  'Mobile/Data Display/Subscription Card': mobile('DataDisplay', 'SubscriptionCard', () => <C.MobileSubscriptionCard plan="Monthly Plan" price="$11.99" animals="20-99 Animals" due="Payment due on: 2 March 2024" note="Your plan will automatically renew. You can cancel the subscription anytime." />),
+  'Mobile/Data Display/Set-up Step Card': mobile('DataDisplay', 'SetupStepCard', () => <C.MobileSetupStepCard step="STEP 02" status="In Progress" title="Pastures" description="What this step sets up and why it is useful." added="02 Pastures Added" action="Add Pastures" />),
+  'Mobile/Data Display/Calendar Day': mobile('DataDisplay', 'CalendarDay', (v) => <C.MobileCalendarDay weekday="Mon" date="12" state={v.State} />),
+  'Mobile/Data Display/Calendar Event': mobile('DataDisplay', 'CalendarEvent', (v) => <C.MobileCalendarEvent type={v.Type}>Breeding</C.MobileCalendarEvent>),
+
+  'Mobile/Feedback/Bottom Sheet': mobile('Feedback', 'BottomSheet', () => <Reopen>{(close) => <C.MobileBottomSheet title="Delete Activity" message="Are you sure you want to delete this activity?" onCancel={close} onAction={close} />}</Reopen>),
+  'Mobile/Feedback/Assistant Popover': mobile('Feedback', 'AssistantPopover', () => <Reopen>{(close) => <C.MobileAssistantPopover items={['Add and find cattle', 'Record activities', 'Answer questions about your herd']} onClose={close} onAction={close} />}</Reopen>),
+  'Mobile/Feedback/Alert Banner': mobile('Feedback', 'AlertBanner', () => <C.MobileAlertBanner>OVERDUE CALVING</C.MobileAlertBanner>),
+  'Mobile/Feedback/Reader Banner': mobile('Feedback', 'ReaderBanner', () => <C.MobileReaderBanner />),
+  'Mobile/Feedback/Device Banner': mobile('Feedback', 'DeviceBanner', () => <C.MobileDeviceBanner />),
+  'Mobile/States/Empty Card': mobile('States', 'EmptyCard', (v) => <C.MobileEmptyCard content={v.Content} />),
+  'Mobile/States/Importing': mobile('States', 'Importing', () => <C.MobileImporting />),
 };
 
 // "Icons/Bell Filled" -> BellFilled
 export const iconExport = (name) => name.slice('Icons/'.length).replace(/(^|[ -])(\w)/g, (_, __, letter) => letter.toUpperCase());
 
 export function demoFor(item) {
-  if (item.category !== 'Icons') return DEMOS[item.name];
+  if (item.category !== 'Icons' || item.name.startsWith('Mobile/')) return DEMOS[item.name];
   const name = iconExport(item.name);
   const Icon = I[name];
   return { file: 'src/components/Icons/index.jsx', name, render: () => <Icon /> };

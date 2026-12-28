@@ -66,7 +66,7 @@ export function DetailPage({ item, mobile }) {
   const keys = Object.keys(options[0]);
   const values = (key) => [...new Set(options.map((o) => o[key]))];
   const width = variant.w;
-  const source = item.ref || mobile ? null : demoFor(item);
+  const source = item.ref ? null : demoFor(item);
   const tooWide = width > room;
   const scale = item.category === 'Icons' ? 4 : zoom === 'fit' ? Math.min(1, room / width) : 1;
   const usedIn = item.ref ? [] : items.filter((o) => o.deps.includes(item.name)).map((o) => o.name);
@@ -75,7 +75,6 @@ export function DetailPage({ item, mobile }) {
   const next = siblings[siblings.indexOf(item) + 1];
 
   const details = [
-    mobile && ['React component', 'Not built yet. This is the Figma design.'],
     source && ['React component', <code>{`${source.name} in design-system/${source.file}`}</code>],
     ['Figma section', `${item.section} / ${item.group}`],
     item.node && ['Figma node', item.node],
@@ -124,7 +123,7 @@ export function DetailPage({ item, mobile }) {
           {item.category === 'Icons' && !mobile && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'), item.id)} />}
         </div>
       </div>
-      {!item.ref && !mobile && (
+      {!item.ref && (
         <div className="code" key={variant.name}>
           <code id="snip">{promptFor(item, variant, source)}</code>
           <CopyButton item={item} what="prompt" text={promptFor(item, variant, source)} />

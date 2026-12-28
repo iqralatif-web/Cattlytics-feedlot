@@ -23,8 +23,8 @@ function Card({ item }) {
 // The Figma library has no copy icon, so this one belongs to the page only.
 const COPY = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" /></svg>;
 
-// `svg` is set where a component is only a picture from Figma.
-const isIcon = (o) => o.category === 'Icons' && !o.variants[0].svg;
+// The one mobile icon is a component of its own, shown as a card.
+const isIcon = (o) => o.name.startsWith('Icons/');
 
 function IconTile({ item }) {
   const [state, copy] = useCopy();
@@ -58,7 +58,7 @@ function Grid({ items }) {
 }
 
 function intro(category, components, mobile) {
-  if (mobile) return `${components.length} mobile app component${components.length === 1 ? '' : 's'}${category ? '' : ' from the Cattlytics Figma library'}. Shown as in Figma, not built in React yet.`;
+  if (mobile) return `${components.length} mobile app component${components.length === 1 ? '' : 's'}${category ? '' : ' from the Cattlytics Figma library'}. Open one to see its variants.`;
   const icons = components.filter((o) => o.category === 'Icons').length;
   const count = components.length - icons;
   if (!category)
