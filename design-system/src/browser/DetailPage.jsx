@@ -45,7 +45,7 @@ function ComponentLinks({ names }) {
   );
 }
 
-export function DetailPage({ item }) {
+export function DetailPage({ item, mobile }) {
   const { items } = useContext(LibraryContext);
   const [picked, setPicked] = useState(0);
   const [zoom, setZoom] = useState('fit');
@@ -66,7 +66,7 @@ export function DetailPage({ item }) {
   const keys = Object.keys(options[0]);
   const values = (key) => [...new Set(options.map((o) => o[key]))];
   const width = variant.w;
-  const source = item.ref ? null : demoFor(item);
+  const source = item.ref || mobile ? null : demoFor(item);
   const tooWide = width > room;
   const scale = item.category === 'Icons' ? 4 : zoom === 'fit' ? Math.min(1, room / width) : 1;
   const usedIn = item.ref ? [] : items.filter((o) => o.deps.includes(item.name)).map((o) => o.name);
@@ -75,6 +75,7 @@ export function DetailPage({ item }) {
   const next = siblings[siblings.indexOf(item) + 1];
 
   const details = [
+    mobile && ['React component', 'Not built yet. This is the Figma design.'],
     source && ['React component', <code>{`${source.name} in design-system/${source.file}`}</code>],
     ['Figma section', `${item.section} / ${item.group}`],
     item.node && ['Figma node', item.node],
@@ -88,11 +89,10 @@ export function DetailPage({ item }) {
   return (
     <>
       <div className="crumb">
-        <a href="#all">All Components</a>
+        <a href={mobile ? '#mobile' : '#all'}>{mobile ? 'All Mobile Components' : 'All Components'}</a>
         <span>/</span>
-        <a href={'#' + slug(item.category)}>{item.category}</a>
-        <span>/</span>
-        <span>{item.group}</span>
+        <a href={'#' + (mobile ? 'mobile-' : '') + slug(item.category)}>{item.category}</a>
+        {!mobile && <><span>/</span><span>{item.group}</span></>}
       </div>
       <h1>{item.name}</h1>
       {item.desc && <p className="lead">{item.desc}</p>}
@@ -113,7 +113,7 @@ export function DetailPage({ item }) {
           {tooWide && <Segmented className="zoom" label="Zoom" options={[['fit', 'Fit'], ['full', '100%']]} value={zoom} onChange={setZoom} />}
           {!item.ref && (
             <span className="n" style={tooWide ? undefined : { marginLeft: 'auto' }}>
-              {variant.w} × {variant.h}px
+              {variant.fw || variant.w} × {variant.fh || variant.h}px
             </span>
           )}
         </div>
@@ -121,10 +121,10 @@ export function DetailPage({ item }) {
           <div>
             <Live key={variant.name} item={item} variant={variant} scale={scale} />
           </div>
-          {item.category === 'Icons' && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'), item.id)} />}
+          {item.category === 'Icons' && !mobile && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'), item.id)} />}
         </div>
       </div>
-      {!item.ref && (
+      {!item.ref && !mobile && (
         <div className="code" key={variant.name}>
           <code id="snip">{promptFor(item, variant, source)}</code>
           <CopyButton item={item} what="prompt" text={promptFor(item, variant, source)} />

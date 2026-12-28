@@ -5,6 +5,7 @@ import { CATEGORIES, closestVariant, componentsIn, indexLibrary, matchesAll, par
 import { addBelow, addBeside, cellsOf, merge, movePiece, moveTo, removeCell, resizeCell, snap, startRows, stepPiece, textOf, tidy, topTexts, withItems, withText } from './screen.js';
 
 const library = indexLibrary(JSON.parse(readFileSync(new URL('../../public/library.json', import.meta.url))));
+const mobile = indexLibrary(JSON.parse(readFileSync(new URL('../../public/mobile.json', import.meta.url))));
 
 test('every entry has a unique address, a known category and sized variants', () => {
   assert.equal(Object.keys(library.byId).length, library.items.length);
@@ -23,17 +24,17 @@ test('choosing a value picks the closest variant that exists', () => {
 });
 
 test('routes, search and prompt', () => {
-  assert.equal(resolveRoute(library, 'data-display').category, 'Data Display');
-  assert.equal(resolveRoute(library, 'nope').category, '');
-  assert.equal(resolveRoute(library, 't-cattle').template.name, 'Manage Cattle');
-  const button = resolveRoute(library, 'c-actions-button').item;
+  assert.equal(resolveRoute({ web: library, mobile }, 'data-display').category, 'Data Display');
+  assert.equal(resolveRoute({ web: library, mobile }, 'nope').category, '');
+  assert.equal(resolveRoute({ web: library, mobile }, 't-cattle').template.name, 'Manage Cattle');
+  const button = resolveRoute({ web: library, mobile }, 'c-actions-button').item;
   assert.equal(button.name, 'Actions/Button');
   assert.equal(library.items.filter((o) => o.category === 'Data Display' && matchesAll(o, 'card locked')).length, 3);
   assert.match(promptFor(button, button.variants[0], { name: 'Button', file: 'src/components/Actions/Button.jsx' }), /"Actions\/Button", variant "Type=Primary.*Button in design-system.*node 48931:2805/);
 });
 
 test('own templates: position, saved copies and broken data', () => {
-  assert.equal(resolveRoute(library, 'my-1').template.own, true);
+  assert.equal(resolveRoute({ web: library, mobile }, 'my-1').template.own, true);
   assert.deepEqual(snap(-20, 101, 200), { x: 0, y: 104 });
   assert.deepEqual(snap(1400, 0, 200), { x: 1240, y: 0 });
   assert.deepEqual(snap(50, 0, 1600), { x: 0, y: 0 });
@@ -129,5 +130,18 @@ test('editable copies of the ready-made screens survive being saved', async () =
   }
 });
 test('the address of a template says whether it is being edited', () => {
-  assert.deepEqual(['my-1', 'my-1.edit'].map((hash) => resolveRoute({ byId: {} }, hash).template).map(({ id, edit }) => [id, edit]), [['my-1', false], ['my-1', true]]);
+  assert.deepEqual(['my-1', 'my-1.edit'].map((hash) => resolveRoute({ web: { byId: {} } }, hash).template).map(({ id, edit }) => [id, edit]), [['my-1', false], ['my-1', true]]);
+});
+
+test('mobile addresses open the mobile app side and leave the web ones alone', () => {
+  const at = (hash) => resolveRoute({ web: library, mobile }, hash);
+  assert.equal(mobile.items.length, 66);
+  assert.deepEqual([at('mobile').category, at('mobile').mobile], ['', true]);
+  assert.equal(at('mobile-data-display').category, 'Data Display');
+  assert.equal(at('mobile-templates').template.all, true);
+  assert.equal(at('mobile-t-cattle').template.page, 'Cattle');
+  const card = at('c-mobile-data-display-animal-card');
+  assert.deepEqual([card.item.name, card.category, card.mobile], ['Mobile/Data Display/Animal Card', 'Data Display', true]);
+  assert.equal(at('data-display').mobile, undefined);
+  for (const item of mobile.items) assert.equal(at(item.id).item, item);
 });

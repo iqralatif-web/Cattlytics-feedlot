@@ -13,6 +13,7 @@ import { UNNAMED } from './BuilderFrame.jsx';
 import { SharedTemplate, ShareDialog, sharedId } from './Shared.jsx';
 import { tidy } from './screen.js';
 import { useSaved } from './useSaved.js';
+import { MobileTemplate, MobileTemplates } from './Mobile.jsx';
 
 const currentHash = () => window.location.hash.slice(1);
 
@@ -26,13 +27,13 @@ function useHash() {
   return hash;
 }
 
-const ancestors = ({ category, item }) => [category, item && !item.ref && item.name.split('/').slice(0, 2).join('/')].filter(Boolean);
+const ancestors = ({ category, item }) => [category, item && !item.ref && item.path.split('/').slice(0, 2).join('/')].filter(Boolean);
 
 export function App(props) {
   const hash = useHash();
   const shared = sharedId(hash);
   if (!shared) return <Browser {...props} hash={hash} />;
-  return <LibraryContext.Provider value={props.library}><SharedTemplate key={shared} id={shared} /></LibraryContext.Provider>;
+  return <LibraryContext.Provider value={props.library.web}><SharedTemplate key={shared} id={shared} /></LibraryContext.Provider>;
 }
 
 function Browser({ library, saved, hash }) {
@@ -65,6 +66,7 @@ function Browser({ library, saved, hash }) {
     // Changing tab keeps the phone menu open, so its list can be used.
     setMenuOpen(menuOpen && !route.template !== !shownRoute.template);
     if (!route.template) setComponents(hash);
+    else if (Boolean(route.mobile) !== Boolean(shownRoute.mobile)) setComponents('');
   }
   useLayoutEffect(() => {
     main.current.scrollTop = 0;
@@ -113,7 +115,7 @@ function Browser({ library, saved, hash }) {
     });
 
   return (
-    <LibraryContext.Provider value={library}>
+    <LibraryContext.Provider value={route.mobile ? library.mobile : library.web}>
       <div className={'app' + (menuOpen ? ' open' : '') + (folded ? ' folded' : '')}>
         <header className="mob">
           <button id="menu" ref={menuButton} aria-label="Open navigation" aria-expanded={menuOpen} aria-controls="side" onClick={() => setMenuOpen(true)}>
@@ -148,7 +150,9 @@ function Browser({ library, saved, hash }) {
           />}
         <div className="toast">{told && <Toast type={told.type}>{told.text}</Toast>}</div>
         <main id="main" ref={main} tabIndex={-1}>
-          {own && route.template.edit ? (
+          {route.mobile && route.template ? (
+            route.template.all ? <MobileTemplates /> : <MobileTemplate template={route.template} />
+          ) : own && route.template.edit ? (
             <Builder
               key={own.id}
               record={own}
@@ -193,9 +197,9 @@ function Browser({ library, saved, hash }) {
           ) : (
             <div className="wrap" id="view">
               {route.item ? (
-                <DetailPage key={route.item.id} item={route.item} />
+                <DetailPage key={route.item.id} item={route.item} mobile={route.mobile} />
               ) : (
-                <ListPage category={route.category} query={query} onQuery={setQuery} />
+                <ListPage category={route.category} mobile={route.mobile} query={query} onQuery={setQuery} />
               )}
             </div>
           )}

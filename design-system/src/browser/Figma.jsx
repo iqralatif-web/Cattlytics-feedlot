@@ -9,7 +9,7 @@ export { Logo } from '../components/Foundations/Logo.jsx';
 export const LibraryContext = createContext(null);
 
 // Draws a reference panel exported from Figma. Exports share internal ids, so each copy gets its own prefix.
-function FigmaSvg({ svg, width, height }) {
+export function FigmaSvg({ svg, width, height }) {
   const prefix = useId().replace(/[^a-zA-Z0-9]/g, '') + '_';
   const html = useMemo(
     () =>
