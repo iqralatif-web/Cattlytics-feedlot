@@ -17,7 +17,6 @@ const views = { logo: [-38, -85, 950], simple: [-25, -10, 1620] };
 const moss = ['#33602f', '#477a47', '#5c9860', '#67a36a', '#6fab73', '#7ab57d', '#8cc28c', '#9fcd9d'];
 const rope = ['#45703f', '#53844f', '#689966', '#70a16e', '#7dad7a', '#94c193', '#a6cea4'];
 const straw = ['#826745', '#9d7954', '#b69169', '#caaa84', '#d8ba95', '#e6d2b6'];
-const felt = ['#0f2319', '#163028', '#1e3d33', '#2b5142'];
 // Points on the speech bubble's circle, at angles in degrees.
 const round = (r, angles) => angles.map((a) => [785 + r * Math.cos(a * Math.PI / 180), 785 + r * Math.sin(a * Math.PI / 180)]);
 const shapes = {
@@ -26,7 +25,6 @@ const shapes = {
   simple: { view: views.simple, greens: moss, points: [[785, 376], [980, 408], [1145, 535], [1245, 740], [1290, 980], [1300, 1200], ...round(705, [45, 60, 75, 90, 105, 120, 135]), [270, 1200], [280, 980], [325, 740], [425, 535], [590, 408]] },
   'simple-crown': { view: views.simple, greens: straw, points: [[815, 350], [850, 268], [890, 214], [940, 200], [990, 238], [1055, 238], [1104, 262], [1124, 330], [1128, 440], [1000, 440], [850, 390]] },
   'simple-brim': { view: views.simple, greens: straw, points: [[706, 288], [738, 264], [778, 292], [850, 372], [980, 424], [1112, 436], [1190, 404], [1226, 424], [1204, 484], [1130, 512], [1030, 514], [920, 488], [826, 434], [746, 370], [710, 328]] },
-  'simple-bow': { view: views.simple, greens: felt, points: [[610, 1042], [648, 1022], [740, 1064], [785, 1066], [830, 1064], [922, 1022], [960, 1042], [966, 1112], [960, 1184], [926, 1204], [830, 1162], [785, 1160], [740, 1162], [644, 1204], [610, 1184], [604, 1112]] },
   'logo-face': { view: views.logo, ovals: [[437, 414, 304, 304, 0]], greens: ramp(300, 200, 100, 50) },
   'logo-ring': { view: views.logo, d: ring },
   'logo-horns': { view: views.logo, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
