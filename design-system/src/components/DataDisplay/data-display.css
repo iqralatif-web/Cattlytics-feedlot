@@ -329,3 +329,13 @@ i.cl-avatar { font-style: normal; }
 .cl-ai-launcher { flex: none; border-radius: 50%; filter: drop-shadow(0 6px 10px rgb(27 28 30 / .32)); pointer-events: auto; }
 .cl-ai button:focus-visible { outline: 2px solid var(--cl-black-900); outline-offset: 2px; }
 .cl-ai form button:focus-visible { outline-offset: -2px; }
+/* Chatbot mascots */
+.cl-mascot { flex: none; display: inline-block; border-radius: 50%; }
+.cl-mascot:focus-visible { outline: 2px solid var(--cl-primary-600); outline-offset: 4px; }
+.cl-mascot svg { overflow: visible; }
+.cl-mascot-shadow { fill: var(--cl-primary-900); opacity: .25; }
+.cl-mascot [class^='cl-mascot-'] { transform-box: fill-box; transform-origin: center; }
+.cl-mascot .cl-mascot-body { transform-origin: 50% 90%; }
+.cl-mascot .cl-mascot-ears { transform-origin: 42% 32%; }
+.cl-mascot .cl-mascot-petals { transform-origin: 48.9% 48.9%; }
+.cl-mascot .cl-mascot-monocle { transform-origin: 90% 90%; }
