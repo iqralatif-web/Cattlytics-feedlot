@@ -54,7 +54,7 @@ const Table = ({ columns, rows }) => (
 
 // onAsk gets the question and gives the answer, or a promise of it: { intro, table: { columns, rows }, text }, or only a text.
 // The intro shows at once, then the table, then the text is typed out. onDownload gets { filename, data }; null hides the button.
-// mascot is one of the Mascot components, such as MascotStar. Without it the chatbot shows the robot.
+// mascot is one of the Mascot components, such as MascotLogo. Without it the chatbot shows the robot.
 export function AiChatbot({
   mascot: Mascot,
   title = 'Ask Cattlytics',

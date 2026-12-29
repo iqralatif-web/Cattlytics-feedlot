@@ -6,7 +6,7 @@ import { TOPS } from '../templates/data.js';
 import { HISTORY } from '../templates/history.js';
 import { SampleChatbot } from '../templates/SampleChatbot.jsx';
 
-const MASCOTS = { 'Logo Outline': C.MascotLogo, 'Logo Filled': C.MascotLogoFilled, Rancher: C.MascotRancher, Star: C.MascotStar, Flower: C.MascotFlower };
+const MASCOTS = { 'Logo Outline': C.MascotLogo, Rancher: C.MascotRancher, 'Rancher Simple': C.MascotRancherSimple };
 const EAR_TAGS = ['Ear-7546', 'Ear-1986', 'Ear-1765'];
 const dark = (Icon) => <Icon color="#1B1C1E" />;
 const FACTS = [

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MascotFlower, MascotLogo, MascotLogoFilled, MascotRancher, MascotStar } from '../src/components';
+import { MascotLogo, MascotRancher, MascotRancherSimple } from '../src/components';
 import { App } from '../src/templates/App.jsx';
 import { SampleChatbot } from '../src/templates/SampleChatbot.jsx';
 import '../src/templates/templates.css';
 import './preview.css';
 
-const variations = [['Logo Outline', MascotLogo], ['Logo Filled', MascotLogoFilled], ['Rancher', MascotRancher], ['Star', MascotStar], ['Flower', MascotFlower]];
+const variations = [['Logo Outline', MascotLogo], ['Rancher', MascotRancher], ['Rancher Simple', MascotRancherSimple]];
 
 function Preview() {
   const [picked, setPicked] = useState(0);

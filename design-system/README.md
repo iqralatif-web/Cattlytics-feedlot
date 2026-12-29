@@ -28,14 +28,14 @@ npm run build    # writes index.html, library.json and templates.html to dist
 
 ## Chatbot mascots
 
-`MascotLogo`, `MascotLogoFilled`, `MascotRancher`, `MascotStar` and `MascotFlower` are five floating buttons that open the chatbot. The two logo ones are smooth and come from the outlines in `Logo.jsx`; the star and the flower were made from a picture. They are not in Figma or in COMPONENTS.md. Each one is its own file in `src/components/DataDisplay/mascots`.
+`MascotLogo`, `MascotRancher` and `MascotRancherSimple` are three floating buttons that open the chatbot. The logo one comes from the outlines in `Logo.jsx`. The rancher is a picture cut into parts, and the simple rancher is drawn after it. They are not in Figma or in COMPONENTS.md. Each one is its own file in `src/components/DataDisplay/mascots`.
 
 ```jsx
-<AiChatbot mascot={MascotStar} onAsk={ask} />
-<MascotStar size={52} label="Ask Cattlytics" onClick={open} />
+<AiChatbot mascot={MascotRancher} onAsk={ask} />
+<MascotRancher size={52} label="Ask Cattlytics" onClick={open} />
 ```
 
-`npx vite mascots --config vite.config.js` opens the Dashboard template with a list of the mascots above it, to try each one as the floating button. That page is published on its own, apart from the library. `mascots/fur.mjs` draws the body pictures again, for example after a green in `tokens.css` changes.
+`npx vite mascots --config vite.config.js` opens the Dashboard template with a list of the mascots above it, to try each one as the floating button. That page is published on its own, apart from the library. `mascots/draw.mjs` draws the logo and the simple rancher again, for example after a green in `tokens.css` changes.
 
 ## Animation
 
