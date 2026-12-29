@@ -18,7 +18,7 @@ export function Mascot({ name, view, fur, size = 52, label = 'Ask Cattlytics', s
 
 export const Fur = ({ src, view: [x, y, side], ...props }) => <image href={src} x={x} y={y} width={side} height={side} {...props} />;
 
-// A shiny black tube: glasses, eyelids and the headphone band. The lighter line is its reflection.
+// A shiny black tube: the monocle and closed eyes. The lighter line is its reflection.
 export const Tube = ({ d, width = 20, shadow = true }) => (
   <>
     {shadow && <path d={d} strokeWidth={width} transform={`translate(4 ${width * .7})`} stroke="var(--cl-primary-900)" opacity=".35" />}
@@ -38,12 +38,5 @@ export const Eye = ({ x, y, rx, ry, turn = 0 }) => (
       <ellipse cx={x + rx * .1} cy={y + ry * .5} rx={rx * .6} ry={ry * .36} fill="var(--cl-primary-700)" />
       <ellipse cx={x - rx * .15} cy={y - ry * .48} rx={rx * .4} ry={ry * .26} fill="#fff" />
     </g>
-  </g>
-);
-
-export const BowTie = ({ d }) => (
-  <g className="cl-mascot-bow">
-    <path d={d} transform="translate(4 14)" fill="var(--cl-primary-900)" opacity=".35" />
-    <path d={d} fill="var(--cl-black-900)" stroke="var(--cl-black-800)" strokeWidth="8" />
   </g>
 );

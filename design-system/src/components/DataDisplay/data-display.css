@@ -337,7 +337,9 @@ i.cl-avatar { font-style: normal; }
 .cl-mascot-shadow { fill: var(--cl-primary-900); opacity: .25; }
 .cl-mascot [class^='cl-mascot-'] { transform-box: fill-box; transform-origin: center; }
 .cl-mascot .cl-mascot-body { transform-origin: 50% 90%; }
-.cl-mascot .cl-mascot-ears { transform-origin: 42% 32%; }
+.cl-mascot .cl-mascot-ears { transform-origin: 50% 80%; }
+.cl-mascot .cl-mascot-tag { transform-origin: 50% 22%; }
+.cl-mascot .cl-mascot-hat { transform-origin: 15% 90%; }
 .cl-mascot .cl-mascot-horns { transform-origin: 50% 45%; }
 .cl-mascot .cl-mascot-petals { transform-origin: 48.9% 48.9%; }
 .cl-mascot .cl-mascot-monocle { transform-origin: 90% 90%; }

@@ -1,4 +1,4 @@
-// Draws the bodies of the chatbot mascots, four furry and the logo ones smooth, in the Cattlytics primary greens, into src/components/DataDisplay/mascots/*.webp.
+// Draws the bodies of the chatbot mascots, the logo ones and the hat smooth and the rest furry, in the Cattlytics primary greens, into src/components/DataDisplay/mascots/*.webp.
 // Needs Playwright installed globally: NODE_PATH=$(npm root -g) node mascots/fur.mjs
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -6,23 +6,31 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const src = new URL('../src/components/', import.meta.url);
 const css = readFileSync(new URL('tokens.css', src), 'utf8');
-const ramp = (...steps) => steps.map((n) => css.match(new RegExp(`--cl-primary-${n}: (#\\w+)`))[1]);
+const colours = (name, ...steps) => steps.map((n) => css.match(new RegExp(`--cl-${name}-${n}: (#\\w+)`))[1]);
+const ramp = (...steps) => colours('primary', ...steps);
+const felt = colours('black', 900, 900, 800, 700, 600);
+const pale = ramp(300, 200, 100, 50);
 const greens = ramp(900, 800, 700, 600, 500, 400, 300, 200);
 // The first two outlines of the logo are its mark: the ring and the horns. The mascot shows them 34 times larger.
 const [ring, horns] = [...readFileSync(new URL('Foundations/Logo.jsx', src), 'utf8').matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 
-// Outlines are traced from the picture of the mascots at 4x. `view` is the same square the component uses as its viewBox.
+// The star and the flower are traced from the picture of the mascots at 4x. `view` is the same square the component uses as its viewBox.
 const views = {
-  bunny: [15, 10, 880], professor: [495, 180, 900], star: [1080, 200, 1100], flower: [340, 190, 940], logo: [-38, -85, 950],
+  // The rancher and the calf are drawn from scratch.
+  own: [0, 0, 900],
+  star: [1080, 200, 1100], flower: [340, 190, 940], logo: [-38, -85, 950],
 };
 const flower = Array.from({ length: 12 }, (_, i) => [800 + 318 * Math.cos(i * Math.PI / 6 + .2), 650 + 318 * Math.sin(i * Math.PI / 6 + .2), 98, 98, 0]);
 const shapes = {
-  'bunny-ears': { view: views.bunny, ovals: [[272, 178, 97, 140, -10], [464, 165, 97, 135, 8]] },
-  bunny: { view: views.bunny, ovals: [[440, 520, 290, 310, -8]] },
-  professor: { view: views.professor, points: [[885, 222], [1010, 262], [1110, 350], [1190, 490], [1265, 640], [1330, 790], [1310, 900], [1210, 950], [1090, 938], [950, 945], [820, 985], [700, 1005], [590, 960], [543, 850], [570, 700], [620, 530], [675, 370], [760, 262]] },
+  rancher: { view: views.own, ovals: [[450, 565, 300, 280, 0]] },
+  'hat-crown': { view: views.own, smooth: true, greens: felt, points: [[450, 95], [540, 48], [625, 120], [668, 380], [450, 445], [232, 380], [275, 120], [360, 48]] },
+  'hat-brim': { view: views.own, smooth: true, greens: felt, points: [[450, 392], [620, 375], [750, 318], [845, 232], [882, 245], [855, 330], [745, 412], [600, 458], [450, 472], [300, 458], [155, 412], [45, 330], [18, 245], [55, 232], [150, 318], [280, 375]] },
+  'calf-ears': { view: views.own, ovals: [[172, 330, 152, 84, -18], [728, 330, 152, 84, 18]] },
+  calf: { view: views.own, ovals: [[450, 400, 248, 285, 0], [450, 640, 218, 185, 0], [395, 128, 52, 70, -24], [470, 105, 52, 74, 10]] },
+  'calf-pale': { view: views.own, greens: pale, ovals: [[450, 660, 196, 140, 0], [566, 375, 108, 128, 12]] },
   star: { view: views.star, points: [[1665, 250], [1790, 285], [1862, 365], [1900, 390], [1990, 405], [2075, 470], [2108, 590], [2095, 690], [2076, 748], [2095, 810], [2118, 900], [2090, 1010], [2000, 1080], [1890, 1095], [1840, 1130], [1780, 1205], [1665, 1247], [1560, 1220], [1490, 1150], [1440, 1095], [1330, 1080], [1230, 1010], [1195, 890], [1215, 790], [1232, 730], [1190, 620], [1145, 520], [1145, 430], [1190, 365], [1270, 350], [1360, 380], [1430, 398], [1475, 365], [1545, 285]] },
   flower: { view: views.flower, ovals: [[800, 650, 330, 330, 0], ...flower] },
-  'logo-face': { view: views.logo, smooth: true, ovals: [[437, 414, 304, 304, 0]], greens: ramp(300, 200, 100, 50) },
+  'logo-face': { view: views.logo, smooth: true, ovals: [[437, 414, 304, 304, 0]], greens: pale },
   'logo-head': { view: views.logo, smooth: true, ovals: [[437, 422, 374, 374, 0]], greens: ramp(900, 800, 800, 700, 600, 500, 400) },
   'logo-ring': { view: views.logo, smooth: true, d: ring },
   'logo-horns': { view: views.logo, smooth: true, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
