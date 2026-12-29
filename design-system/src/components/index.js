@@ -53,7 +53,6 @@ export * from './DataDisplay/Calendar.jsx';
 export * from './DataDisplay/Cards.jsx';
 export * from './DataDisplay/AiChatbot.jsx';
 export * from './DataDisplay/mascots/MascotRancher.jsx';
-export * from './DataDisplay/mascots/MascotCalf.jsx';
 export * from './DataDisplay/mascots/MascotStar.jsx';
 export * from './DataDisplay/mascots/MascotFlower.jsx';
 export * from './DataDisplay/mascots/MascotLogoFilled.jsx';

@@ -6,31 +6,29 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const src = new URL('../src/components/', import.meta.url);
 const css = readFileSync(new URL('tokens.css', src), 'utf8');
-const colours = (name, ...steps) => steps.map((n) => css.match(new RegExp(`--cl-${name}-${n}: (#\\w+)`))[1]);
-const ramp = (...steps) => colours('primary', ...steps);
-const felt = colours('black', 900, 900, 800, 700, 600);
-const pale = ramp(300, 200, 100, 50);
+const ramp = (...steps) => steps.map((n) => css.match(new RegExp(`--cl-primary-${n}: (#\\w+)`))[1]);
 const greens = ramp(900, 800, 700, 600, 500, 400, 300, 200);
 // The first two outlines of the logo are its mark: the ring and the horns. The mascot shows them 34 times larger.
 const [ring, horns] = [...readFileSync(new URL('Foundations/Logo.jsx', src), 'utf8').matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 
 // The star and the flower are traced from the picture of the mascots at 4x. `view` is the same square the component uses as its viewBox.
 const views = {
-  // The rancher and the calf are drawn from scratch.
-  own: [0, 0, 900],
+  rancher: [35, 25, 860],
   star: [1080, 200, 1100], flower: [340, 190, 940], logo: [-38, -85, 950],
 };
 const flower = Array.from({ length: 12 }, (_, i) => [800 + 318 * Math.cos(i * Math.PI / 6 + .2), 650 + 318 * Math.sin(i * Math.PI / 6 + .2), 98, 98, 0]);
+// The rolled edge of the rancher's hat: a slightly bent tube, tilted by 20 degrees.
+const cuff = Array.from({ length: 41 }, (_, i) => {
+  const x = (i - 20) * 6.4, y = 22 - 22 * (x / 128) ** 2;
+  return [580 + .94 * x - .34 * y, 318 + .34 * x + .94 * y, 48, 48, 0];
+});
 const shapes = {
-  rancher: { view: views.own, ovals: [[450, 565, 300, 280, 0]] },
-  'hat-crown': { view: views.own, smooth: true, greens: felt, points: [[450, 95], [540, 48], [625, 120], [668, 380], [450, 445], [232, 380], [275, 120], [360, 48]] },
-  'hat-brim': { view: views.own, smooth: true, greens: felt, points: [[450, 392], [620, 375], [750, 318], [845, 232], [882, 245], [855, 330], [745, 412], [600, 458], [450, 472], [300, 458], [155, 412], [45, 330], [18, 245], [55, 232], [150, 318], [280, 375]] },
-  'calf-ears': { view: views.own, ovals: [[172, 330, 152, 84, -18], [728, 330, 152, 84, 18]] },
-  calf: { view: views.own, ovals: [[450, 400, 248, 285, 0], [450, 640, 218, 185, 0], [395, 128, 52, 70, -24], [470, 105, 52, 74, 10]] },
-  'calf-pale': { view: views.own, greens: pale, ovals: [[450, 660, 196, 140, 0], [566, 375, 108, 128, 12]] },
+  rancher: { view: views.rancher, ovals: [[450, 565, 300, 280, 0]] },
+  'hat-crown': { view: views.rancher, smooth: true, ovals: [[596, 286, 140, 124, 20]], greens: ramp(500, 400, 300, 200, 100) },
+  'hat-brim': { view: views.rancher, smooth: true, ovals: cuff, greens: ramp(400, 300, 200, 100, 50) },
   star: { view: views.star, points: [[1665, 250], [1790, 285], [1862, 365], [1900, 390], [1990, 405], [2075, 470], [2108, 590], [2095, 690], [2076, 748], [2095, 810], [2118, 900], [2090, 1010], [2000, 1080], [1890, 1095], [1840, 1130], [1780, 1205], [1665, 1247], [1560, 1220], [1490, 1150], [1440, 1095], [1330, 1080], [1230, 1010], [1195, 890], [1215, 790], [1232, 730], [1190, 620], [1145, 520], [1145, 430], [1190, 365], [1270, 350], [1360, 380], [1430, 398], [1475, 365], [1545, 285]] },
   flower: { view: views.flower, ovals: [[800, 650, 330, 330, 0], ...flower] },
-  'logo-face': { view: views.logo, smooth: true, ovals: [[437, 414, 304, 304, 0]], greens: pale },
+  'logo-face': { view: views.logo, smooth: true, ovals: [[437, 414, 304, 304, 0]], greens: ramp(300, 200, 100, 50) },
   'logo-head': { view: views.logo, smooth: true, ovals: [[437, 422, 374, 374, 0]], greens: ramp(900, 800, 800, 700, 600, 500, 400) },
   'logo-ring': { view: views.logo, smooth: true, d: ring },
   'logo-horns': { view: views.logo, smooth: true, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },

@@ -17,9 +17,7 @@
 @keyframes cl-mascot-float { 50% { transform: translateY(-4%); } }
 @keyframes cl-mascot-shadow { 50% { transform: scale(.8); opacity: .15; } }
 @keyframes cl-mascot-blink { 0%, 44%, 50%, 90%, 96%, to { transform: none; } 47%, 93% { transform: scaleY(0); } }
-@keyframes cl-mascot-hat { 0%, 22%, 52%, to { transform: none; } 30%, 44% { transform: translateY(-9%) rotate(-13deg); } }
-@keyframes cl-mascot-tag { 0%, 60%, to { transform: none; } 15%, 35% { transform: rotate(14deg); } 25%, 48% { transform: rotate(-12deg); } }
-@keyframes cl-mascot-ears { 0%, 40%, to { transform: none; } 10%, 30% { transform: rotate(-7deg); } 20% { transform: rotate(7deg); } }
+@keyframes cl-mascot-hat { 0%, 22%, 52%, to { transform: none; } 30%, 44% { transform: translateY(-5%) rotate(-12deg); } }
 @keyframes cl-mascot-tilt { 0%, 15%, 85%, to { transform: none; } 30%, 60% { transform: rotate(-6deg); } }
 @keyframes cl-mascot-wiggle { 0%, 70%, to { transform: none; } 76%, 88% { transform: rotate(-7deg); } 82%, 94% { transform: rotate(7deg); } }
 @keyframes cl-mascot-sway { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
@@ -66,11 +64,9 @@
   .cl-mascot-shadow { animation: cl-mascot-shadow 3s ease-in-out infinite; }
   .cl-mascot-blink { animation: cl-mascot-blink 6s ease-in-out infinite; }
   .cl-mascot-moustache { animation: cl-mascot-wiggle 6s ease-in-out infinite; }
-  .cl-mascot-ears { animation: cl-mascot-ears 3s ease-in-out infinite; }
-  .cl-mascot.is-calf .cl-mascot-body { animation: cl-mascot-tilt 6s ease-in-out infinite; }
   .cl-mascot.is-star .cl-mascot-body { animation: cl-mascot-sway 3s ease-in-out infinite; }
+  .cl-mascot-sprout { animation: cl-mascot-wiggle 3s ease-in-out infinite; }
   .cl-mascot-hat { animation: cl-mascot-hat 6s ease-in-out infinite; }
-  .cl-mascot-tag { animation: cl-mascot-tag 3s ease-in-out infinite; }
   .cl-mascot-petals { animation: cl-mascot-petals 6s ease-in-out infinite; }
   .cl-mascot-monocle { animation: cl-mascot-monocle 6s ease-in-out infinite; }
   .cl-mascot.is-logo-filled .cl-mascot-body { animation: cl-mascot-hop 3s ease-in-out infinite; }
