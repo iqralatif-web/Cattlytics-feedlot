@@ -7,7 +7,7 @@ import { Eye, Mascot, Part } from './Mascot.jsx';
 
 const VIEW = [-25, -10, 1620];
 
-// The rancher without its fur, in the colours of its picture: a hat, ears and eyes in a speech bubble. Tips its hat and blinks.
+// The rancher without its fur, in the colours of its picture: a hat, ears, eyes and a smile in a speech bubble. Tips its hat and blinks.
 export const MascotRancherSimple = (props) => (
   <Mascot name="rancher-simple" view={VIEW} {...props}>
     <circle cx="785" cy="785" r="690" fill="#eee7da" />
@@ -18,6 +18,8 @@ export const MascotRancherSimple = (props) => (
     <Part src={bubble} view={VIEW} />
     <Eye x={572} y={800} rx={76} ry={84} glow="var(--cl-black-800)" />
     <Eye x={998} y={800} rx={76} ry={84} glow="var(--cl-black-800)" />
+    <path d="M708 862Q785 892 862 862Q858 958 785 958Q712 958 708 862Z" fill="#6b2320" stroke="#2f5a2c" strokeWidth="12" strokeLinejoin="round" />
+    <path d="M734 932Q785 886 836 932Q816 952 785 952Q754 952 734 932Z" fill="#e2675f" />
     <ellipse cx="945" cy="490" rx="205" ry="44" transform="rotate(17 945 490)" fill="#224923" opacity=".4" />
     <g className="cl-mascot-hat">
       <Part src={crown} view={VIEW} />
