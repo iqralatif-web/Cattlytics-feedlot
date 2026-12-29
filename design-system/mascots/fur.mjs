@@ -19,12 +19,12 @@ const views = {
 const flower = Array.from({ length: 12 }, (_, i) => [800 + 318 * Math.cos(i * Math.PI / 6 + .2), 650 + 318 * Math.sin(i * Math.PI / 6 + .2), 98, 98, 0]);
 // The rolled edge of the rancher's hat: a slightly bent tube, tilted by 20 degrees.
 const cuff = Array.from({ length: 41 }, (_, i) => {
-  const x = (i - 20) * 6.4, y = 22 - 22 * (x / 128) ** 2;
-  return [580 + .94 * x - .34 * y, 318 + .34 * x + .94 * y, 48, 48, 0];
+  const x = (i - 20) * 7.7, y = 22 - 22 * (x / 154) ** 2;
+  return [576 + .94 * x - .34 * y, 318 + .34 * x + .94 * y, 48, 48, 0];
 });
 const shapes = {
   rancher: { view: views.rancher, ovals: [[450, 565, 300, 280, 0]] },
-  'hat-crown': { view: views.rancher, smooth: true, ovals: [[596, 286, 140, 124, 20]], greens: ramp(500, 400, 300, 200, 100) },
+  'hat-crown': { view: views.rancher, smooth: true, ovals: [[592, 286, 164, 126, 20]], greens: ramp(500, 400, 300, 200, 100) },
   'hat-brim': { view: views.rancher, smooth: true, ovals: cuff, greens: ramp(400, 300, 200, 100, 50) },
   star: { view: views.star, points: [[1665, 250], [1790, 285], [1862, 365], [1900, 390], [1990, 405], [2075, 470], [2108, 590], [2095, 690], [2076, 748], [2095, 810], [2118, 900], [2090, 1010], [2000, 1080], [1890, 1095], [1840, 1130], [1780, 1205], [1665, 1247], [1560, 1220], [1490, 1150], [1440, 1095], [1330, 1080], [1230, 1010], [1195, 890], [1215, 790], [1232, 730], [1190, 620], [1145, 520], [1145, 430], [1190, 365], [1270, 350], [1360, 380], [1430, 398], [1475, 365], [1545, 285]] },
   flower: { view: views.flower, ovals: [[800, 650, 330, 330, 0], ...flower] },

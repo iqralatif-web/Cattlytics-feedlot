@@ -17,14 +17,14 @@ export const MascotRancher = (props) => (
       <Tube width={24} d={ring(560, 590, 92, 92)} />
     </g>
     <g className="cl-mascot-hat">
-      <ellipse cx="562" cy="352" rx="150" ry="46" transform="rotate(20 562 352)" fill="var(--cl-primary-900)" opacity=".35" />
+      <ellipse cx="562" cy="352" rx="176" ry="46" transform="rotate(20 562 352)" fill="var(--cl-primary-900)" opacity=".35" />
       <g className="cl-mascot-sprout" fill="var(--cl-primary-800)">
         <path d="M634 190Q646 160 640 132" stroke="var(--cl-primary-800)" strokeWidth="16" />
         <ellipse cx="612" cy="98" rx="24" ry="48" transform="rotate(-28 612 98)" />
         <ellipse cx="688" cy="116" rx="48" ry="24" transform="rotate(-18 688 116)" />
       </g>
       <Fur src={crown} view={VIEW} />
-      <path d="M634 178Q560 206 528 276M634 178Q672 250 654 340" stroke="var(--cl-primary-400)" strokeWidth="7" />
+      <path d="M634 176Q548 202 512 270M634 176Q682 250 666 344" stroke="var(--cl-primary-400)" strokeWidth="7" />
       <Fur src={brim} view={VIEW} />
     </g>
   </Mascot>
