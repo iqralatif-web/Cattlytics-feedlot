@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Mascot } from './Mascot.jsx';
+import { Eye, Mascot } from './Mascot.jsx';
 
 // The logo character and the simple rancher in flat 2D: one colour and one shadow tone for each part, and no pictures.
 
@@ -50,54 +50,71 @@ const FlatEye = ({ x, y, rx, ry }) => (
 );
 
 const BUBBLE = [-25, -10, 1620];
-const bubble = smooth([...Array.from({ length: 33 }, (_, i) => (142 + i * 10.1) * Math.PI / 180).map((a) => [785 + 708 * Math.cos(a), 785 + 708 * Math.sin(a)]), [410, 1412], [205, 1478], [238, 1310]]);
+// Points on the bubble's circle, at angles in degrees.
+const round = (r, angles) => angles.map((a) => [785 + r * Math.cos(a * Math.PI / 180), 785 + r * Math.sin(a * Math.PI / 180)]);
+const bubble = smooth([...round(708, Array.from({ length: 33 }, (_, i) => 142 + i * 10.1)), [410, 1412], [205, 1478], [238, 1310]]);
 // The speech bubble around a character, which is cut off at its edge.
-const Bubble = ({ paper, line, children }) => (
+const Bubble = ({ paper, line, width, children }) => (
   <>
     <Flat d={bubble} fill={paper}>{children}</Flat>
-    <path d={bubble} stroke={line} strokeWidth="80" />
+    <path d={bubble} stroke={line} strokeWidth={width} />
   </>
 );
 
-const moss = { fill: '#6cab70', shade: '#528c57', by: 26 };
+const moss = { fill: '#6cab70', shade: '#528c57', by: 20 };
 const straw = { fill: '#d6b48a', shade: '#b8925f', by: 14 };
-const RANCHER = [-85, 40, 1740];
-const rancherBody = 'M785 376C1080 376 1190 660 1190 1040C1190 1330 1040 1488 785 1488S380 1330 380 1040C380 660 490 376 785 376Z';
+const RANCHER = [-75, 85, 1720];
+// These outlines are the same as the smooth rancher's in mascots/draw.mjs. The full figure is in the pixels of the picture it was traced from.
+const figure = {
+  body: smooth([[322, 182], [388, 192], [440, 224], [474, 282], [491, 350], [501, 430], [501, 500], [482, 552], [440, 586], [384, 602], [322, 606], [260, 602], [204, 586], [162, 552], [143, 500], [143, 430], [153, 350], [170, 282], [204, 224], [256, 192]]),
+  legs: smooth([[172, 520], [182, 580], [188, 626], [203, 649], [246, 656], [286, 650], [300, 630], [302, 600], [322, 584], [342, 600], [344, 630], [358, 650], [398, 656], [441, 649], [456, 626], [462, 580], [472, 520], [322, 490]]),
+  arm: smooth([[185, 372], [190, 430], [152, 468], [130, 498], [126, 518], [117, 522], [110, 514], [103, 528], [85, 532], [69, 518], [68, 490], [84, 450], [112, 408], [146, 380]]),
+  wave: smooth([[470, 392], [500, 374], [516, 358], [509, 338], [521, 324], [534, 330], [540, 342], [554, 321], [574, 319], [586, 338], [581, 374], [562, 406], [530, 432], [494, 450], [470, 446]]),
+};
+const bust = smooth([[785, 376], [980, 408], [1145, 535], [1245, 740], [1290, 980], [1300, 1200], ...round(705, [45, 60, 75, 90, 105, 120, 135]), [270, 1200], [280, 980], [325, 740], [425, 535], [590, 408]]);
 
-const RancherEars = ({ out }) => [785 - out, 785 + out].map((x) => <Flat key={x} d={oval(x, 600, 118)} {...moss}><circle cx={x} cy="606" r="66" fill="#3f7344" /></Flat>);
+const RancherEars = () => [352, 1220].map((x) => <Flat key={x} d={oval(x, 600, 118, 122)} {...moss} />);
+const InnerEars = () => [356, 1216].map((x) => <circle key={x} cx={x} cy="606" r="66" fill="#3f7344" />);
 const RancherFace = () => (
   <>
-    <FlatEye x={572} y={800} rx={72} ry={82} />
-    <FlatEye x={998} y={800} rx={72} ry={82} />
-    <Flat d="M700 860Q785 892 870 860Q866 970 785 970Q704 970 700 860Z" fill="#6b2320"><ellipse cx="785" cy="972" rx="58" ry="44" fill="#e2675f" /></Flat>
+    {[572, 998].map((x) => <Eye key={x} x={x} y={800} rx={76} ry={84} glow="var(--cl-black-800)" />)}
+    <path d="M708 862Q785 892 862 862Q858 958 785 958Q712 958 708 862Z" fill="#6b2320" stroke="#2f5a2c" strokeWidth="12" />
+    <path d="M734 932Q785 886 836 932Q816 952 785 952Q754 952 734 932Z" fill="#e2675f" />
+    <ellipse cx="945" cy="490" rx="205" ry="44" transform="rotate(17 945 490)" fill={moss.shade} />
     <g className="cl-mascot-hat">
-      <Flat d={smooth([[815, 350], [850, 268], [890, 214], [940, 200], [990, 238], [1055, 238], [1104, 262], [1124, 330], [1128, 440], [1000, 440], [850, 390]])} {...straw}>
-        <path d="M800 336Q940 430 1140 420" stroke="#1c4a37" strokeWidth="46" />
-      </Flat>
+      <Flat d={smooth([[815, 350], [850, 268], [890, 214], [940, 200], [990, 238], [1055, 238], [1104, 262], [1124, 330], [1128, 440], [1000, 440], [850, 390]])} {...straw} />
+      <path d="M812 340Q940 430 1128 420" stroke="#1c4a37" strokeWidth="44" strokeLinecap="butt" />
       <Flat d={smooth([[706, 288], [738, 264], [778, 292], [850, 372], [980, 424], [1112, 436], [1190, 404], [1226, 424], [1204, 484], [1130, 512], [1030, 514], [920, 488], [826, 434], [746, 370], [710, 328]])} {...straw} />
     </g>
   </>
 );
-const RancherHead = ({ d }) => <Flat d={d} {...moss}><ellipse cx="935" cy="490" rx="215" ry="50" transform="rotate(17 935 490)" fill={moss.shade} /></Flat>;
 
 export const MascotRancherFlat = (props) => (
   <Mascot name="rancher-flat" view={RANCHER} {...props}>
-    <RancherEars out={407} />
-    {[625, 945].map((x) => <Flat key={x} d={leg(x, 1340, 1702, 108)} {...moss}><path d={rancherBody} transform="translate(0 34)" fill={moss.shade} /></Flat>)}
-    <Flat d={tube([440, 1000, 66], [245, 1070], [230, 1290, 84])} {...moss} />
-    <g className="cl-mascot-wave" style={{ transformOrigin: '10% 90%' }}>
-      <path d={tube([1390, 930, 40], [1335, 890], [1318, 812, 37])} fill={moss.fill} />
-      <Flat d={tube([1120, 1020, 66], [1430, 1080], [1452, 800, 88])} {...moss} />
+    <RancherEars />
+    <InnerEars />
+    <g transform="translate(-148.6 -157.2) scale(2.918)">
+      {[['legs', 0], ['arm', -8], ['wave', 8]].map(([part, shadow]) => (
+        <g key={part} className={part === 'wave' ? 'cl-mascot-wave' : undefined} style={{ transformOrigin: '10% 90%' }}>
+          <Flat d={figure[part]} {...moss} by={7}>
+            <path d={figure.body} transform={`translate(${shadow} 9)`} fill={moss.shade} />
+            {/* Keeps the shadow tone off the thumb. */}
+            {part === 'wave' && <circle cx="521" cy="338" r="16" fill={moss.fill} />}
+          </Flat>
+        </g>
+      ))}
+      <Flat d={figure.body} {...moss} by={7} />
     </g>
-    <RancherHead d={rancherBody} />
     <RancherFace />
   </Mascot>
 );
 export const MascotRancherFlatBubble = (props) => (
   <Mascot name="rancher-flat-bubble" view={BUBBLE} {...props}>
-    <Bubble paper="#f3ecdf" line={moss.shade}>
-      <RancherEars out={430} />
-      <RancherHead d="M785 376C1130 376 1255 720 1255 1300V1600H315V1300C315 720 440 376 785 376Z" />
+    <Bubble paper="#eee7da" line={moss.shade} width={94}>
+      <path d="M238 1230L215 1470L570 1450Z" fill="#437845" />
+      <RancherEars />
+      <InnerEars />
+      <Flat d={bust} {...moss} />
     </Bubble>
     <RancherFace />
   </Mascot>
@@ -133,7 +150,7 @@ export const MascotLogoFlat = (props) => (
 );
 export const MascotLogoFlatBubble = (props) => (
   <Mascot name="logo-flat-bubble" view={BUBBLE} {...props}>
-    <Bubble paper="var(--cl-primary-50)" line="var(--cl-primary-600)">
+    <Bubble paper="var(--cl-primary-50)" line="var(--cl-primary-600)" width={80}>
       <Flat d={both(785, [[0, 1140], [180, 1165], [285, 1240], [335, 1360], [350, 1560], [0, 1600]])} {...green(400, 24)}><ellipse cx="785" cy="878" rx="437" ry="403" fill="var(--cl-primary-500)" /></Flat>
       <g transform="translate(85 284) scale(1.4)"><LogoHead /></g>
     </Bubble>
