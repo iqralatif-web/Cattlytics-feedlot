@@ -63,7 +63,6 @@
   .cl-mascot-float { animation: cl-mascot-float 3s ease-in-out infinite; }
   .cl-mascot-shadow { animation: cl-mascot-shadow 3s ease-in-out infinite; }
   .cl-mascot-blink { animation: cl-mascot-blink 6s ease-in-out infinite; }
-  .cl-mascot-moustache { animation: cl-mascot-wiggle 6s ease-in-out infinite; }
   .cl-mascot.is-star .cl-mascot-body { animation: cl-mascot-sway 3s ease-in-out infinite; }
   .cl-mascot-sprout { animation: cl-mascot-wiggle 3s ease-in-out infinite; }
   .cl-mascot-hat { animation: cl-mascot-hat 6s ease-in-out infinite; }
