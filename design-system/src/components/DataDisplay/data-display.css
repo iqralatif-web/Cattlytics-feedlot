@@ -331,6 +331,7 @@ i.cl-avatar { font-style: normal; }
 .cl-ai form button:focus-visible { outline-offset: -2px; }
 /* Chatbot mascots */
 .cl-mascot { flex: none; display: inline-block; border-radius: 50%; }
+.cl-ai button.cl-mascot { pointer-events: auto; }
 .cl-mascot:focus-visible { outline: 2px solid var(--cl-primary-600); outline-offset: 4px; }
 .cl-mascot svg { overflow: visible; }
 .cl-mascot-shadow { fill: var(--cl-primary-900); opacity: .25; }

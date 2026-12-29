@@ -54,7 +54,9 @@ const Table = ({ columns, rows }) => (
 
 // onAsk gets the question and gives the answer, or a promise of it: { intro, table: { columns, rows }, text }, or only a text.
 // The intro shows at once, then the table, then the text is typed out. onDownload gets { filename, data }; null hides the button.
+// mascot is one of the Mascot components, such as MascotStar. Without it the chatbot shows the robot.
 export function AiChatbot({
+  mascot: Mascot,
   title = 'Ask Cattlytics',
   placeholder = 'Ask anything about your ranch...',
   note = 'Cattlytics Chat AI can make mistakes. Check important info, just in case, before proceeding',
@@ -79,6 +81,8 @@ export function AiChatbot({
   // Counts the questions, so an answer that comes after the chat was closed is dropped.
   const asked = useRef(0);
 
+  const icon = (size) => (Mascot ? <Mascot still size={size} /> : <Robot size={size} />);
+  const Launcher = Mascot ?? ChatbotButton;
   const text = answer?.text ?? '';
   const typing = chatting && (!answer || typed < text.length);
 
@@ -133,7 +137,7 @@ export function AiChatbot({
     >
       <section className="cl-ai-panel" aria-label={title} inert={!open || !chatting}>
         <header>
-          <Robot size={28} />
+          {icon(28)}
           <h2>{title}</h2>
           <span role="status">{typing && 'Typing...'}</span>
           <button type="button" aria-label="Close chat" onClick={close}><Close size={16} /></button>
@@ -150,7 +154,7 @@ export function AiChatbot({
             follow.current = scrollHeight - scrollTop - clientHeight < 24;
           }}
         >
-          <Robot size={24} />
+          {icon(24)}
           {answer ? (
             <div>
               {answer.intro && <p>{answer.intro}</p>}
@@ -177,7 +181,7 @@ export function AiChatbot({
           <button type="button" aria-label="Attach a file" onClick={onAttach}><Paperclip size={13} /></button>
           <button className="cl-ai-send" aria-label="Send" disabled={!question.trim() || typing}><ArrowUp size={12} /></button>
         </form>
-        <ChatbotButton ref={launcher} aria-expanded={open} label={title} onClick={() => toggle(!open)} />
+        <Launcher ref={launcher} aria-expanded={open} label={title} onClick={() => toggle(!open)} />
       </div>
     </div>
   );

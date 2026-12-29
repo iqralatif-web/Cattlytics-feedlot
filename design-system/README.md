@@ -28,9 +28,10 @@ npm run build    # writes index.html, library.json and templates.html to dist
 
 ## Chatbot mascots
 
-`MascotBunny`, `MascotProfessor`, `MascotStar`, `MascotFlower`, `MascotFrog` and `MascotLogo` are six floating buttons that open the chatbot. The first five were made from a picture and `MascotLogo`, the only smooth one, from the logo mark, so they are not in Figma, in COMPONENTS.md or on the published page. Each one is its own file in `src/components/DataDisplay/mascots`.
+`MascotLogo`, `MascotLogoFilled`, `MascotBunny`, `MascotProfessor`, `MascotStar` and `MascotFlower` are six floating buttons that open the chatbot. The two logo ones are smooth and come from the outlines in `Logo.jsx`; the furry ones were made from a picture. They are not in Figma or in COMPONENTS.md. Each one is its own file in `src/components/DataDisplay/mascots`.
 
 ```jsx
+<AiChatbot mascot={MascotStar} onAsk={ask} />
 <MascotStar size={72} label="Ask Cattlytics" onClick={open} />
 ```
 

@@ -1,4 +1,4 @@
-// Draws the bodies of the chatbot mascots, five furry and the logo one smooth, in the Cattlytics primary greens, into src/components/DataDisplay/mascots/*.webp.
+// Draws the bodies of the chatbot mascots, four furry and the logo ones smooth, in the Cattlytics primary greens, into src/components/DataDisplay/mascots/*.webp.
 // Needs Playwright installed globally: NODE_PATH=$(npm root -g) node mascots/fur.mjs
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -13,7 +13,7 @@ const [ring, horns] = [...readFileSync(new URL('Foundations/Logo.jsx', src), 'ut
 
 // Outlines are traced from the picture of the mascots at 4x. `view` is the same square the component uses as its viewBox.
 const views = {
-  bunny: [15, 10, 880], professor: [495, 180, 900], star: [1080, 200, 1100], flower: [340, 190, 940], frog: [915, 95, 790], logo: [-38, -85, 950],
+  bunny: [15, 10, 880], professor: [495, 180, 900], star: [1080, 200, 1100], flower: [340, 190, 940], logo: [-38, -85, 950],
 };
 const flower = Array.from({ length: 12 }, (_, i) => [800 + 318 * Math.cos(i * Math.PI / 6 + .2), 650 + 318 * Math.sin(i * Math.PI / 6 + .2), 98, 98, 0]);
 const shapes = {
@@ -22,8 +22,8 @@ const shapes = {
   professor: { view: views.professor, points: [[885, 222], [1010, 262], [1110, 350], [1190, 490], [1265, 640], [1330, 790], [1310, 900], [1210, 950], [1090, 938], [950, 945], [820, 985], [700, 1005], [590, 960], [543, 850], [570, 700], [620, 530], [675, 370], [760, 262]] },
   star: { view: views.star, points: [[1665, 250], [1790, 285], [1862, 365], [1900, 390], [1990, 405], [2075, 470], [2108, 590], [2095, 690], [2076, 748], [2095, 810], [2118, 900], [2090, 1010], [2000, 1080], [1890, 1095], [1840, 1130], [1780, 1205], [1665, 1247], [1560, 1220], [1490, 1150], [1440, 1095], [1330, 1080], [1230, 1010], [1195, 890], [1215, 790], [1232, 730], [1190, 620], [1145, 520], [1145, 430], [1190, 365], [1270, 350], [1360, 380], [1430, 398], [1475, 365], [1545, 285]] },
   flower: { view: views.flower, ovals: [[800, 650, 330, 330, 0], ...flower] },
-  frog: { view: views.frog, ovals: [[1302, 540, 318, 292, 4], [1120, 248, 118, 118, 0], [1447, 285, 116, 116, 0]] },
   'logo-face': { view: views.logo, smooth: true, ovals: [[437, 414, 304, 304, 0]], greens: ramp(300, 200, 100, 50) },
+  'logo-head': { view: views.logo, smooth: true, ovals: [[437, 422, 374, 374, 0]], greens: ramp(900, 800, 800, 700, 600, 500, 400) },
   'logo-ring': { view: views.logo, smooth: true, d: ring },
   'logo-horns': { view: views.logo, smooth: true, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
 };

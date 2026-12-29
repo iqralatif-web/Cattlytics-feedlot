@@ -6,6 +6,7 @@ import { TOPS } from '../templates/data.js';
 import { HISTORY } from '../templates/history.js';
 import { SampleChatbot } from '../templates/SampleChatbot.jsx';
 
+const MASCOTS = { 'Logo Outline': C.MascotLogo, 'Logo Filled': C.MascotLogoFilled, Bunny: C.MascotBunny, Professor: C.MascotProfessor, Star: C.MascotStar, Flower: C.MascotFlower };
 const EAR_TAGS = ['Ear-7546', 'Ear-1986', 'Ear-1765'];
 const dark = (Icon) => <Icon color="#1B1C1E" />;
 const FACTS = [
@@ -176,7 +177,7 @@ export const DEMOS = {
   'Data Display/Calendar/Event': demo('DataDisplay/Calendar', 'CalendarEvent', (v) => <C.CalendarEvent type={v.Type} label="Event name" />),
   'Data Display/Calendar/Day': demo('DataDisplay/Calendar', 'CalendarDay', (v) => <C.CalendarDay day="12" today={v.Today === 'Yes'} events={['Green', 'Orange', 'Blue', 'Blue', 'Blue'].map((type) => ({ type, label: 'Event name' }))} />),
   'Data Display/Chat/Bubble': demo('DataDisplay/Chat', 'ChatBubble', () => <C.ChatBubble>Message text</C.ChatBubble>),
-  'Data Display/Chat/AI Chatbot': demo('DataDisplay/AiChatbot', 'AiChatbot', (v) => v.State === 'Closed' ? <C.ChatbotButton /> : <SampleChatbot defaultOpen defaultQuestion="Which animals are pregnant?" />),
+  'Data Display/Chat/AI Chatbot': demo('DataDisplay/AiChatbot', 'AiChatbot', (v) => v.State === 'Closed' ? <C.ChatbotButton /> : <SampleChatbot mascot={MASCOTS[v.Icon]} defaultOpen defaultQuestion="Which animals are pregnant?" />),
   'Data Display/Chat/Input': demo('DataDisplay/Chat', 'ChatInput', () => <C.ChatInput />),
 
   'Feedback/Modal/Add Ranch': demo('Feedback/AddRanch', 'AddRanch', () => <C.AddRanch organizations={ORGANIZATIONS} defaultOrganization={ORGANIZATIONS[1]} />),

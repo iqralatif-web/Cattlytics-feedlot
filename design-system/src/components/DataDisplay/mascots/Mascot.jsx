@@ -1,8 +1,10 @@
-// What the five mascot buttons share: the button, the floating and the shadow under it. `view` is the square of the traced picture that is shown.
-export function Mascot({ name, view, fur, size = 72, label = 'Ask Cattlytics', children, ...props }) {
+// What the mascot buttons share: the button, the floating and the shadow under it. `view` is the square of the traced picture that is shown.
+// `still` draws it as a plain picture that doesn't move, for use inside the chat.
+export function Mascot({ name, view, fur, size = 72, label = 'Ask Cattlytics', still, children, ...props }) {
   const [x, y, side] = view;
+  const Tag = still ? 'span' : 'button';
   return (
-    <button type="button" className={`cl-mascot is-${name}`} aria-label={label} {...props}>
+    <Tag className={`cl-mascot is-${name}`} {...(!still && { type: 'button', 'aria-label': label })} {...props}>
       <svg width={size} height={size} viewBox={[...view, side].join(' ')} fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <ellipse className="cl-mascot-shadow" cx={x + side / 2} cy={y + side * .965} rx={side * .27} ry={side * .025} />
         <g className="cl-mascot-float"><g className="cl-mascot-body">
@@ -10,7 +12,7 @@ export function Mascot({ name, view, fur, size = 72, label = 'Ask Cattlytics', c
           {children}
         </g></g>
       </svg>
-    </button>
+    </Tag>
   );
 }
 

@@ -60,8 +60,8 @@
   .cl-ai-dots b:nth-child(3) { animation-delay: .3s; }
   .cl-ai-panel [role='status']::before, .cl-ai-log .is-typing::after { animation: cl-blink 2s ease-in-out infinite; }
   .cl-mascot { transition: transform .2s ease-out; }
-  .cl-mascot:hover { transform: scale(1.1); }
-  .cl-mascot:active { transform: scale(.94); }
+  button.cl-mascot:hover { transform: scale(1.1); }
+  button.cl-mascot:active { transform: scale(.94); }
   .cl-mascot-float { animation: cl-mascot-float 3s ease-in-out infinite; }
   .cl-mascot-shadow { animation: cl-mascot-shadow 3s ease-in-out infinite; }
   .cl-mascot-blink { animation: cl-mascot-blink 6s ease-in-out infinite; }
@@ -73,9 +73,11 @@
   .cl-mascot.is-star .cl-mascot-body { animation: cl-mascot-sway 3s ease-in-out infinite; }
   .cl-mascot-petals { animation: cl-mascot-petals 6s ease-in-out infinite; }
   .cl-mascot-monocle { animation: cl-mascot-monocle 6s ease-in-out infinite; }
-  .cl-mascot.is-frog .cl-mascot-body { animation: cl-mascot-hop 3s ease-in-out infinite; }
+  .cl-mascot.is-logo-filled .cl-mascot-body { animation: cl-mascot-hop 3s ease-in-out infinite; }
   .cl-mascot.is-logo .cl-mascot-body { animation: cl-mascot-tilt 6s ease-in-out infinite; }
   .cl-mascot-horns { animation: cl-mascot-horns 3s ease-in-out infinite; }
   .cl-mascot-look { animation: cl-mascot-look 6s ease-in-out infinite; }
+  /* the small mascots inside the chat keep still */
+  span.cl-mascot * { animation: none !important; }
   .cl-spinner { animation: cl-spin 1s linear infinite; }
 }
