@@ -22,6 +22,7 @@
 @keyframes cl-mascot-wiggle { 0%, 70%, to { transform: none; } 76%, 88% { transform: rotate(-7deg); } 82%, 94% { transform: rotate(7deg); } }
 @keyframes cl-mascot-horns { 0%, 40%, 70%, to { transform: none; } 46%, 58% { transform: rotate(-5deg); } 52%, 64% { transform: rotate(5deg); } }
 @keyframes cl-mascot-look { 0%, 8%, 42%, to { transform: none; } 12%, 22% { transform: translateX(-17%); } 28%, 38% { transform: translateX(17%); } }
+@keyframes cl-mascot-wave { 0%, 60%, to { transform: none; } 12%, 36% { transform: rotate(-12deg); } 24%, 48% { transform: rotate(7deg); } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* charts */
@@ -63,6 +64,7 @@
   .cl-mascot-hat { animation: cl-mascot-hat 6s ease-in-out infinite; }
   .cl-mascot .cl-mascot-body { animation: cl-mascot-tilt 6s ease-in-out infinite; }
   .cl-mascot-horns { animation: cl-mascot-horns 3s ease-in-out infinite; }
+  .cl-mascot-wave { animation: cl-mascot-wave 3s ease-in-out infinite; }
   .cl-mascot-look { animation: cl-mascot-look 6s ease-in-out infinite; }
   /* the small mascots inside the chat keep still */
   span.cl-mascot * { animation: none !important; }
