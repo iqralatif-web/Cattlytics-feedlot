@@ -55,6 +55,7 @@ export * from './DataDisplay/AiChatbot.jsx';
 export * from './DataDisplay/mascots/MascotRancher.jsx';
 export * from './DataDisplay/mascots/MascotRancherSimple.jsx';
 export * from './DataDisplay/mascots/MascotLogo.jsx';
+export * from './DataDisplay/mascots/MascotFlat.jsx';
 export * from './DataDisplay/Chat.jsx';
 export * from './DataDisplay/DetailItem.jsx';
 export * from './DataDisplay/DonutChart.jsx';

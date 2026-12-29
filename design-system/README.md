@@ -28,7 +28,7 @@ npm run build    # writes index.html, library.json and templates.html to dist
 
 ## Chatbot mascots
 
-`MascotLogo`, `MascotRancher` and `MascotRancherSimple` are three floating buttons that open the chatbot. The logo one comes from the outlines in `Logo.jsx`. The rancher is a picture cut into parts, and the simple rancher is drawn after it. They are not in Figma or in COMPONENTS.md. Each one is its own file in `src/components/DataDisplay/mascots`. `MascotLogoFull` and `MascotRancherSimpleFull` show the whole character waving, and `MascotLogoBubble` puts the logo one in a speech bubble.
+`MascotLogo`, `MascotRancher` and `MascotRancherSimple` are three floating buttons that open the chatbot. The logo one comes from the outlines in `Logo.jsx`. The rancher is a picture cut into parts, and the simple rancher is drawn after it. They are not in Figma or in COMPONENTS.md. Each one is its own file in `src/components/DataDisplay/mascots`. `MascotLogoFull` and `MascotRancherSimpleFull` show the whole character waving, and `MascotLogoBubble` puts the logo one in a speech bubble. `MascotFlat.jsx` has both characters in flat 2D, each in full and in a speech bubble; nothing uses them yet.
 
 ```jsx
 <AiChatbot mascot={MascotRancher} onAsk={ask} />
