@@ -12,13 +12,16 @@ const greens = ramp(900, 800, 700, 600, 500, 400, 300, 200);
 const [ring, horns] = [...readFileSync(new URL('Foundations/Logo.jsx', src), 'utf8').matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 
 // `view` is the same square the component uses as its viewBox.
-const views = { logo: [-38, -85, 950], simple: [140, 150, 1290] };
+const views = { logo: [-38, -85, 950], simple: [-25, -10, 1620] };
 // The straw and the dark felt of the picture that the rancher was made from.
 const straw = ['#7d5836', '#a47c52', '#c49d73', '#dcbb93', '#ecd3b2'];
 const felt = ['#0a2724', '#103c37', '#185049', '#2c6f66'];
+// Points on the speech bubble's circle, at angles in degrees.
+const round = (r, angles) => angles.map((a) => [785 + r * Math.cos(a * Math.PI / 180), 785 + r * Math.sin(a * Math.PI / 180)]);
 const shapes = {
+  'simple-bubble': { view: views.simple, line: 94, greens: ramp(800, 700, 600, 500, 400, 300, 200), points: [...round(708, Array.from({ length: 33 }, (_, i) => 142 + i * 10.1)), [410, 1412], [205, 1478], [238, 1310]] },
   'simple-ears': { view: views.simple, ovals: [[352, 600, 118, 122, 0], [1220, 600, 118, 122, 0]] },
-  simple: { view: views.simple, points: [[785, 376], [980, 408], [1145, 535], [1245, 740], [1290, 980], [1268, 1190], [1150, 1335], [960, 1392], [785, 1400], [610, 1392], [420, 1335], [302, 1190], [280, 980], [325, 740], [425, 535], [590, 408]] },
+  simple: { view: views.simple, points: [[785, 376], [980, 408], [1145, 535], [1245, 740], [1290, 980], [1300, 1200], ...round(705, [45, 60, 75, 90, 105, 120, 135]), [270, 1200], [280, 980], [325, 740], [425, 535], [590, 408]] },
   'simple-crown': { view: views.simple, greens: straw, points: [[815, 350], [850, 268], [890, 214], [940, 200], [990, 238], [1055, 238], [1104, 262], [1124, 330], [1128, 440], [1000, 440], [850, 390]] },
   'simple-brim': { view: views.simple, greens: straw, points: [[706, 288], [738, 264], [778, 292], [850, 372], [980, 424], [1112, 436], [1190, 404], [1226, 424], [1204, 484], [1130, 512], [1030, 514], [920, 488], [826, 434], [746, 370], [710, 328]] },
   'simple-bow': { view: views.simple, greens: felt, points: [[610, 1042], [648, 1022], [740, 1064], [785, 1066], [830, 1064], [922, 1022], [960, 1042], [966, 1112], [960, 1184], [926, 1204], [830, 1162], [785, 1160], [740, 1162], [644, 1204], [610, 1184], [604, 1112]] },
@@ -27,7 +30,7 @@ const shapes = {
   'logo-horns': { view: views.logo, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
 };
 
-function draw({ shape: { view: [vx, vy, vs], ovals, points, d }, greens }) {
+function draw({ shape: { view: [vx, vy, vs], ovals, points, d, line }, greens }) {
   const N = 768, G = 192, OUT = 384;
   const canvas = (n) => Object.assign(document.createElement('canvas'), { width: n, height: n }).getContext('2d', { willReadFrequently: true });
   const path = new Path2D();
@@ -42,7 +45,8 @@ function draw({ shape: { view: [vx, vy, vs], ovals, points, d }, greens }) {
   }
   const outline = (n) => {
     const c = canvas(n);
-    c.scale(n / vs, n / vs); c.translate(-vx, -vy); c.fill(path);
+    c.scale(n / vs, n / vs); c.translate(-vx, -vy);
+    if (line) { c.lineWidth = line; c.lineJoin = 'round'; c.stroke(path); } else c.fill(path);
     // Filled on its own, because joined to the ovals it would cut holes where they overlap.
     if (d) { c.scale(34, 34); c.fill(new Path2D(d)); }
     return c;
