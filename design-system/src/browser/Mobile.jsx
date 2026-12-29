@@ -6,12 +6,6 @@ export const PHONE = { w: 428, h: 926 };
 
 const TAGS = ['2839123247654327', '2839123247654341', '2839123247654355', '2839123247654362', '2839123247654378', '2839123247654384', '2839123247654390'];
 const ACTIVITIES = ['Breeding', 'Calving', 'Castration', 'Group Movement', 'New Treatment', 'Pasture Movement', 'Pasture Maintenance', 'Pregnancy Check', 'Promote to Bull', 'Promote to Cow', 'Weaning', 'Weight Measurement'];
-const MONTHS = [
-  ['October 2021', [['23', 'Sat', 'Pasture Movement', 'Moved to: North field', 'Animal count: 20'], ['11', 'Mon', 'Weaning', 'Group: Calves', 'Animal count: 12']]],
-  ['September 2021', [['28', 'Tue', 'Pregnancy Check', 'Result: Pregnant', 'Animal count: 8']]],
-  ['August 2021', [['19', 'Thu', 'Castration', 'Method: Banding', 'Animal count: 6'], ['04', 'Wed', 'Breeding', 'Method: Natural', 'Animal count: 15']]],
-  ['July 2021', [['15', 'Thu', 'Weight Measurement', 'Average: 550 kgs', 'Animal count: 32']]],
-];
 const NOTICE = { title: 'Calving Reminder', earTag: 'EAR-1234567', message: 'Prepare for the upcoming breeding activity. Act now for a smooth and successful calving process.' };
 const title = (text) => <C.MobileHeader title={text} actions={[]} />;
 
@@ -46,14 +40,6 @@ const BODY = {
     look: ' is-list',
     body: ACTIVITIES.map((a) => <C.MobileMenuItem key={a} label={a} />),
   },
-  Timeline: {
-    top: title('History'),
-    body: MONTHS.map(([month, entries], i) => (
-      <C.MobileHistoryMonth key={month} month={month} count={entries.length === 1 ? '1 Activity' : `${entries.length} Activities`} defaultOpen={!i}>
-        {entries.map(([day, weekday, name, ...lines]) => <C.MobileHistoryEntry key={day} day={day} weekday={weekday} title={name} lines={lines} />)}
-      </C.MobileHistoryMonth>
-    )),
-  },
   Notifications: {
     top: title('Notifications'),
     look: ' is-flush',
@@ -63,12 +49,17 @@ const BODY = {
 
 export function MobileScreen({ page }) {
   const { top, body, float, look = '' } = BODY[page];
+  // Timeline has no sample screen, so its tab stays where it is.
+  const open = (next) => {
+    const template = MOBILE_TEMPLATES.find((t) => t.page === next);
+    if (template) location.hash = template.id;
+  };
   return (
     <div className="m-screen" style={{ width: PHONE.w, height: PHONE.h }}>
       <div className="m-top">{top}</div>
       <div key={page} className={'m-body' + look} tabIndex={0} role="region" aria-label={`${page} screen`}>{body}</div>
       {float && <div className="m-float">{float}</div>}
-      <C.MobileBottomNavigation active={page} badge="10" onChange={(next) => (location.hash = MOBILE_TEMPLATES.find((t) => t.page === next).id)} />
+      <C.MobileBottomNavigation active={page} badge="10" onChange={open} />
     </div>
   );
 }
@@ -101,7 +92,7 @@ export const Phone = ({ page, scale }) => (
 export function MobileTemplates() {
   return (
     <div className="wrap">
-      <h1>Mobile App Templates</h1>
+      <h1>Mobile Templates</h1>
       <p className="lead">Sample screens built from the mobile components.</p>
       <div className="m-grid">
         {MOBILE_TEMPLATES.map((t) => (

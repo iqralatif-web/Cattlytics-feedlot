@@ -16,7 +16,6 @@ export const MOBILE_TEMPLATES = [
   { id: 'mobile-t-dashboard', name: 'Dashboard', page: 'Dashboard' },
   { id: 'mobile-t-cattle', name: 'Cattle', page: 'Cattle' },
   { id: 'mobile-t-activities', name: 'Activities', page: 'Activities' },
-  { id: 'mobile-t-history', name: 'History', page: 'Timeline' },
   { id: 'mobile-t-notifications', name: 'Notifications', page: 'Notifications' },
 ];
 

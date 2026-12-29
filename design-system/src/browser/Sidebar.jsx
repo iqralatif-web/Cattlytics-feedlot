@@ -18,7 +18,7 @@ const PAGE_ICONS = {
   Components: 'M12 3 15.5 6.5 12 10 8.5 6.5ZM12 14 15.5 17.5 12 21 8.5 17.5ZM6.5 8.5 10 12 6.5 15.5 3 12ZM17.5 8.5 21 12 17.5 15.5 14 12Z',
   Templates: 'M12 3.5 20.5 8.5 12 13.5 3.5 8.5ZM6.5 10.25 3.5 12 12 17 20.5 12 17.5 10.25M6.5 13.75 3.5 15.5 12 20.5 20.5 15.5 17.5 13.75',
   Web: 'M4 4.5H20A1.5 1.5 0 0 1 21.5 6V15A1.5 1.5 0 0 1 20 16.5H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5ZM8.5 20H15.5M12 16.5V20',
-  'Mobile App': 'M8.5 2.5H15.5A2 2 0 0 1 17.5 4.5V19.5A2 2 0 0 1 15.5 21.5H8.5A2 2 0 0 1 6.5 19.5V4.5A2 2 0 0 1 8.5 2.5ZM11 18.5H13',
+  Mobile: 'M8.5 2.5H15.5A2 2 0 0 1 17.5 4.5V19.5A2 2 0 0 1 15.5 21.5H8.5A2 2 0 0 1 6.5 19.5V4.5A2 2 0 0 1 8.5 2.5ZM11 18.5H13',
   Icons: 'M7 3.25 10.75 10H3.25ZM3.75 14.25H10.25V20.75H3.75ZM17 13.1 18.35 15.85 21.4 16.3 19.2 18.4 19.7 21.4 17 20 14.3 21.4 14.8 18.4 12.6 16.3 15.65 15.85ZM20.5 6.75A3.5 3.5 0 1 1 13.5 6.75A3.5 3.5 0 1 1 20.5 6.75Z',
 };
 
@@ -207,8 +207,8 @@ export function Sidebar({ route, components, filter, onFilter, filterRef, folded
             <Icon name="Collapse" />
           </button>
         </div>
-        <div className="platform" role="navigation" aria-label="Web or mobile app">
-          {['Web', 'Mobile App'].map((name) => (
+        <div className="platform" role="navigation" aria-label="Web or mobile">
+          {['Web', 'Mobile'].map((name) => (
             <a key={name} href={'#' + counterpart(name !== 'Web')} title={folded ? name : undefined} aria-current={(name !== 'Web') === Boolean(route.mobile) ? 'true' : undefined}>
               <PageIcon name={name} />
               <span>{name}</span>

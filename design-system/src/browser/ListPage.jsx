@@ -58,7 +58,7 @@ function Grid({ items }) {
 }
 
 function intro(category, components, mobile) {
-  if (mobile) return `${components.length} mobile app component${components.length === 1 ? '' : 's'}${category ? '' : ' from the Cattlytics Figma library'}. Open one to see its variants.`;
+  if (mobile) return `${components.length} mobile component${components.length === 1 ? '' : 's'}${category ? '' : ' from the Cattlytics Figma library'}. Open one to see its variants.`;
   const icons = components.filter((o) => o.category === 'Icons').length;
   const count = components.length - icons;
   if (!category)
