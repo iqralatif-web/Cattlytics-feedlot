@@ -18,7 +18,7 @@ export function Mascot({ name, view, fur, size = 52, label = 'Ask Cattlytics', s
 
 export const Fur = ({ src, view: [x, y, side], ...props }) => <image href={src} x={x} y={y} width={side} height={side} {...props} />;
 
-// A shiny black tube: the monocle and closed eyes. The lighter line is its reflection.
+// A shiny black tube: glasses and closed eyes. The lighter line is its reflection.
 export const Tube = ({ d, width = 20, shadow = true }) => (
   <>
     {shadow && <path d={d} strokeWidth={width} transform={`translate(4 ${width * .7})`} stroke="var(--cl-primary-900)" opacity=".35" />}
