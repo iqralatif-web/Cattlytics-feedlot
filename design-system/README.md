@@ -28,13 +28,13 @@ npm run build    # writes index.html, library.json and templates.html to dist
 
 ## Chatbot mascots
 
-`MascotBunny`, `MascotProfessor`, `MascotStar`, `MascotFlower`, `MascotFrog` and `MascotLogo` are six floating buttons that open the chatbot. The first five were made from a picture and `MascotLogo` from the logo mark, so they are not in Figma, in COMPONENTS.md or on the published page. Each one is its own file in `src/components/DataDisplay/mascots`.
+`MascotBunny`, `MascotProfessor`, `MascotStar`, `MascotFlower`, `MascotFrog` and `MascotLogo` are six floating buttons that open the chatbot. The first five were made from a picture and `MascotLogo`, the only smooth one, from the logo mark, so they are not in Figma, in COMPONENTS.md or on the published page. Each one is its own file in `src/components/DataDisplay/mascots`.
 
 ```jsx
 <MascotStar size={72} label="Ask Cattlytics" onClick={open} />
 ```
 
-`npx vite mascots --config vite.config.js` previews them. `mascots/fur.mjs` draws the fur pictures again, for example after a green in `tokens.css` changes.
+`npx vite mascots --config vite.config.js` previews them. `mascots/fur.mjs` draws the body pictures again, for example after a green in `tokens.css` changes.
 
 ## Animation
 

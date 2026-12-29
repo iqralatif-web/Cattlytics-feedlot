@@ -5,7 +5,7 @@ import { Eye, Fur, Mascot } from './Mascot.jsx';
 
 const VIEW = [-38, -85, 950];
 
-// The Cattlytics mark as a plush: wiggles its horns, looks around and blinks.
+// The Cattlytics mark as a smooth toy: wiggles its horns, looks around and blinks.
 export const MascotLogo = (props) => (
   <Mascot name="logo" view={VIEW} {...props}>
     <Fur src={face} view={VIEW} />

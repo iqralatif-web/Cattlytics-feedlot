@@ -1,4 +1,4 @@
-// Draws the fur of the chatbot mascots, in the Cattlytics primary greens, into src/components/DataDisplay/mascots/*.webp.
+// Draws the bodies of the chatbot mascots, five furry and the logo one smooth, in the Cattlytics primary greens, into src/components/DataDisplay/mascots/*.webp.
 // Needs Playwright installed globally: NODE_PATH=$(npm root -g) node mascots/fur.mjs
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -23,12 +23,12 @@ const shapes = {
   star: { view: views.star, points: [[1665, 250], [1790, 285], [1862, 365], [1900, 390], [1990, 405], [2075, 470], [2108, 590], [2095, 690], [2076, 748], [2095, 810], [2118, 900], [2090, 1010], [2000, 1080], [1890, 1095], [1840, 1130], [1780, 1205], [1665, 1247], [1560, 1220], [1490, 1150], [1440, 1095], [1330, 1080], [1230, 1010], [1195, 890], [1215, 790], [1232, 730], [1190, 620], [1145, 520], [1145, 430], [1190, 365], [1270, 350], [1360, 380], [1430, 398], [1475, 365], [1545, 285]] },
   flower: { view: views.flower, ovals: [[800, 650, 330, 330, 0], ...flower] },
   frog: { view: views.frog, ovals: [[1302, 540, 318, 292, 4], [1120, 248, 118, 118, 0], [1447, 285, 116, 116, 0]] },
-  'logo-face': { view: views.logo, ovals: [[437, 408, 335, 335, 0]], greens: ramp(300, 200, 100, 50) },
-  'logo-ring': { view: views.logo, d: ring },
-  'logo-horns': { view: views.logo, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
+  'logo-face': { view: views.logo, smooth: true, ovals: [[437, 414, 304, 304, 0]], greens: ramp(300, 200, 100, 50) },
+  'logo-ring': { view: views.logo, smooth: true, d: ring },
+  'logo-horns': { view: views.logo, smooth: true, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
 };
 
-function fur({ shape: { view: [vx, vy, vs], ovals, points, d }, greens }) {
+function fur({ shape: { view: [vx, vy, vs], ovals, points, d, smooth }, greens }) {
   const N = 768, G = 192, OUT = 384;
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -43,13 +43,14 @@ function fur({ shape: { view: [vx, vy, vs], ovals, points, d }, greens }) {
       path.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, ...c);
     });
   }
-  const mask = (n) => {
+  const outline = (n) => {
     const c = canvas(n);
     c.scale(n / vs, n / vs); c.translate(-vx, -vy); c.fill(path);
     // Filled on its own, because joined to the ovals it would cut holes where they overlap.
     if (d) { c.scale(34, 34); c.fill(new Path2D(d)); }
-    return c.getImageData(0, 0, n, n).data.filter((_, i) => i % 4 === 3);
+    return c;
   };
+  const mask = (n) => outline(n).getImageData(0, 0, n, n).data.filter((_, i) => i % 4 === 3);
   // A soft dome over the outline gives the plush its volume.
   const small = mask(G), h = new Float32Array(G * G);
   for (let k = 0; k < 900; k++) for (let y = 1; y < G - 1; y++) for (let x = 1; x < G - 1; x++) {
@@ -76,9 +77,13 @@ function fur({ shape: { view: [vx, vy, vs], ovals, points, d }, greens }) {
     return `rgb(${rgb[i].map((v, k) => Math.round(v + (rgb[i + 1][k] - v) * (t - i)))})`;
   };
   const c = canvas(N), big = mask(N);
-  for (let y = 0; y < N; y += 2) for (let x = 0; x < N; x += 2) if (big[y * N + x] > 127) { c.fillStyle = ramp(light(x, y) - .08); c.fillRect(x, y, 2.5, 2.5); }
+  if (smooth) {
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (big[y * N + x]) { c.fillStyle = ramp(light(x, y)); c.fillRect(x, y, 1, 1); }
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(outline(N).canvas, 0, 0);
+  } else for (let y = 0; y < N; y += 2) for (let x = 0; x < N; x += 2) if (big[y * N + x] > 127) { c.fillStyle = ramp(light(x, y) - .08); c.fillRect(x, y, 2.5, 2.5); }
   c.lineCap = 'round';
-  for (let k = 0; k < 90000; k++) {
+  for (let k = 0; !smooth && k < 90000; k++) {
     const x = rnd() * N, y = rnd() * N;
     if (big[(y | 0) * N + (x | 0)] < 128) continue;
     const [a, b] = slope(x, y), steep = Math.hypot(a, b) || 1, out = Math.min(steep / 2.5, 1);
