@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MascotBunny, MascotFlower, MascotFrog, MascotProfessor, MascotStar } from '../src/components';
+import { MascotBunny, MascotFlower, MascotFrog, MascotLogo, MascotProfessor, MascotStar } from '../src/components';
 import './preview.css';
 
-const mascots = { Bunny: MascotBunny, Professor: MascotProfessor, Star: MascotStar, Flower: MascotFlower, Frog: MascotFrog };
+const mascots = { Cattlytics: MascotLogo, Bunny: MascotBunny, Professor: MascotProfessor, Star: MascotStar, Flower: MascotFlower, Frog: MascotFrog };
 
 function Preview() {
-  const [name, setName] = useState('Star');
+  const [name, setName] = useState('Cattlytics');
   const Floating = mascots[name];
   return (
     <main>

@@ -57,6 +57,7 @@ export * from './DataDisplay/mascots/MascotProfessor.jsx';
 export * from './DataDisplay/mascots/MascotStar.jsx';
 export * from './DataDisplay/mascots/MascotFlower.jsx';
 export * from './DataDisplay/mascots/MascotFrog.jsx';
+export * from './DataDisplay/mascots/MascotLogo.jsx';
 export * from './DataDisplay/Chat.jsx';
 export * from './DataDisplay/DetailItem.jsx';
 export * from './DataDisplay/DonutChart.jsx';

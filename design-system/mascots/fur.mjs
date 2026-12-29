@@ -6,11 +6,14 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const src = new URL('../src/components/', import.meta.url);
 const css = readFileSync(new URL('tokens.css', src), 'utf8');
-const greens = [900, 800, 700, 600, 500, 400, 300, 200].map((n) => css.match(new RegExp(`--cl-primary-${n}: (#\\w+)`))[1]);
+const ramp = (...steps) => steps.map((n) => css.match(new RegExp(`--cl-primary-${n}: (#\\w+)`))[1]);
+const greens = ramp(900, 800, 700, 600, 500, 400, 300, 200);
+// The first two outlines of the logo are its mark: the ring and the horns. The mascot shows them 34 times larger.
+const [ring, horns] = [...readFileSync(new URL('Foundations/Logo.jsx', src), 'utf8').matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 
 // Outlines are traced from the picture of the mascots at 4x. `view` is the same square the component uses as its viewBox.
 const views = {
-  bunny: [15, 10, 880], professor: [495, 180, 900], star: [1080, 200, 1100], flower: [340, 190, 940], frog: [915, 95, 790],
+  bunny: [15, 10, 880], professor: [495, 180, 900], star: [1080, 200, 1100], flower: [340, 190, 940], frog: [915, 95, 790], logo: [-38, -85, 950],
 };
 const flower = Array.from({ length: 12 }, (_, i) => [800 + 318 * Math.cos(i * Math.PI / 6 + .2), 650 + 318 * Math.sin(i * Math.PI / 6 + .2), 98, 98, 0]);
 const shapes = {
@@ -20,9 +23,12 @@ const shapes = {
   star: { view: views.star, points: [[1665, 250], [1790, 285], [1862, 365], [1900, 390], [1990, 405], [2075, 470], [2108, 590], [2095, 690], [2076, 748], [2095, 810], [2118, 900], [2090, 1010], [2000, 1080], [1890, 1095], [1840, 1130], [1780, 1205], [1665, 1247], [1560, 1220], [1490, 1150], [1440, 1095], [1330, 1080], [1230, 1010], [1195, 890], [1215, 790], [1232, 730], [1190, 620], [1145, 520], [1145, 430], [1190, 365], [1270, 350], [1360, 380], [1430, 398], [1475, 365], [1545, 285]] },
   flower: { view: views.flower, ovals: [[800, 650, 330, 330, 0], ...flower] },
   frog: { view: views.frog, ovals: [[1302, 540, 318, 292, 4], [1120, 248, 118, 118, 0], [1447, 285, 116, 116, 0]] },
+  'logo-face': { view: views.logo, ovals: [[437, 408, 335, 335, 0]], greens: ramp(300, 200, 100, 50) },
+  'logo-ring': { view: views.logo, d: ring },
+  'logo-horns': { view: views.logo, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
 };
 
-function fur({ shape: { view: [vx, vy, vs], ovals, points }, greens }) {
+function fur({ shape: { view: [vx, vy, vs], ovals, points, d }, greens }) {
   const N = 768, G = 192, OUT = 384;
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -40,6 +46,8 @@ function fur({ shape: { view: [vx, vy, vs], ovals, points }, greens }) {
   const mask = (n) => {
     const c = canvas(n);
     c.scale(n / vs, n / vs); c.translate(-vx, -vy); c.fill(path);
+    // Filled on its own, because joined to the ovals it would cut holes where they overlap.
+    if (d) { c.scale(34, 34); c.fill(new Path2D(d)); }
     return c.getImageData(0, 0, n, n).data.filter((_, i) => i % 4 === 3);
   };
   // A soft dome over the outline gives the plush its volume.
@@ -93,7 +101,7 @@ function fur({ shape: { view: [vx, vy, vs], ovals, points }, greens }) {
 const browser = await chromium.launch();
 const page = await browser.newPage();
 for (const [name, shape] of Object.entries(shapes)) {
-  const url = await page.evaluate(fur, { shape, greens });
+  const url = await page.evaluate(fur, { shape, greens: shape.greens ?? greens });
   writeFileSync(new URL(`DataDisplay/mascots/${name}.webp`, src), Buffer.from(url.split(',')[1], 'base64'));
 }
 await browser.close();

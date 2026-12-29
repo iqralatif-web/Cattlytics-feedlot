@@ -26,6 +26,7 @@
 @keyframes cl-mascot-petals { 50% { transform: rotate(60deg); } }
 @keyframes cl-mascot-monocle { 0%, 50%, to { transform: none; } 58% { transform: rotate(-9deg); } 68% { transform: rotate(5deg); } 78% { transform: rotate(-3deg); } }
 @keyframes cl-mascot-hop { 0%, 55%, 85%, to { transform: none; } 60%, 80% { transform: scale(1.07, .9); } 70% { transform: translateY(-9%) scale(.96, 1.05); } }
+@keyframes cl-mascot-horns { 0%, 40%, 70%, to { transform: none; } 46%, 58% { transform: rotate(-5deg); } 52%, 64% { transform: rotate(5deg); } }
 @keyframes cl-mascot-look { 0%, 8%, 42%, to { transform: none; } 12%, 22% { transform: translateX(-17%); } 28%, 38% { transform: translateX(17%); } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -73,6 +74,8 @@
   .cl-mascot-petals { animation: cl-mascot-petals 6s ease-in-out infinite; }
   .cl-mascot-monocle { animation: cl-mascot-monocle 6s ease-in-out infinite; }
   .cl-mascot.is-frog .cl-mascot-body { animation: cl-mascot-hop 3s ease-in-out infinite; }
+  .cl-mascot.is-logo .cl-mascot-body { animation: cl-mascot-tilt 6s ease-in-out infinite; }
+  .cl-mascot-horns { animation: cl-mascot-horns 3s ease-in-out infinite; }
   .cl-mascot-look { animation: cl-mascot-look 6s ease-in-out infinite; }
   .cl-spinner { animation: cl-spin 1s linear infinite; }
 }
