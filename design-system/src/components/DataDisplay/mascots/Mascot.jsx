@@ -1,6 +1,6 @@
 // What the mascot buttons share: the button, the floating and the shadow under it. `view` is the square of the drawing that is shown.
 // `still` draws it as a plain picture that doesn't move, for use inside the chat.
-export function Mascot({ name, view, size = 52, label = 'Ask Cattlytics', still, children, ...props }) {
+export function Mascot({ name, view, size = 54, label = 'Ask Cattlytics', still, children, ...props }) {
   const [x, y, side] = view;
   const Tag = still ? 'span' : 'button';
   return (

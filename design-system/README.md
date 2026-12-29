@@ -32,7 +32,7 @@ npm run build    # writes index.html, library.json and templates.html to dist
 
 ```jsx
 <AiChatbot mascot={MascotRancher} onAsk={ask} />
-<MascotRancher size={52} label="Ask Cattlytics" onClick={open} />
+<MascotRancher size={54} label="Ask Cattlytics" onClick={open} />
 ```
 
 `npx vite mascots --config vite.config.js` opens the Dashboard template with a list of the mascots above it, to try each one as the floating button. That page is published on its own, apart from the library. `mascots/draw.mjs` draws the logo and the simple rancher again, for example after a green in `tokens.css` changes.
