@@ -12,7 +12,7 @@ const greens = ramp(900, 800, 700, 600, 500, 400, 300, 200);
 const [ring, horns] = [...readFileSync(new URL('Foundations/Logo.jsx', src), 'utf8').matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 
 // `view` is the same square the component uses as its viewBox.
-const views = { logo: [-38, -85, 950], simple: [-25, -10, 1620], 'simple-full': [-120, 80, 1830], 'logo-full': [-215, -105, 1310] };
+const views = { logo: [-38, -85, 950], simple: [-25, -10, 1620], 'simple-full': [-75, 85, 1720], 'logo-full': [-230, -75, 1340] };
 // The simple rancher has the colours of the picture that the rancher is cut from, dark to light.
 const moss = ['#33602f', '#477a47', '#5c9860', '#67a36a', '#6fab73', '#7ab57d', '#8cc28c', '#9fcd9d'];
 const rope = ['#45703f', '#53844f', '#689966', '#70a16e', '#7dad7a', '#94c193', '#a6cea4'];
@@ -20,19 +20,27 @@ const straw = ['#826745', '#9d7954', '#b69169', '#caaa84', '#d8ba95', '#e6d2b6']
 // Points on the speech bubble's circle, at angles in degrees.
 const round = (r, angles) => angles.map((a) => [785 + r * Math.cos(a * Math.PI / 180), 785 + r * Math.sin(a * Math.PI / 180)]);
 const bubble = [...round(708, Array.from({ length: 33 }, (_, i) => 142 + i * 10.1)), [410, 1412], [205, 1478], [238, 1310]];
+// The arms and legs of the furry rancher, traced from its picture. The legs are one outline that meets behind the body.
+const limbs = {
+  legs: [[172, 520], [182, 580], [188, 626], [203, 649], [246, 656], [286, 650], [300, 630], [302, 600], [322, 584], [342, 600], [344, 630], [358, 650], [398, 656], [441, 649], [456, 626], [462, 580], [472, 520], [322, 490]],
+  arm: [[185, 372], [190, 430], [152, 468], [130, 498], [126, 518], [117, 522], [110, 514], [103, 528], [85, 532], [69, 518], [68, 490], [84, 450], [112, 408], [146, 380]],
+  wave: [[470, 392], [500, 374], [516, 358], [509, 338], [521, 324], [534, 330], [540, 342], [554, 321], [574, 319], [586, 338], [581, 374], [562, 406], [530, 432], [494, 450], [470, 446]],
+};
+// Places the limbs on a body: `x` and `y` are where the picture's (322, 607), the middle of the body's lower edge, goes.
+const place = (points, x, y, size) => points.map(([a, b]) => [x + (a - 322) * size, y + (b - 607) * size]);
+const simpleFull = place([[322, 182], [388, 192], [440, 224], [474, 282], [491, 350], [501, 430], [501, 500], [482, 552], [440, 586], [384, 602], [322, 606], [260, 602], [204, 586], [162, 552], [143, 500], [143, 430], [153, 350], [170, 282], [204, 224], [256, 192]], 791, 1614, 2.918);
+const logoFull = [[437, 300], [640, 380], [772, 520], [826, 650], [848, 780], [840, 890], [792, 985], [700, 1050], [580, 1082], [437, 1090], [294, 1082], [174, 1050], [82, 985], [34, 890], [26, 780], [48, 650], [102, 520], [234, 380]];
+const full = (name, greens, body, ...at) => Object.fromEntries(Object.entries(limbs).map(([limb, points]) => [`${name}-${limb}`, { view: views[`${name}-full`], greens, points: place(points, ...at), rim: .4, under: body }]));
 const shapes = {
   'simple-bubble': { view: views.simple, line: 94, greens: rope, points: bubble },
   'simple-ears': { view: views.simple, greens: moss, ovals: [[352, 600, 118, 122, 0], [1220, 600, 118, 122, 0]] },
   simple: { view: views.simple, greens: moss, points: [[785, 376], [980, 408], [1145, 535], [1245, 740], [1290, 980], [1300, 1200], ...round(705, [45, 60, 75, 90, 105, 120, 135]), [270, 1200], [280, 980], [325, 740], [425, 535], [590, 408]] },
   'simple-crown': { view: views.simple, greens: straw, points: [[815, 350], [850, 268], [890, 214], [940, 200], [990, 238], [1055, 238], [1104, 262], [1124, 330], [1128, 440], [1000, 440], [850, 390]] },
   'simple-brim': { view: views.simple, greens: straw, points: [[706, 288], [738, 264], [778, 292], [850, 372], [980, 424], [1112, 436], [1190, 404], [1226, 424], [1204, 484], [1130, 512], [1030, 514], [920, 488], [826, 434], [746, 370], [710, 328]] },
-  // The whole characters: their arms hang from the shoulders, behind the body.
-  'simple-full': { view: views['simple-full'], greens: moss, points: [[785, 376], [980, 408], [1145, 535], [1250, 740], [1318, 980], [1345, 1220], [1312, 1420], [1236, 1560], [1216, 1690], [1200, 1772], [1110, 1798], [960, 1798], [882, 1764], [868, 1690], [850, 1650], [785, 1640], [720, 1650], [702, 1690], [688, 1764], [610, 1798], [460, 1798], [370, 1772], [354, 1690], [334, 1560], [258, 1420], [225, 1220], [252, 980], [320, 740], [425, 535], [590, 408]] },
-  'simple-arm': { view: views['simple-full'], greens: moss, points: [[320, 870], [375, 980], [325, 1150], [190, 1280], [170, 1390], [95, 1430], [5, 1400], [-30, 1310], [15, 1170], [125, 1000], [235, 880]] },
-  'simple-wave': { view: views['simple-full'], greens: moss, points: [[1230, 1070], [1330, 990], [1440, 910], [1415, 810], [1445, 755], [1498, 775], [1520, 835], [1560, 750], [1630, 720], [1682, 770], [1676, 900], [1610, 1040], [1490, 1170], [1310, 1250], [1230, 1200]] },
-  'logo-full': { view: views['logo-full'], points: [[437, 640], [590, 690], [680, 820], [706, 950], [672, 1040], [655, 1110], [640, 1152], [560, 1166], [500, 1160], [472, 1130], [460, 1104], [437, 1098], [414, 1104], [402, 1130], [374, 1160], [314, 1166], [234, 1152], [219, 1110], [202, 1040], [168, 950], [194, 820], [284, 690]] },
-  'logo-arm': { view: views['logo-full'], points: [[235, 760], [270, 830], [215, 920], [130, 985], [100, 1045], [30, 1050], [-12, 1000], [10, 920], [90, 820], [170, 760]] },
-  'logo-wave': { view: views['logo-full'], points: [[620, 800], [740, 790], [850, 730], [905, 670], [890, 600], [925, 570], [962, 600], [975, 640], [1010, 590], [1052, 590], [1070, 640], [1045, 740], [950, 850], [800, 930], [650, 920]] },
+  'simple-full': { view: views['simple-full'], greens: moss, points: simpleFull, rim: .25 },
+  ...full('simple', moss, simpleFull, 791, 1614, 2.918),
+  'logo-full': { view: views['logo-full'], points: logoFull, rim: .25, under: Array.from({ length: 24 }, (_, i) => [437 + 388 * Math.cos(i * Math.PI / 12), 414 + 388 * Math.sin(i * Math.PI / 12)]) },
+  ...full('logo', undefined, logoFull, 437, 1088, 2.3),
   'logo-bubble': { view: views.simple, line: 94, points: bubble },
   'logo-bust': { view: views.simple, points: [[785, 1000], [980, 1060], [1130, 1160], [1225, 1290], ...round(705, [50, 65, 80, 90, 100, 115, 130]), [345, 1290], [440, 1160], [590, 1060]] },
   'logo-face': { view: views.logo, ovals: [[437, 414, 304, 304, 0]], greens: ramp(300, 200, 100, 50) },
@@ -40,19 +48,20 @@ const shapes = {
   'logo-horns': { view: views.logo, d: horns, ovals: [[48, 4, 48, 34, 0], [825, 4, 49, 34, 0]] },
 };
 
-function draw({ shape: { view: [vx, vy, vs], ovals, points, d, line }, greens }) {
+function draw({ shape: { view: [vx, vy, vs], ovals, points, d, line, under, rim = .95 }, greens }) {
   const N = 768, G = 192, OUT = 384;
   const canvas = (n) => Object.assign(document.createElement('canvas'), { width: n, height: n }).getContext('2d', { willReadFrequently: true });
   const path = new Path2D();
   for (const [x, y, rx, ry, a] of ovals ?? []) { const p = new Path2D(); p.ellipse(x, y, rx, ry, a * Math.PI / 180, 0, 7); path.addPath(p); }
-  if (points) {
+  const smooth = (to, points) => {
     const at = (i) => points[(i + points.length) % points.length];
-    path.moveTo(...at(0));
+    to.moveTo(...at(0));
     points.forEach((_, i) => {
       const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-      path.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, ...c);
+      to.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, ...c);
     });
-  }
+  };
+  if (points) smooth(path, points);
   const outline = (n) => {
     const c = canvas(n);
     c.scale(n / vs, n / vs); c.translate(-vx, -vy);
@@ -78,8 +87,8 @@ function draw({ shape: { view: [vx, vy, vs], ovals, points, d, line }, greens })
   const light = (x, y) => {
     const [a, b] = slope(x, y), z = 1 / Math.hypot(a, b, 1), nx = -a * z, ny = -b * z;
     const lit = Math.max(0, -.38 * nx - .62 * ny + .68 * z);
-    const rim = Math.max(0, ny) ** 2 * (1 - z) * .95;
-    return .72 * lit ** 1.5 + .1 * (1 - y / N) + rim;
+    const edge = Math.max(0, ny) ** 2 * (1 - z) * rim;
+    return .72 * lit ** 1.5 + .1 * (1 - y / N) + edge;
   };
   const rgb = greens.map((g) => [1, 3, 5].map((i) => parseInt(g.slice(i, i + 2), 16)));
   const ramp = (t) => {
@@ -91,6 +100,16 @@ function draw({ shape: { view: [vx, vy, vs], ovals, points, d, line }, greens })
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (big[y * N + x]) { c.fillStyle = ramp(light(x, y)); c.fillRect(x, y, 1, 1); }
   c.globalCompositeOperation = 'destination-in';
   c.drawImage(outline(N).canvas, 0, 0);
+  // The soft shadow of the part in front, which sets the two apart.
+  if (under) {
+    const front = new Path2D();
+    smooth(front, under);
+    c.globalCompositeOperation = 'source-atop';
+    c.scale(N / vs, N / vs); c.translate(-vx, -vy + vs * .012);
+    c.filter = `blur(${N * .014}px)`;
+    c.fillStyle = greens[0]; c.globalAlpha = .85;
+    c.fill(front);
+  }
   const o = canvas(OUT);
   o.imageSmoothingQuality = 'high';
   o.drawImage(c.canvas, 0, 0, OUT, OUT);

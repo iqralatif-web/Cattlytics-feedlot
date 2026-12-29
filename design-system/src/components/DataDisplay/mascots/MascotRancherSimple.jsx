@@ -4,12 +4,13 @@ import brim from './simple-brim.webp?inline';
 import crown from './simple-crown.webp?inline';
 import ears from './simple-ears.webp?inline';
 import full from './simple-full.webp?inline';
+import legs from './simple-legs.webp?inline';
 import wave from './simple-wave.webp?inline';
 import body from './simple.webp?inline';
 import { Eye, Mascot, Part } from './Mascot.jsx';
 
 const VIEW = [-25, -10, 1620];
-const FULL = [-120, 80, 1830];
+const FULL = [-75, 85, 1720];
 
 const Ears = () => (
   <>
@@ -48,8 +49,9 @@ export const MascotRancherSimple = (props) => (
 export const MascotRancherSimpleFull = (props) => (
   <Mascot name="rancher-simple-full" view={FULL} {...props}>
     <Ears />
+    <Part src={legs} view={FULL} />
     <Part src={arm} view={FULL} />
-    <Part className="cl-mascot-wave" style={{ transformOrigin: '76% 58%' }} src={wave} view={FULL} />
+    <Part className="cl-mascot-wave" style={{ transformOrigin: '79% 57%' }} src={wave} view={FULL} />
     <Part src={full} view={FULL} />
     <Face />
   </Mascot>

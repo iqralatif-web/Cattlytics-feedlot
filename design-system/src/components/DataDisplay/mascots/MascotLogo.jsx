@@ -4,12 +4,13 @@ import bust from './logo-bust.webp?inline';
 import face from './logo-face.webp?inline';
 import full from './logo-full.webp?inline';
 import horns from './logo-horns.webp?inline';
+import legs from './logo-legs.webp?inline';
 import ring from './logo-ring.webp?inline';
 import wave from './logo-wave.webp?inline';
 import { Eye, Part, Mascot } from './Mascot.jsx';
 
 const VIEW = [-38, -85, 950];
-const FULL = [-215, -105, 1310];
+const FULL = [-230, -75, 1340];
 const BUBBLE = [-25, -10, 1620];
 
 const Head = () => (
@@ -30,8 +31,9 @@ export const MascotLogo = (props) => <Mascot name="logo" view={VIEW} {...props}>
 // The same head on a body with arms and legs, waving.
 export const MascotLogoFull = (props) => (
   <Mascot name="logo-full" view={FULL} {...props}>
+    <Part src={legs} view={FULL} />
     <Part src={arm} view={FULL} />
-    <Part className="cl-mascot-wave" style={{ transformOrigin: '67% 74%' }} src={wave} view={FULL} />
+    <Part className="cl-mascot-wave" style={{ transformOrigin: '79% 54%' }} src={wave} view={FULL} />
     <Part src={full} view={FULL} />
     <Head />
   </Mascot>
