@@ -244,8 +244,8 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `Mobile/Navigation/Bottom Navigation/Item` | `MobileBottomNavigationItem` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
 | `Mobile/Icons/Cow Filled` | `MobileCowFilled` | `design-system/src/components/Mobile/icons.jsx` | Implemented |
 | `Mobile/Navigation/Menu Item` | `MobileMenuItem` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
-| `Mobile/Navigation/Section Pill` | `MobileSectionPill` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
-| `Mobile/Navigation/Period Pill` | `MobilePeriodPill` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Pill/Section` | `MobileSectionPill` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Pill/Period` | `MobilePeriodPill` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
 | `Mobile/Navigation/Stepper/Item` | `MobileStepperItem` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
 | `Mobile/Navigation/Stepper` | `MobileStepper` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
 | `Mobile/Actions/Button` | `MobileButton` | `design-system/src/components/Mobile/Actions.jsx` | Implemented |
@@ -2189,7 +2189,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** `Icons/Users`, `Icons/Right Caret`, `Icons/Logout`
 
-#### Mobile/Navigation/Section Pill
+#### Mobile/Navigation/Pill/Section
 
 **Purpose and usage:** Switches between sections of a profile or activity groups. The row scrolls sideways.
 
@@ -2203,7 +2203,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** Default, Selected (`State`)
 - **Dependencies:** none
 
-#### Mobile/Navigation/Period Pill
+#### Mobile/Navigation/Pill/Period
 
 **Purpose and usage:** Time range above a chart.
 

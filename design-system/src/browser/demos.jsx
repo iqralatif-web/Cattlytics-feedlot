@@ -233,8 +233,8 @@ export const DEMOS = {
   'Mobile/Navigation/Bottom Navigation/Item': mobile('Navigation', 'BottomNavigationItem', (v) => <C.MobileBottomNavigationItem label="Label" state={v.State} />),
   'Mobile/Icons/Cow Filled': { file: 'src/components/Mobile/icons.jsx', name: 'MobileCowFilled', render: () => <C.MobileCowFilled color="#1F9A63" /> },
   'Mobile/Navigation/Menu Item': mobile('Navigation', 'MenuItem', (v) => <C.MobileMenuItem type={v.Type} label={v.Type === 'Sign Out' ? 'Sign Out' : 'Menu item'} />),
-  'Mobile/Navigation/Section Pill': mobile('Navigation', 'SectionPill', (v) => <C.MobileSectionPill label="Section" state={v.State} />),
-  'Mobile/Navigation/Period Pill': mobile('Navigation', 'PeriodPill', (v) => <C.MobilePeriodPill label="6 Months" state={v.State} />),
+  'Mobile/Navigation/Pill/Section': mobile('Navigation', 'SectionPill', (v) => <C.MobileSectionPill label="Section" state={v.State} />),
+  'Mobile/Navigation/Pill/Period': mobile('Navigation', 'PeriodPill', (v) => <C.MobilePeriodPill label="6 Months" state={v.State} />),
   'Mobile/Navigation/Stepper/Item': mobile('Navigation', 'StepperItem', (v) => <C.MobileStepperItem number="02" state={v.State} />),
   'Mobile/Navigation/Stepper': mobile('Navigation', 'Stepper', () => <C.MobileStepper />),
 
