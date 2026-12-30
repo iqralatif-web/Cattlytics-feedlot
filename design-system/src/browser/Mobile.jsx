@@ -28,12 +28,11 @@ const BODY = {
         <div className="m-stats">{[['250', 'Cows'], ['100', 'Bulls'], ['120', 'Calves'], ['22', 'Steers']].map(([value, label]) => <C.MobileStatCard key={label} value={value} label={label} />)}</div>
       </>
     ),
-    float: <C.MobileAssistantButton />,
   },
   Cattle: {
     top: <>{title('Cattle')}<div className="m-search"><C.MobileSearch background="Tinted" /></div></>,
     body: TAGS.map((tag) => <C.MobileAnimalCard key={tag} tag={tag} detail="Pregnant" />),
-    float: <C.MobileFloatingButton>Add Animal</C.MobileFloatingButton>,
+    float: <C.MobileButtonWithIcon icon="Add">Add Animal</C.MobileButtonWithIcon>,
   },
   Activities: {
     top: title('Activities'),

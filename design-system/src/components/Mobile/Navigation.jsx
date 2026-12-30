@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { Activities, Back, Bell, BellFilled, ChartPie, Delete, EditLine, Logout, Lots, Menu, Ration, RightCaret, Scheduler, Tick, Users } from '../Icons';
 import { cx, drawIcon, useValue } from '../shared.jsx';
-import { MobileSyncButton } from './Actions.jsx';
+import { MobileButtonWithIcon } from './Actions.jsx';
 import { Clock, MobileCowFilled, Signal } from './icons.jsx';
 
 export { MobileCowFilled };
@@ -21,7 +21,7 @@ export function MobileHeader({ type = 'Title', title = 'Screen title', leadingIc
         <MobileStatusBar />
         <div>
           <IconButton icon={Menu} label="Menu" onClick={onMenu} />
-          <MobileSyncButton onClick={onSync} />
+          <MobileButtonWithIcon icon="Sync" onClick={onSync}>Sync Now</MobileButtonWithIcon>
         </div>
       </header>
     );
@@ -94,11 +94,11 @@ export function MobileMenuItem({ label = 'Menu item', type = 'Default', icon, ..
   );
 }
 
-const pill = (className) => ({ label, state = 'Default', ...props }) => (
-  <button type="button" className={cx(className, state === 'Selected' && 'is-selected')} aria-pressed={state === 'Selected'} {...props}>{label}</button>
-);
-export const MobileSectionPill = pill('cl-m-section-pill');
-export const MobilePeriodPill = pill('cl-m-period-pill');
+// Size: Large, Small.
+export function MobilePill({ label, size = 'Large', state = 'Default', ...props }) {
+  const selected = state === 'Selected';
+  return <button type="button" className={cx('cl-m-pill', size === 'Small' && 'is-small', selected && 'is-selected')} aria-pressed={selected} {...props}>{label}</button>;
+}
 
 // State: Done, Current, Upcoming.
 export function MobileStepperItem({ number, state = 'Upcoming', ...props }) {

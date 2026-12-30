@@ -1,8 +1,7 @@
 import { Plus, SetToReference } from '../Icons';
-import { cx, drawIcon, kebab } from '../shared.jsx';
+import { cx, kebab } from '../shared.jsx';
 import apple from './images/apple.png';
 import google from './images/google.png';
-import { Assistant } from './icons.jsx';
 import { MobileHomeIndicator } from './Navigation.jsx';
 
 // Type: Primary, Secondary, Outline, Danger, White, Disabled. Size: Large, Small.
@@ -10,25 +9,22 @@ export function MobileButton({ type = 'Primary', size = 'Large', className, chil
   return <button type="button" className={cx('cl-m-button', `is-${kebab(type)}`, size === 'Small' && 'is-small', className)} disabled={type === 'Disabled'} {...props}>{children}</button>;
 }
 
-export function MobileSyncButton({ children = 'Sync Now', ...props }) {
-  return <button type="button" className="cl-m-sync" {...props}><SetToReference size={20} />{children}</button>;
-}
+const LOGOS = { Google: google, Apple: apple };
 
-export function MobileFloatingButton({ icon = Plus, children, ...props }) {
-  return <button type="button" className="cl-m-floating" {...props}>{drawIcon(icon, 20)}{children}</button>;
+// Icon: Sync, Add, Google, Apple.
+export function MobileButtonWithIcon({ icon = 'Sync', children, ...props }) {
+  return (
+    <button type="button" className={`cl-m-with-icon is-${kebab(icon)}`} {...props}>
+      {icon === 'Sync' && <SetToReference size={20} />}
+      {icon === 'Add' && <Plus size={20} />}
+      {children}
+      {LOGOS[icon] && <img src={LOGOS[icon]} alt={icon} height="20" />}
+    </button>
+  );
 }
 
 export function MobileTextLink({ children = 'View All', ...props }) {
   return <button type="button" className="cl-m-link" {...props}>{children}</button>;
-}
-
-// Provider: Google, Apple.
-export function MobileSocialButton({ provider = 'Google', label = 'Sign in with', ...props }) {
-  return <button type="button" className="cl-m-social" {...props}>{label}<img src={provider === 'Apple' ? apple : google} alt={provider} height="20" /></button>;
-}
-
-export function MobileAssistantButton({ label = 'Open the assistant', ...props }) {
-  return <button type="button" className="cl-m-assistant" aria-label={label} {...props}><Assistant /></button>;
 }
 
 // Type: Two Buttons, Cancel and Button, One Button.

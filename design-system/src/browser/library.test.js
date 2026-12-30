@@ -135,13 +135,13 @@ test('the address of a template says whether it is being edited', () => {
 
 test('mobile addresses open the mobile app side and leave the web ones alone', () => {
   const at = (hash) => resolveRoute({ web: library, mobile }, hash);
-  assert.equal(mobile.items.length, 66);
+  assert.equal(mobile.items.length, 62);
   assert.deepEqual([at('mobile').category, at('mobile').mobile], ['', true]);
   assert.equal(at('mobile-data-display').category, 'Data Display');
   assert.equal(at('mobile-templates').template.all, true);
   assert.equal(at('mobile-t-cattle').template.page, 'Cattle');
-  const card = at('c-mobile-data-display-animal-card');
-  assert.deepEqual([card.item.name, card.category, card.mobile], ['Mobile/Data Display/Animal Card', 'Data Display', true]);
+  const card = at('c-mobile-data-display-card-animal');
+  assert.deepEqual([card.item.name, card.category, card.mobile], ['Mobile/Data Display/Card/Animal', 'Data Display', true]);
   assert.equal(at('data-display').mobile, undefined);
   for (const item of mobile.items) assert.equal(at(item.id).item, item);
 });
