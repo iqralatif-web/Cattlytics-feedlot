@@ -6,7 +6,7 @@ The lookup reference for the Cattlytics component library. Read it before buildi
 - **Contents:** 112 web components, 62 mobile components and 145 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
 - **Frontend status:** 112 web components, 145 icons and all 62 mobile app components are implemented in React in [`design-system/`](design-system/README.md). The mobile ones are named `Mobile…` and are in `src/components/Mobile`.
-- **Last checked against Figma:** 24 December 2026.
+- **Last checked against Figma:** 30 December 2026.
 
 ## How to use this file
 
@@ -2174,7 +2174,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Mobile/Navigation/Pill
 
-**Purpose and usage:** Large switches between sections of a page, in a row that scrolls sideways. Small picks a time range above a chart.
+**Purpose and usage:** Switches between sections, or between time ranges above a chart. The row scrolls sideways.
 
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
@@ -2247,13 +2247,13 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 #### Mobile/Actions/Button/With Icon
 
-**Purpose and usage:** Rounded button with an icon beside its label.
+**Purpose and usage:** Button with an icon beside its label.
 
 - **Category:** Mobile Actions
 - **Figma section:** Mobile, B. Buttons and Actions
 - **Figma node:** [49031:4123](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4123)
 - **React:** `MobileButtonWithIcon` in `design-system/src/components/Mobile/Actions.jsx`
-- **Variants:** `Icon` = Sync, Add, Google, Apple
+- **Variants:** `Icon` = Google, Apple, Sync, Add
 - **Properties:**
   - `Label` (text), default `Sign in with`, on Google and Apple
   - `Sync label` (text), default `Sync Now`, on Sync
