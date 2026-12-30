@@ -2182,7 +2182,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **React:** `MobilePill` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** `Size` = Large, Small; `State` = Default, Selected
 - **Properties:**
-  - `Label` (text), for example `Section` or `6 Months`
+  - `Label` (text), default `Section`
 - **States:** Default, Selected (`State`)
 - **Dependencies:** none
 
@@ -2255,7 +2255,10 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **React:** `MobileButtonWithIcon` in `design-system/src/components/Mobile/Actions.jsx`
 - **Variants:** `Icon` = Sync, Add, Google, Apple
 - **Properties:**
-  - `Label` (text), for example `Sync Now`, `Add Group` or `Sign in with`
+  - `Label` (text), default `Sign in with`, on Google and Apple
+  - `Sync label` (text), default `Sync Now`, on Sync
+  - `Add label` (text), default `Add Group`, on Add
+  - `Swap icon` (icon or component swap), default `Icons/Plus`, on Add
 - **States:** default only
 - **Dependencies:** `Icons/Set to Reference`, `Icons/Plus`
 
