@@ -3,10 +3,10 @@
 The lookup reference for the Cattlytics component library. Read it before building or changing any screen.
 
 - **Source of truth:** the [Cattlytics – Design System](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=48926-191295) page in the Cattlytics Main Figma file (file key `dGDF7YqSMsGtqLKsme3BTn`).
-- **Contents:** 112 web components, 66 mobile components and 145 icons.
+- **Contents:** 112 web components, 62 mobile components and 145 icons.
 - **Location:** every component is on that one Figma page, under the headings Web and Mobile. Each entry names its section.
-- **Frontend status:** 112 web components and 145 icons are implemented in React in [`design-system/`](design-system/README.md). The mobile components exist in Figma only.
-- **Last checked against Figma:** 24 December 2026.
+- **Frontend status:** 112 web components, 145 icons and all 62 mobile app components are implemented in React in [`design-system/`](design-system/README.md). The mobile ones are named `Mobile…` and are in `src/components/Mobile`.
+- **Last checked against Figma:** 30 December 2026.
 
 ## How to use this file
 
@@ -87,15 +87,15 @@ Use the web table unless the request is for a mobile screen or the phone app. If
 | tabs | `Mobile/Navigation/Tabs` |
 | stepper | `Mobile/Navigation/Stepper` |
 | button | `Mobile/Actions/Button` |
-| floating button, add button | `Mobile/Actions/Floating Button` |
-| buttons fixed at the bottom | `Mobile/Actions/Bottom Actions` |
+| button with an icon, add button, sign in with Google or Apple | `Mobile/Actions/Button/With Icon` |
+| buttons fixed at the bottom | `Mobile/Actions/Bottom Bar/Actions` |
 | text field, select, date or password | `Mobile/Forms/Input` |
-| search | `Mobile/Forms/Search` |
-| animal card, cattle list | `Mobile/Data Display/Animal Card` |
-| pasture or location card | `Mobile/Data Display/Location Card` |
-| notification | `Mobile/Data Display/Notification Item` |
+| search | `Mobile/Forms/Input/Search` |
+| animal card, cattle list | `Mobile/Data Display/Card/Animal` |
+| pasture or location card | `Mobile/Data Display/Card/Location` |
+| notification | `Mobile/Data Display/Row/Notification` |
 | confirmation, bottom sheet | `Mobile/Feedback/Bottom Sheet` |
-| empty state | `Mobile/States/Empty Card` |
+| empty state | `Mobile/States/Empty State` |
 | importing, loading | `Mobile/States/Importing` |
 
 ### Example
@@ -235,72 +235,68 @@ Adjust the path to where your file is. A new Figma component without an implemen
 | `States/Spinner/Default` | `Spinner` | `design-system/src/components/States/Spinner.jsx` | Implemented |
 | `States/Empty State/Default` | `EmptyState` | `design-system/src/components/States/EmptyState.jsx` | Implemented |
 | `States/Locked State/Default` | `LockedState` | `design-system/src/components/States/LockedState.jsx` | Implemented |
-| `Mobile/Navigation/Status Bar` | – | – | Figma only |
-| `Mobile/Navigation/Home Indicator` | – | – | Figma only |
-| `Mobile/Navigation/Header` | – | – | Figma only |
-| `Mobile/Navigation/Tabs` | – | – | Figma only |
-| `Mobile/Navigation/Tabs/Item` | – | – | Figma only |
-| `Mobile/Navigation/Bottom Navigation` | – | – | Figma only |
-| `Mobile/Navigation/Bottom Navigation/Item` | – | – | Figma only |
-| `Mobile/Icons/Cow Filled` | – | – | Figma only |
-| `Mobile/Navigation/Menu Item` | – | – | Figma only |
-| `Mobile/Navigation/Section Pill` | – | – | Figma only |
-| `Mobile/Navigation/Period Pill` | – | – | Figma only |
-| `Mobile/Navigation/Stepper/Item` | – | – | Figma only |
-| `Mobile/Navigation/Stepper` | – | – | Figma only |
-| `Mobile/Actions/Button` | – | – | Figma only |
-| `Mobile/Actions/Sync Button` | – | – | Figma only |
-| `Mobile/Actions/Floating Button` | – | – | Figma only |
-| `Mobile/Actions/Text Link` | – | – | Figma only |
-| `Mobile/Actions/Social Button` | – | – | Figma only |
-| `Mobile/Actions/Assistant Button` | – | – | Figma only |
-| `Mobile/Actions/Bottom Actions` | – | – | Figma only |
-| `Mobile/Actions/Selection Bar` | – | – | Figma only |
-| `Mobile/Forms/Input` | – | – | Figma only |
-| `Mobile/Forms/Text Area` | – | – | Figma only |
-| `Mobile/Forms/Search` | – | – | Figma only |
-| `Mobile/Forms/Radio Card` | – | – | Figma only |
-| `Mobile/Forms/Selection Check` | – | – | Figma only |
-| `Mobile/Forms/Toggle Row` | – | – | Figma only |
-| `Mobile/Forms/File Upload` | – | – | Figma only |
-| `Mobile/Forms/Weight Row` | – | – | Figma only |
-| `Mobile/Data Display/Info Chip` | – | – | Figma only |
-| `Mobile/Data Display/Status Chip` | – | – | Figma only |
-| `Mobile/Data Display/Ear Tag` | – | – | Figma only |
-| `Mobile/Data Display/Count Chip` | – | – | Figma only |
-| `Mobile/Data Display/Section Header` | – | – | Figma only |
-| `Mobile/Data Display/Animal Card` | – | – | Figma only |
-| `Mobile/Data Display/Location Card` | – | – | Figma only |
-| `Mobile/Data Display/Group Card` | – | – | Figma only |
-| `Mobile/Data Display/Plan Card` | – | – | Figma only |
-| `Mobile/Data Display/Finance Card` | – | – | Figma only |
-| `Mobile/Data Display/List Row` | – | – | Figma only |
-| `Mobile/Data Display/Action Card` | – | – | Figma only |
-| `Mobile/Data Display/Tracker Tile` | – | – | Figma only |
-| `Mobile/Data Display/Stat Card` | – | – | Figma only |
-| `Mobile/Data Display/Task Count` | – | – | Figma only |
-| `Mobile/Data Display/Due Counts` | – | – | Figma only |
-| `Mobile/Data Display/Activity Card` | – | – | Figma only |
-| `Mobile/Data Display/History Entry` | – | – | Figma only |
-| `Mobile/Data Display/History Month` | – | – | Figma only |
-| `Mobile/Data Display/Notification Item` | – | – | Figma only |
-| `Mobile/Data Display/Detail Card` | – | – | Figma only |
-| `Mobile/Data Display/Finance Summary` | – | – | Figma only |
-| `Mobile/Data Display/Calving Record` | – | – | Figma only |
-| `Mobile/Data Display/Detail Row` | – | – | Figma only |
-| `Mobile/Data Display/Summary Line` | – | – | Figma only |
-| `Mobile/Data Display/Current Plan` | – | – | Figma only |
-| `Mobile/Data Display/Subscription Card` | – | – | Figma only |
-| `Mobile/Data Display/Set-up Step Card` | – | – | Figma only |
-| `Mobile/Data Display/Calendar Day` | – | – | Figma only |
-| `Mobile/Data Display/Calendar Event` | – | – | Figma only |
-| `Mobile/Feedback/Bottom Sheet` | – | – | Figma only |
-| `Mobile/Feedback/Assistant Popover` | – | – | Figma only |
-| `Mobile/Feedback/Alert Banner` | – | – | Figma only |
-| `Mobile/Feedback/Reader Banner` | – | – | Figma only |
-| `Mobile/Feedback/Device Banner` | – | – | Figma only |
-| `Mobile/States/Empty Card` | – | – | Figma only |
-| `Mobile/States/Importing` | – | – | Figma only |
+| `Mobile/Navigation/Status Bar` | `MobileStatusBar` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Home Indicator` | `MobileHomeIndicator` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Header` | `MobileHeader` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Tabs` | `MobileTabs` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Tabs/Item` | `MobileTabItem` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Bottom Navigation` | `MobileBottomNavigation` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Bottom Navigation/Item` | `MobileBottomNavigationItem` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Menu Item` | `MobileMenuItem` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Pill` | `MobilePill` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Stepper` | `MobileStepper` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Navigation/Stepper/Item` | `MobileStepperItem` | `design-system/src/components/Mobile/Navigation.jsx` | Implemented |
+| `Mobile/Actions/Button` | `MobileButton` | `design-system/src/components/Mobile/Actions.jsx` | Implemented |
+| `Mobile/Actions/Button/With Icon` | `MobileButtonWithIcon` | `design-system/src/components/Mobile/Actions.jsx` | Implemented |
+| `Mobile/Actions/Text Link` | `MobileTextLink` | `design-system/src/components/Mobile/Actions.jsx` | Implemented |
+| `Mobile/Actions/Bottom Bar/Actions` | `MobileBottomActions` | `design-system/src/components/Mobile/Actions.jsx` | Implemented |
+| `Mobile/Actions/Bottom Bar/Selection` | `MobileSelectionBar` | `design-system/src/components/Mobile/Actions.jsx` | Implemented |
+| `Mobile/Forms/Input` | `MobileInput` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Forms/Input/Text Area` | `MobileTextArea` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Forms/Input/Search` | `MobileSearch` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Forms/Input/Weight` | `MobileWeightRow` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Forms/Radio/Card` | `MobileRadioCard` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Forms/Checkbox` | `MobileSelectionCheck` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Forms/Toggle` | `MobileToggleRow` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Forms/File Upload` | `MobileFileUpload` | `design-system/src/components/Mobile/Forms.jsx` | Implemented |
+| `Mobile/Data Display/Card/Detail` | `MobileDetailCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Finance Summary` | `MobileFinanceSummary` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Calving Record` | `MobileCalvingRecord` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Current Plan` | `MobileCurrentPlan` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Subscription` | `MobileSubscriptionCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Set-up Step` | `MobileSetupStepCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Animal` | `MobileAnimalCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Location` | `MobileLocationCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Group` | `MobileGroupCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Plan` | `MobilePlanCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Finance` | `MobileFinanceCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Action` | `MobileActionCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Stat` | `MobileStatCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Task Count` | `MobileTaskCount` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Due Counts` | `MobileDueCounts` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Tracker` | `MobileTrackerTile` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Card/Activity` | `MobileActivityCard` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Row/Detail` | `MobileDetailRow` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Row/Summary` | `MobileSummaryLine` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Row/List` | `MobileListRow` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Row/Notification` | `MobileNotificationItem` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Calendar/Day` | `MobileCalendarDay` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Calendar/Event` | `MobileCalendarEvent` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Chip/With Icon` | `MobileInfoChip` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Chip/Status` | `MobileStatusChip` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Chip/Ear Tag` | `MobileEarTag` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Chip/Count` | `MobileCountChip` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Section Header` | `MobileSectionHeader` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Accordion` | `MobileHistoryMonth` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Data Display/Accordion/Item` | `MobileHistoryEntry` | `design-system/src/components/Mobile/DataDisplay.jsx` | Implemented |
+| `Mobile/Feedback/Bottom Sheet` | `MobileBottomSheet` | `design-system/src/components/Mobile/Feedback.jsx` | Implemented |
+| `Mobile/Feedback/Popover` | `MobileAssistantPopover` | `design-system/src/components/Mobile/Feedback.jsx` | Implemented |
+| `Mobile/Feedback/Banner/Alert` | `MobileAlertBanner` | `design-system/src/components/Mobile/Feedback.jsx` | Implemented |
+| `Mobile/Feedback/Banner/Reader` | `MobileReaderBanner` | `design-system/src/components/Mobile/Feedback.jsx` | Implemented |
+| `Mobile/Feedback/Banner/Device` | `MobileDeviceBanner` | `design-system/src/components/Mobile/Feedback.jsx` | Implemented |
+| `Mobile/States/Empty State` | `MobileEmptyCard` | `design-system/src/components/Mobile/States.jsx` | Implemented |
+| `Mobile/States/Importing` | `MobileImporting` | `design-system/src/components/Mobile/States.jsx` | Implemented |
+| `Mobile/Icons/Cow Filled` | `MobileCowFilled` | `design-system/src/components/Mobile/icons.jsx` | Implemented |
 
 145 icons are in `design-system/src/components/Icons/index.jsx`. Use the name without `Icons/` and without spaces, such as `Icons.AddStructure` for `Icons/Add Structure`.
 
@@ -2067,7 +2063,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49031:3864](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3864)
-- **React:** none yet, Figma only
+- **React:** `MobileStatusBar` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -2080,7 +2076,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49031:3896](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3896)
-- **React:** none yet, Figma only
+- **React:** `MobileHomeIndicator` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
@@ -2093,7 +2089,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:3954](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-3954)
-- **React:** none yet, Figma only
+- **React:** `MobileHeader` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** `Type` = Title, Home, Menu
 - **Properties:**
   - `Title` (text), default `Screen title`
@@ -2103,7 +2099,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
   - `Show trailing 1` (true/false), default `true`
   - `Show trailing 2` (true/false), default `true`
 - **States:** default only
-- **Dependencies:** `Mobile/Navigation/Status Bar`, `Icons/Back`, `Icons/Delete`, `Icons/Edit Line`, `Icons/Menu`, `Mobile/Actions/Sync Button`, `Icons/Set to Reference`
+- **Dependencies:** `Mobile/Navigation/Status Bar`, `Icons/Back`, `Icons/Delete`, `Icons/Edit Line`, `Icons/Menu`, `Mobile/Actions/Button/With Icon`, `Icons/Set to Reference`
 
 #### Mobile/Navigation/Tabs
 
@@ -2112,7 +2108,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:4052](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4052)
-- **React:** none yet, Figma only
+- **React:** `MobileTabs` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** `Count` = 2, 3, 4
 - **Properties:** none
 - **States:** default only
@@ -2125,7 +2121,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:3996](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-3996)
-- **React:** none yet, Figma only
+- **React:** `MobileTabItem` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** `State` = Default, Selected
 - **Properties:**
   - `Label` (text), default `Tab label`
@@ -2139,7 +2135,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:4420](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4420)
-- **React:** none yet, Figma only
+- **React:** `MobileBottomNavigation` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** `Active` = Dashboard, Cattle, Activities, Timeline, Notifications
 - **Properties:** none
 - **States:** Dashboard, Cattle, Activities, Timeline, Notifications (`Active`)
@@ -2152,7 +2148,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:4162](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4162)
-- **React:** none yet, Figma only
+- **React:** `MobileBottomNavigationItem` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** `State` = Default, Selected
 - **Properties:**
   - `Label` (text), default `Label`
@@ -2162,19 +2158,6 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** Default, Selected (`State`)
 - **Dependencies:** `Icons/Activities`
 
-#### Mobile/Icons/Cow Filled
-
-**Purpose and usage:** Selected state of Cattle in the bottom navigation.
-
-- **Category:** Mobile Navigation
-- **Figma section:** Mobile, A. Navigation
-- **Figma node:** [49035:4116](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4116)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:** none
-- **States:** default only
-- **Dependencies:** none
-
 #### Mobile/Navigation/Menu Item
 
 **Purpose and usage:** Row in the main menu and the activity list.
@@ -2182,54 +2165,26 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:4478](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4478)
-- **React:** none yet, Figma only
+- **React:** `MobileMenuItem` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** `Type` = Default, Coming Soon, Sign Out
 - **Properties:**
   - `Label` (text), default `Menu item`
 - **States:** default only
 - **Dependencies:** `Icons/Users`, `Icons/Right Caret`, `Icons/Logout`
 
-#### Mobile/Navigation/Section Pill
+#### Mobile/Navigation/Pill
 
-**Purpose and usage:** Switches between sections of a profile or activity groups. The row scrolls sideways.
+**Purpose and usage:** Switches between sections, or between time ranges above a chart. The row scrolls sideways.
 
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:4520](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4520)
-- **React:** none yet, Figma only
-- **Variants:** `State` = Default, Selected
+- **React:** `MobilePill` in `design-system/src/components/Mobile/Navigation.jsx`
+- **Variants:** `Size` = Large, Small; `State` = Default, Selected
 - **Properties:**
   - `Label` (text), default `Section`
 - **States:** Default, Selected (`State`)
 - **Dependencies:** none
-
-#### Mobile/Navigation/Period Pill
-
-**Purpose and usage:** Time range above a chart.
-
-- **Category:** Mobile Navigation
-- **Figma section:** Mobile, A. Navigation
-- **Figma node:** [49035:4558](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4558)
-- **React:** none yet, Figma only
-- **Variants:** `State` = Default, Selected
-- **Properties:**
-  - `Label` (text), default `6 Months`
-- **States:** Default, Selected (`State`)
-- **Dependencies:** none
-
-#### Mobile/Navigation/Stepper/Item
-
-**Purpose and usage:** One set-up step.
-
-- **Category:** Mobile Navigation
-- **Figma section:** Mobile, A. Navigation
-- **Figma node:** [49035:4600](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4600)
-- **React:** none yet, Figma only
-- **Variants:** `State` = Done, Current, Upcoming
-- **Properties:**
-  - `Number` (text), default `02`
-- **States:** Done, Current, Upcoming (`State`)
-- **Dependencies:** `Icons/Tick`
 
 #### Mobile/Navigation/Stepper
 
@@ -2238,11 +2193,38 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Navigation
 - **Figma section:** Mobile, A. Navigation
 - **Figma node:** [49035:4643](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4643)
-- **React:** none yet, Figma only
+- **React:** `MobileStepper` in `design-system/src/components/Mobile/Navigation.jsx`
 - **Variants:** none
 - **Properties:** none
 - **States:** default only
 - **Dependencies:** `Mobile/Navigation/Stepper/Item`, `Icons/Tick`
+
+#### Mobile/Navigation/Stepper/Item
+
+**Purpose and usage:** One set-up step.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4600](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4600)
+- **React:** `MobileStepperItem` in `design-system/src/components/Mobile/Navigation.jsx`
+- **Variants:** `State` = Done, Current, Upcoming
+- **Properties:**
+  - `Number` (text), default `02`
+- **States:** Done, Current, Upcoming (`State`)
+- **Dependencies:** `Icons/Tick`
+
+#### Mobile/Icons/Cow Filled
+
+**Purpose and usage:** Selected state of Cattle in the bottom navigation.
+
+- **Category:** Mobile Navigation
+- **Figma section:** Mobile, A. Navigation
+- **Figma node:** [49035:4116](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49035-4116)
+- **React:** `MobileCowFilled` in `design-system/src/components/Mobile/icons.jsx`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** none
 
 ### Mobile Actions
 
@@ -2253,7 +2235,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Actions
 - **Figma section:** Mobile, B. Buttons and Actions
 - **Figma node:** [49031:3953](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3953)
-- **React:** none yet, Figma only
+- **React:** `MobileButton` in `design-system/src/components/Mobile/Actions.jsx`
 - **Variants:** `Type` = Primary, Secondary, Outline, Danger, White, Disabled; `Size` = Large, Small
 - **Only these combinations exist:**
   - Large: Primary, Secondary, Outline, Danger, White
@@ -2263,34 +2245,22 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** none
 
-#### Mobile/Actions/Sync Button
+#### Mobile/Actions/Button/With Icon
 
-**Purpose and usage:** Saves offline data. Sits in the dashboard header.
-
-- **Category:** Mobile Actions
-- **Figma section:** Mobile, B. Buttons and Actions
-- **Figma node:** [49031:3996](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-3996)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Label` (text), default `Sync Now`
-- **States:** default only
-- **Dependencies:** `Icons/Set to Reference`
-
-#### Mobile/Actions/Floating Button
-
-**Purpose and usage:** Main action of a list screen, bottom right.
+**Purpose and usage:** Button with an icon beside its label.
 
 - **Category:** Mobile Actions
 - **Figma section:** Mobile, B. Buttons and Actions
-- **Figma node:** [49031:4032](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4032)
-- **React:** none yet, Figma only
-- **Variants:** none
+- **Figma node:** [49031:4123](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4123)
+- **React:** `MobileButtonWithIcon` in `design-system/src/components/Mobile/Actions.jsx`
+- **Variants:** `Icon` = Google, Apple, Sync, Add
 - **Properties:**
-  - `Label` (text), default `Add Group`
-  - `Icon` (icon or component swap), default `Icons/Plus`
+  - `Label` (text), default `Sign in with`, on Google and Apple
+  - `Sync label` (text), default `Sync Now`, on Sync
+  - `Add label` (text), default `Add Group`, on Add
+  - `Swap icon` (icon or component swap), default `Icons/Plus`, on Add
 - **States:** default only
-- **Dependencies:** `Icons/Plus`
+- **Dependencies:** `Icons/Set to Reference`, `Icons/Plus`
 
 #### Mobile/Actions/Text Link
 
@@ -2299,61 +2269,34 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Actions
 - **Figma section:** Mobile, B. Buttons and Actions
 - **Figma node:** [49031:4064](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4064)
-- **React:** none yet, Figma only
+- **React:** `MobileTextLink` in `design-system/src/components/Mobile/Actions.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `View All`
 - **States:** default only
 - **Dependencies:** none
 
-#### Mobile/Actions/Social Button
-
-**Purpose and usage:** Sign in or sign up with another account.
-
-- **Category:** Mobile Actions
-- **Figma section:** Mobile, B. Buttons and Actions
-- **Figma node:** [49031:4123](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4123)
-- **React:** none yet, Figma only
-- **Variants:** `Provider` = Google, Apple
-- **Properties:**
-  - `Label` (text), default `Sign in with`
-- **States:** default only
-- **Dependencies:** none
-
-#### Mobile/Actions/Assistant Button
-
-**Purpose and usage:** Opens the AI assistant. Floats above the bottom navigation.
-
-- **Category:** Mobile Actions
-- **Figma section:** Mobile, B. Buttons and Actions
-- **Figma node:** [49031:4171](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4171)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:** none
-- **States:** default only
-- **Dependencies:** none
-
-#### Mobile/Actions/Bottom Actions
+#### Mobile/Actions/Bottom Bar/Actions
 
 **Purpose and usage:** Fixed bar at the bottom of forms and detail screens.
 
 - **Category:** Mobile Actions
 - **Figma section:** Mobile, B. Buttons and Actions
 - **Figma node:** [49031:4228](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4228)
-- **React:** none yet, Figma only
+- **React:** `MobileBottomActions` in `design-system/src/components/Mobile/Actions.jsx`
 - **Variants:** `Type` = Two Buttons, Cancel and Button, One Button
 - **Properties:** none
 - **States:** default only
 - **Dependencies:** `Mobile/Actions/Button`, `Mobile/Navigation/Home Indicator`
 
-#### Mobile/Actions/Selection Bar
+#### Mobile/Actions/Bottom Bar/Selection
 
 **Purpose and usage:** Shown when list items are selected.
 
 - **Category:** Mobile Actions
 - **Figma section:** Mobile, B. Buttons and Actions
 - **Figma node:** [49031:4288](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49031-4288)
-- **React:** none yet, Figma only
+- **React:** `MobileSelectionBar` in `design-system/src/components/Mobile/Actions.jsx`
 - **Variants:** `Type` = With Actions, Compact
 - **Properties:**
   - `Count` (text), default `Selected animals: 2`
@@ -2369,7 +2312,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Forms
 - **Figma section:** Mobile, C. Form Elements
 - **Figma node:** [49036:4170](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4170)
-- **React:** none yet, Figma only
+- **React:** `MobileInput` in `design-system/src/components/Mobile/Forms.jsx`
 - **Variants:** `Type` = Text, Select, Date, Unit, Password; `State` = Filled, Empty
 - **Properties:**
   - `Label` (text), default `Field label`
@@ -2377,14 +2320,14 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** Filled, Empty (`State`)
 - **Dependencies:** `Icons/Down Caret`, `Icons/Scheduler`, `Icons/Eye Closed`
 
-#### Mobile/Forms/Text Area
+#### Mobile/Forms/Input/Text Area
 
 **Purpose and usage:** Longer notes and details.
 
 - **Category:** Mobile Forms
 - **Figma section:** Mobile, C. Form Elements
 - **Figma node:** [49036:4216](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4216)
-- **React:** none yet, Figma only
+- **React:** `MobileTextArea` in `design-system/src/components/Mobile/Forms.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `Notes`
@@ -2393,55 +2336,71 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** none
 
-#### Mobile/Forms/Search
+#### Mobile/Forms/Input/Search
 
 **Purpose and usage:** White on tinted pages, tinted inside a white header.
 
 - **Category:** Mobile Forms
 - **Figma section:** Mobile, C. Form Elements
 - **Figma node:** [49036:4256](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4256)
-- **React:** none yet, Figma only
+- **React:** `MobileSearch` in `design-system/src/components/Mobile/Forms.jsx`
 - **Variants:** `Background` = White, Tinted
 - **Properties:**
   - `Placeholder` (text), default `Search by tags`
 - **States:** default only
 - **Dependencies:** `Icons/Search`
 
-#### Mobile/Forms/Radio Card
+#### Mobile/Forms/Input/Weight
+
+**Purpose and usage:** Weight for one animal. Repeats in a scrolling list.
+
+- **Category:** Mobile Forms
+- **Figma section:** Mobile, C. Form Elements
+- **Figma node:** [49036:4459](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4459)
+- **React:** `MobileWeightRow` in `design-system/src/components/Mobile/Forms.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Tag` (text), default `EAR-1234567`
+  - `Value` (text), default `400`
+  - `Unit` (text), default `Kg`
+- **States:** default only
+- **Dependencies:** `Icons/Tag Filled`
+
+#### Mobile/Forms/Radio/Card
 
 **Purpose and usage:** Full width option for a single choice.
 
 - **Category:** Mobile Forms
 - **Figma section:** Mobile, C. Form Elements
 - **Figma node:** [49036:4301](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4301)
-- **React:** none yet, Figma only
+- **React:** `MobileRadioCard` in `design-system/src/components/Mobile/Forms.jsx`
 - **Variants:** `Selected` = No, Yes
 - **Properties:**
   - `Label` (text), default `Option title`
 - **States:** No, Yes (`Selected`)
 - **Dependencies:** `Forms/Radio`
 
-#### Mobile/Forms/Selection Check
+#### Mobile/Forms/Checkbox
 
 **Purpose and usage:** Marks a selected card in a list.
 
 - **Category:** Mobile Forms
 - **Figma section:** Mobile, C. Form Elements
 - **Figma node:** [49036:4339](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4339)
-- **React:** none yet, Figma only
+- **React:** `MobileSelectionCheck` in `design-system/src/components/Mobile/Forms.jsx`
 - **Variants:** `Selected` = No, Yes
 - **Properties:** none
 - **States:** No, Yes (`Selected`)
 - **Dependencies:** `Icons/Tick`
 
-#### Mobile/Forms/Toggle Row
+#### Mobile/Forms/Toggle
 
 **Purpose and usage:** Setting with an on and off switch.
 
 - **Category:** Mobile Forms
 - **Figma section:** Mobile, C. Form Elements
 - **Figma node:** [49036:4381](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4381)
-- **React:** none yet, Figma only
+- **React:** `MobileToggleRow` in `design-system/src/components/Mobile/Forms.jsx`
 - **Variants:** `On` = No, Yes
 - **Properties:**
   - `Label` (text), default `Show individual weights`
@@ -2455,39 +2414,374 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Forms
 - **Figma section:** Mobile, C. Form Elements
 - **Figma node:** [49036:4421](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4421)
-- **React:** none yet, Figma only
+- **React:** `MobileFileUpload` in `design-system/src/components/Mobile/Forms.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `File Upload`
 - **States:** default only
 - **Dependencies:** `Icons/Media Library`
 
-#### Mobile/Forms/Weight Row
+### Mobile Data Display
 
-**Purpose and usage:** Weight for one animal. Repeats in a scrolling list.
+#### Mobile/Data Display/Card/Detail
 
-- **Category:** Mobile Forms
-- **Figma section:** Mobile, C. Form Elements
-- **Figma node:** [49036:4459](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49036-4459)
-- **React:** none yet, Figma only
+**Purpose and usage:** Details of a location or a profile.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4308](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4308)
+- **React:** `MobileDetailCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Mobile/Data Display/Row/Detail`
+
+#### Mobile/Data Display/Card/Finance Summary
+
+**Purpose and usage:** Income, expense and total.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4407](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4407)
+- **React:** `MobileFinanceSummary` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Mobile/Data Display/Row/Summary`
+
+#### Mobile/Data Display/Card/Calving Record
+
+**Purpose and usage:** One calving. Cards scroll sideways.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4456](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4456)
+- **React:** `MobileCalvingRecord` in `design-system/src/components/Mobile/DataDisplay.jsx`
 - **Variants:** none
 - **Properties:**
-  - `Tag` (text), default `EAR-1234567`
-  - `Value` (text), default `400`
-  - `Unit` (text), default `Kg`
+  - `Date` (text), default `Jan 26, 2025`
+  - `Calf ID` (text), default `EAR-123456`
+  - `Sire ID` (text), default `EAR-45678`
+  - `Calving Ease` (text), default `Easy`
 - **States:** default only
 - **Dependencies:** `Icons/Tag Filled`
 
-### Mobile Data Display
+#### Mobile/Data Display/Card/Current Plan
 
-#### Mobile/Data Display/Info Chip
+**Purpose and usage:** Plan on the profile screen.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4499](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4499)
+- **React:** `MobileCurrentPlan` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Price` (text), default `$11.99`
+  - `Animals` (text), default `20-99 Animals`
+  - `Due` (text), default `Due on: 2 March 2024`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Card/Subscription
+
+**Purpose and usage:** Active subscription with its renewal note.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4543](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4543)
+- **React:** `MobileSubscriptionCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Plan` (text), default `Monthly Plan`
+  - `Price` (text), default `$11.99`
+  - `Animals` (text), default `20-99 Animals`
+  - `Due` (text), default `Payment due on: 2 March 2024`
+  - `Note` (text), default `Your plan will automatically renew. You can cancel the subscription anytime.`
+- **States:** default only
+- **Dependencies:** `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Card/Set-up Step
+
+**Purpose and usage:** One step of the first set-up.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4588](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4588)
+- **React:** `MobileSetupStepCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Step` (text), default `STEP 02`
+  - `Status` (text), default `In Progress`
+  - `Title` (text), default `Pastures`
+  - `Description` (text), default `What this step sets up and why it is useful.`
+  - `Added` (text), default `02 Pastures Added`
+  - `Show added` (true/false), default `true`
+- **States:** default only
+- **Dependencies:** `Icons/Locations`, `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Card/Animal
+
+**Purpose and usage:** Animal in the cattle list. The check shows while selecting.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4378](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4378)
+- **React:** `MobileAnimalCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Selected` = None, No, Yes
+- **Properties:**
+  - `Tag number` (text), default `2839123247654327`
+- **States:** None, No, Yes (`Selected`)
+- **Dependencies:** `Icons/Tag Filled`, `Mobile/Data Display/Chip/With Icon`, `Icons/Calving`, `Mobile/Data Display/Chip/Status`, `Mobile/Forms/Checkbox`, `Icons/Tick`
+
+#### Mobile/Data Display/Card/Location
+
+**Purpose and usage:** Pasture, paddock or storage with its capacity.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4433](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4433)
+- **React:** `MobileLocationCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Name` (text), default `North field`
+  - `Capacity` (text), default `138/200`
+- **States:** default only
+- **Dependencies:** `Icons/Locations`, `Mobile/Data Display/Chip/With Icon`, `Icons/Purchase Order`
+
+#### Mobile/Data Display/Card/Group
+
+**Purpose and usage:** Animal group in the group list.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4471](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4471)
+- **React:** `MobileGroupCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Name` (text), default `Fresh Group`
+  - `Initials` (text), default `FG`
+  - `Animal count` (text), default `120 Animals`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Card/Plan
+
+**Purpose and usage:** Animal plan in the planner list.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4511](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4511)
+- **React:** `MobilePlanCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Name` (text), default `Cow Plan`
+  - `Animal count` (text), default `20`
+- **States:** default only
+- **Dependencies:** `Icons/Menus Planner`
+
+#### Mobile/Data Display/Card/Finance
+
+**Purpose and usage:** Income or expense in the finance history.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4654](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4654)
+- **React:** `MobileFinanceCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Type` = Income, Expense; `Selected` = No, Yes
+- **Properties:** none
+- **States:** No, Yes (`Selected`)
+- **Dependencies:** `Icons/Finances`, `Mobile/Data Display/Chip/With Icon`, `Icons/Income`, `Icons/Scheduler`, `Mobile/Forms/Checkbox`, `Icons/Tick`, `Icons/Expense`
+
+#### Mobile/Data Display/Card/Action
+
+**Purpose and usage:** Explains one action and starts it.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4742](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4742)
+- **React:** `MobileActionCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Title` (text), default `Upload EID File`
+  - `Description` (text), default `Upload a CSV or XLSX file to import EID tags (max size 50 MB)`
+  - `Icon` (icon or component swap), default `Icons/Media Library`
+- **States:** default only
+- **Dependencies:** `Icons/Media Library`, `Mobile/Actions/Button`
+
+#### Mobile/Data Display/Card/Stat
+
+**Purpose and usage:** Herd breakdown. Swap the icon for each animal type.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4283](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4283)
+- **React:** `MobileStatCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Value` (text), default `120`
+  - `Label` (text), default `Cows`
+  - `Icon` (icon or component swap), default `Icons/Cow`
+- **States:** default only
+- **Dependencies:** `Icons/Cow`
+
+#### Mobile/Data Display/Card/Task Count
+
+**Purpose and usage:** Scheduled tasks for a period.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4316](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4316)
+- **React:** `MobileTaskCount` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Period` (text), default `TODAY`
+  - `Count` (text), default `4 tasks`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Card/Due Counts
+
+**Purpose and usage:** Cows ready for calving, by how soon.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4370](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4370)
+- **React:** `MobileDueCounts` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Number 1` (text), default `04`
+  - `Number 2` (text), default `04`
+  - `Number 3` (text), default `04`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Card/Tracker
+
+**Purpose and usage:** Count of animals that need an activity.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4243](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4243)
+- **React:** `MobileTrackerTile` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Tint` = Blue, Purple, Pink, Yellow
+- **Properties:**
+  - `Value` (text), default `20`
+  - `Label` (text), default `Pregnancy check required`
+- **States:** default only
+- **Dependencies:** `Icons/Weaning`, `Icons/Castration`, `Icons/Pregnancy Check`, `Icons/Activities`
+
+#### Mobile/Data Display/Card/Activity
+
+**Purpose and usage:** Activity inside an event. Ear Tags is used while editing, Animals while viewing.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4444](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4444)
+- **React:** `MobileActivityCard` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Content` = Ear Tags, Animals
+- **Properties:**
+  - `Title` (text), default `Breeding`
+  - `Description` (text), default `Record production details in Cattlytics to track breeding.`
+  - `Icon` (icon or component swap), default `Icons/Feed Plan`
+- **States:** default only
+- **Dependencies:** `Icons/Feed Plan`, `Icons/Delete`, `Icons/Edit Line`, `Mobile/Data Display/Chip/Ear Tag`, `Icons/Tag Filled`, `Icons/Lots`, `Icons/Down Caret`
+
+#### Mobile/Data Display/Row/Detail
+
+**Purpose and usage:** Label and value.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4262](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4262)
+- **React:** `MobileDetailRow` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** none
+- **Properties:**
+  - `Label` (text), default `Label:`
+  - `Value` (text), default `Value`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Row/Summary
+
+**Purpose and usage:** Line in the finance summary.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4346](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4346)
+- **React:** `MobileSummaryLine` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Type` = Heading, Item
+- **Properties:**
+  - `Label` (text), default `Label`
+  - `Amount` (text), default `$200`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Row/List
+
+**Purpose and usage:** Setting value. Built-in values are locked, your own values have a menu.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49037:4700](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4700)
+- **React:** `MobileListRow` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Type` = Locked, Editable
+- **Properties:** none
+- **States:** default only
+- **Dependencies:** `Icons/More`
+
+#### Mobile/Data Display/Row/Notification
+
+**Purpose and usage:** Unread items are tinted with a bold title.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49040:4597](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4597)
+- **React:** `MobileNotificationItem` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `State` = Unread, Read
+- **Properties:**
+  - `Title` (text), default `Calving Reminder`
+  - `Time` (text), default `6 h`
+  - `Message` (text), default `Prepare for the upcoming breeding activity. Act now for a smooth and successful calving process.`
+- **States:** Unread, Read (`State`)
+- **Dependencies:** `Mobile/Data Display/Chip/Ear Tag`, `Icons/Tag Filled`
+
+#### Mobile/Data Display/Calendar/Day
+
+**Purpose and usage:** Weekday and date in the activities calendar.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4636](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4636)
+- **React:** `MobileCalendarDay` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `State` = Default, Today, Other Month
+- **Properties:**
+  - `Weekday` (text), default `Mon`
+  - `Date` (text), default `12`
+- **States:** Default, Today, Other Month (`State`)
+- **Dependencies:** none
+
+#### Mobile/Data Display/Calendar/Event
+
+**Purpose and usage:** Activity on a calendar day.
+
+- **Category:** Mobile Data Display
+- **Figma section:** Mobile, D. Data Display
+- **Figma node:** [49041:4678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4678)
+- **React:** `MobileCalendarEvent` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Type` = Green, Yellow, Pending
+- **Properties:**
+  - `Label` (text), default `Breeding`
+- **States:** default only
+- **Dependencies:** none
+
+#### Mobile/Data Display/Chip/With Icon
 
 **Purpose and usage:** Small fact with an icon, such as area, breed type or date.
 
 - **Category:** Mobile Data Display
 - **Figma section:** Mobile, D. Data Display
 - **Figma node:** [49037:4104](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4104)
-- **React:** none yet, Figma only
+- **React:** `MobileInfoChip` in `design-system/src/components/Mobile/DataDisplay.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `100 acres`
@@ -2495,14 +2789,14 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** `Icons/Purchase Order`
 
-#### Mobile/Data Display/Status Chip
+#### Mobile/Data Display/Chip/Status
 
 **Purpose and usage:** Animal status with an optional second fact.
 
 - **Category:** Mobile Data Display
 - **Figma section:** Mobile, D. Data Display
 - **Figma node:** [49037:4150](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4150)
-- **React:** none yet, Figma only
+- **React:** `MobileStatusChip` in `design-system/src/components/Mobile/DataDisplay.jsx`
 - **Variants:** `Status` = Active, Sold
 - **Properties:**
   - `Detail` (text), default `Reference`
@@ -2510,28 +2804,28 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** Active, Sold (`Status`)
 - **Dependencies:** none
 
-#### Mobile/Data Display/Ear Tag
+#### Mobile/Data Display/Chip/Ear Tag
 
 **Purpose and usage:** Animal tag. The icon colour follows the real ear tag colour.
 
 - **Category:** Mobile Data Display
 - **Figma section:** Mobile, D. Data Display
 - **Figma node:** [49037:4186](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4186)
-- **React:** none yet, Figma only
+- **React:** `MobileEarTag` in `design-system/src/components/Mobile/DataDisplay.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `EAR-1234567`
 - **States:** default only
 - **Dependencies:** `Icons/Tag Filled`
 
-#### Mobile/Data Display/Count Chip
+#### Mobile/Data Display/Chip/Count
 
 **Purpose and usage:** More items than fit in the row.
 
 - **Category:** Mobile Data Display
 - **Figma section:** Mobile, D. Data Display
 - **Figma node:** [49037:4224](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4224)
-- **React:** none yet, Figma only
+- **React:** `MobileCountChip` in `design-system/src/components/Mobile/DataDisplay.jsx`
 - **Variants:** `Tone` = Green, Light
 - **Properties:**
   - `Label` (text), default `+13`
@@ -2545,7 +2839,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Data Display
 - **Figma section:** Mobile, D. Data Display
 - **Figma node:** [49037:4263](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4263)
-- **React:** none yet, Figma only
+- **React:** `MobileSectionHeader` in `design-system/src/components/Mobile/DataDisplay.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Section title`
@@ -2553,194 +2847,29 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** `Mobile/Actions/Text Link`
 
-#### Mobile/Data Display/Animal Card
+#### Mobile/Data Display/Accordion
 
-**Purpose and usage:** Animal in the cattle list. The check shows while selecting.
+**Purpose and usage:** Activities grouped by month.
 
 - **Category:** Mobile Data Display
 - **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49037:4378](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4378)
-- **React:** none yet, Figma only
-- **Variants:** `Selected` = None, No, Yes
+- **Figma node:** [49040:4545](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4545)
+- **React:** `MobileHistoryMonth` in `design-system/src/components/Mobile/DataDisplay.jsx`
+- **Variants:** `Open` = No, Yes
 - **Properties:**
-  - `Tag number` (text), default `2839123247654327`
-- **States:** None, No, Yes (`Selected`)
-- **Dependencies:** `Icons/Tag Filled`, `Mobile/Data Display/Info Chip`, `Icons/Calving`, `Mobile/Data Display/Status Chip`, `Mobile/Forms/Selection Check`, `Icons/Tick`
+  - `Month` (text), default `October 2021`
+  - `Count` (text), default `3 Activities`
+- **States:** No, Yes (`Open`)
+- **Dependencies:** `Icons/Plus`, `Mobile/Data Display/Accordion/Item`, `Icons/Right Caret`
 
-#### Mobile/Data Display/Location Card
-
-**Purpose and usage:** Pasture, paddock or storage with its capacity.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49037:4433](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4433)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Name` (text), default `North field`
-  - `Capacity` (text), default `138/200`
-- **States:** default only
-- **Dependencies:** `Icons/Locations`, `Mobile/Data Display/Info Chip`, `Icons/Purchase Order`
-
-#### Mobile/Data Display/Group Card
-
-**Purpose and usage:** Animal group in the group list.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49037:4471](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4471)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Name` (text), default `Fresh Group`
-  - `Initials` (text), default `FG`
-  - `Animal count` (text), default `120 Animals`
-- **States:** default only
-- **Dependencies:** none
-
-#### Mobile/Data Display/Plan Card
-
-**Purpose and usage:** Animal plan in the planner list.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49037:4511](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4511)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Name` (text), default `Cow Plan`
-  - `Animal count` (text), default `20`
-- **States:** default only
-- **Dependencies:** `Icons/Menus Planner`
-
-#### Mobile/Data Display/Finance Card
-
-**Purpose and usage:** Income or expense in the finance history.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49037:4654](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4654)
-- **React:** none yet, Figma only
-- **Variants:** `Type` = Income, Expense; `Selected` = No, Yes
-- **Properties:** none
-- **States:** No, Yes (`Selected`)
-- **Dependencies:** `Icons/Finances`, `Mobile/Data Display/Info Chip`, `Icons/Income`, `Icons/Scheduler`, `Mobile/Forms/Selection Check`, `Icons/Tick`, `Icons/Expense`
-
-#### Mobile/Data Display/List Row
-
-**Purpose and usage:** Setting value. Built-in values are locked, your own values have a menu.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49037:4700](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4700)
-- **React:** none yet, Figma only
-- **Variants:** `Type` = Locked, Editable
-- **Properties:** none
-- **States:** default only
-- **Dependencies:** `Icons/More`
-
-#### Mobile/Data Display/Action Card
-
-**Purpose and usage:** Explains one action and starts it.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49037:4742](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49037-4742)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Title` (text), default `Upload EID File`
-  - `Description` (text), default `Upload a CSV or XLSX file to import EID tags (max size 50 MB)`
-  - `Icon` (icon or component swap), default `Icons/Media Library`
-- **States:** default only
-- **Dependencies:** `Icons/Media Library`, `Mobile/Actions/Button`
-
-#### Mobile/Data Display/Tracker Tile
-
-**Purpose and usage:** Count of animals that need an activity.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49040:4243](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4243)
-- **React:** none yet, Figma only
-- **Variants:** `Tint` = Blue, Purple, Pink, Yellow
-- **Properties:**
-  - `Value` (text), default `20`
-  - `Label` (text), default `Pregnancy check required`
-- **States:** default only
-- **Dependencies:** `Icons/Weaning`, `Icons/Castration`, `Icons/Pregnancy Check`, `Icons/Activities`
-
-#### Mobile/Data Display/Stat Card
-
-**Purpose and usage:** Herd breakdown. Swap the icon for each animal type.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49040:4283](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4283)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Value` (text), default `120`
-  - `Label` (text), default `Cows`
-  - `Icon` (icon or component swap), default `Icons/Cow`
-- **States:** default only
-- **Dependencies:** `Icons/Cow`
-
-#### Mobile/Data Display/Task Count
-
-**Purpose and usage:** Scheduled tasks for a period.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49040:4316](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4316)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Period` (text), default `TODAY`
-  - `Count` (text), default `4 tasks`
-- **States:** default only
-- **Dependencies:** none
-
-#### Mobile/Data Display/Due Counts
-
-**Purpose and usage:** Cows ready for calving, by how soon.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49040:4370](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4370)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Number 1` (text), default `04`
-  - `Number 2` (text), default `04`
-  - `Number 3` (text), default `04`
-- **States:** default only
-- **Dependencies:** none
-
-#### Mobile/Data Display/Activity Card
-
-**Purpose and usage:** Activity inside an event. Ear Tags is used while editing, Animals while viewing.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49040:4444](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4444)
-- **React:** none yet, Figma only
-- **Variants:** `Content` = Ear Tags, Animals
-- **Properties:**
-  - `Title` (text), default `Breeding`
-  - `Description` (text), default `Record production details in Cattlytics to track breeding.`
-  - `Icon` (icon or component swap), default `Icons/Feed Plan`
-- **States:** default only
-- **Dependencies:** `Icons/Feed Plan`, `Icons/Delete`, `Icons/Edit Line`, `Mobile/Data Display/Ear Tag`, `Icons/Tag Filled`, `Icons/Lots`, `Icons/Down Caret`
-
-#### Mobile/Data Display/History Entry
+#### Mobile/Data Display/Accordion/Item
 
 **Purpose and usage:** One activity inside a month.
 
 - **Category:** Mobile Data Display
 - **Figma section:** Mobile, D. Data Display
 - **Figma node:** [49040:4486](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4486)
-- **React:** none yet, Figma only
+- **React:** `MobileHistoryEntry` in `design-system/src/components/Mobile/DataDisplay.jsx`
 - **Variants:** none
 - **Properties:**
   - `Day` (text), default `23`
@@ -2751,192 +2880,6 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** `Icons/Right Caret`
 
-#### Mobile/Data Display/History Month
-
-**Purpose and usage:** Activities grouped by month.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49040:4545](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4545)
-- **React:** none yet, Figma only
-- **Variants:** `Open` = No, Yes
-- **Properties:**
-  - `Month` (text), default `October 2021`
-  - `Count` (text), default `3 Activities`
-- **States:** No, Yes (`Open`)
-- **Dependencies:** `Icons/Plus`, `Mobile/Data Display/History Entry`, `Icons/Right Caret`
-
-#### Mobile/Data Display/Notification Item
-
-**Purpose and usage:** Unread items are tinted with a bold title.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49040:4597](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49040-4597)
-- **React:** none yet, Figma only
-- **Variants:** `State` = Unread, Read
-- **Properties:**
-  - `Title` (text), default `Calving Reminder`
-  - `Time` (text), default `6 h`
-  - `Message` (text), default `Prepare for the upcoming breeding activity. Act now for a smooth and successful calving process.`
-- **States:** Unread, Read (`State`)
-- **Dependencies:** `Mobile/Data Display/Ear Tag`, `Icons/Tag Filled`
-
-#### Mobile/Data Display/Detail Card
-
-**Purpose and usage:** Details of a location or a profile.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4308](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4308)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:** none
-- **States:** default only
-- **Dependencies:** `Mobile/Data Display/Detail Row`
-
-#### Mobile/Data Display/Finance Summary
-
-**Purpose and usage:** Income, expense and total.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4407](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4407)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:** none
-- **States:** default only
-- **Dependencies:** `Mobile/Data Display/Summary Line`
-
-#### Mobile/Data Display/Calving Record
-
-**Purpose and usage:** One calving. Cards scroll sideways.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4456](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4456)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Date` (text), default `Jan 26, 2025`
-  - `Calf ID` (text), default `EAR-123456`
-  - `Sire ID` (text), default `EAR-45678`
-  - `Calving Ease` (text), default `Easy`
-- **States:** default only
-- **Dependencies:** `Icons/Tag Filled`
-
-#### Mobile/Data Display/Detail Row
-
-**Purpose and usage:** Label and value.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4262](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4262)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Label` (text), default `Label:`
-  - `Value` (text), default `Value`
-- **States:** default only
-- **Dependencies:** none
-
-#### Mobile/Data Display/Summary Line
-
-**Purpose and usage:** Line in the finance summary.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4346](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4346)
-- **React:** none yet, Figma only
-- **Variants:** `Type` = Heading, Item
-- **Properties:**
-  - `Label` (text), default `Label`
-  - `Amount` (text), default `$200`
-- **States:** default only
-- **Dependencies:** none
-
-#### Mobile/Data Display/Current Plan
-
-**Purpose and usage:** Plan on the profile screen.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4499](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4499)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Price` (text), default `$11.99`
-  - `Animals` (text), default `20-99 Animals`
-  - `Due` (text), default `Due on: 2 March 2024`
-- **States:** default only
-- **Dependencies:** `Mobile/Actions/Button`
-
-#### Mobile/Data Display/Subscription Card
-
-**Purpose and usage:** Active subscription with its renewal note.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4543](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4543)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Plan` (text), default `Monthly Plan`
-  - `Price` (text), default `$11.99`
-  - `Animals` (text), default `20-99 Animals`
-  - `Due` (text), default `Payment due on: 2 March 2024`
-  - `Note` (text), default `Your plan will automatically renew. You can cancel the subscription anytime.`
-- **States:** default only
-- **Dependencies:** `Mobile/Actions/Button`
-
-#### Mobile/Data Display/Set-up Step Card
-
-**Purpose and usage:** One step of the first set-up.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4588](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4588)
-- **React:** none yet, Figma only
-- **Variants:** none
-- **Properties:**
-  - `Step` (text), default `STEP 02`
-  - `Status` (text), default `In Progress`
-  - `Title` (text), default `Pastures`
-  - `Description` (text), default `What this step sets up and why it is useful.`
-  - `Added` (text), default `02 Pastures Added`
-  - `Show added` (true/false), default `true`
-- **States:** default only
-- **Dependencies:** `Icons/Locations`, `Mobile/Actions/Button`
-
-#### Mobile/Data Display/Calendar Day
-
-**Purpose and usage:** Weekday and date in the activities calendar.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4636](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4636)
-- **React:** none yet, Figma only
-- **Variants:** `State` = Default, Today, Other Month
-- **Properties:**
-  - `Weekday` (text), default `Mon`
-  - `Date` (text), default `12`
-- **States:** Default, Today, Other Month (`State`)
-- **Dependencies:** none
-
-#### Mobile/Data Display/Calendar Event
-
-**Purpose and usage:** Activity on a calendar day.
-
-- **Category:** Mobile Data Display
-- **Figma section:** Mobile, D. Data Display
-- **Figma node:** [49041:4678](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49041-4678)
-- **React:** none yet, Figma only
-- **Variants:** `Type` = Green, Yellow, Pending
-- **Properties:**
-  - `Label` (text), default `Breeding`
-- **States:** default only
-- **Dependencies:** none
-
 ### Mobile Feedback
 
 #### Mobile/Feedback/Bottom Sheet
@@ -2946,7 +2889,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile Feedback
 - **Figma section:** Mobile, E. Feedback and Overlays
 - **Figma node:** [49043:4303](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4303)
-- **React:** none yet, Figma only
+- **React:** `MobileBottomSheet` in `design-system/src/components/Mobile/Feedback.jsx`
 - **Variants:** none
 - **Properties:**
   - `Title` (text), default `Delete Activity`
@@ -2955,14 +2898,14 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** `Mobile/Actions/Button`, `Mobile/Navigation/Home Indicator`
 
-#### Mobile/Feedback/Assistant Popover
+#### Mobile/Feedback/Popover
 
-**Purpose and usage:** Opens above the assistant button.
+**Purpose and usage:** Greeting with a short list and two buttons.
 
 - **Category:** Mobile Feedback
 - **Figma section:** Mobile, E. Feedback and Overlays
 - **Figma node:** [49043:4458](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4458)
-- **React:** none yet, Figma only
+- **React:** `MobileAssistantPopover` in `design-system/src/components/Mobile/Feedback.jsx`
 - **Variants:** none
 - **Properties:**
   - `Greeting` (text), default `Hey there,`
@@ -2970,42 +2913,42 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **States:** default only
 - **Dependencies:** `Icons/Close`, `Icons/Tick`, `Mobile/Actions/Button`
 
-#### Mobile/Feedback/Alert Banner
+#### Mobile/Feedback/Banner/Alert
 
 **Purpose and usage:** Urgent message on the dashboard.
 
 - **Category:** Mobile Feedback
 - **Figma section:** Mobile, E. Feedback and Overlays
 - **Figma node:** [49043:4337](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4337)
-- **React:** none yet, Figma only
+- **React:** `MobileAlertBanner` in `design-system/src/components/Mobile/Feedback.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `OVERDUE CALVING`
 - **States:** default only
 - **Dependencies:** `Icons/Bell`
 
-#### Mobile/Feedback/Reader Banner
+#### Mobile/Feedback/Banner/Reader
 
 **Purpose and usage:** Shown while no EID reader is connected.
 
 - **Category:** Mobile Feedback
 - **Figma section:** Mobile, E. Feedback and Overlays
 - **Figma node:** [49043:4371](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4371)
-- **React:** none yet, Figma only
+- **React:** `MobileReaderBanner` in `design-system/src/components/Mobile/Feedback.jsx`
 - **Variants:** none
 - **Properties:**
   - `Label` (text), default `EID Reader Not Connected`
 - **States:** default only
 - **Dependencies:** `Mobile/Actions/Button`
 
-#### Mobile/Feedback/Device Banner
+#### Mobile/Feedback/Banner/Device
 
 **Purpose and usage:** Reader that is in use, with a link to change it.
 
 - **Category:** Mobile Feedback
 - **Figma section:** Mobile, E. Feedback and Overlays
 - **Figma node:** [49043:4404](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4404)
-- **React:** none yet, Figma only
+- **React:** `MobileDeviceBanner` in `design-system/src/components/Mobile/Feedback.jsx`
 - **Variants:** none
 - **Properties:**
   - `Device` (text), default `EID Reader`
@@ -3015,14 +2958,14 @@ Adjust the path to where your file is. A new Figma component without an implemen
 
 ### Mobile States
 
-#### Mobile/States/Empty Card
+#### Mobile/States/Empty State
 
 **Purpose and usage:** Shown in place of a list that has no items.
 
 - **Category:** Mobile States
 - **Figma section:** Mobile, F. UI States
 - **Figma node:** [49043:4892](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-4892)
-- **React:** none yet, Figma only
+- **React:** `MobileEmptyCard` in `design-system/src/components/Mobile/States.jsx`
 - **Variants:** `Content` = Activities, Schedule, Cattle
 - **Properties:** none
 - **States:** default only
@@ -3036,7 +2979,7 @@ Adjust the path to where your file is. A new Figma component without an implemen
 - **Category:** Mobile States
 - **Figma section:** Mobile, F. UI States
 - **Figma node:** [49043:5108](https://www.figma.com/design/dGDF7YqSMsGtqLKsme3BTn/Cattlytics-Main?node-id=49043-5108)
-- **React:** none yet, Figma only
+- **React:** `MobileImporting` in `design-system/src/components/Mobile/States.jsx`
 - **Variants:** none
 - **Properties:**
   - `Message` (text), default `Please wait while your file is imported.`

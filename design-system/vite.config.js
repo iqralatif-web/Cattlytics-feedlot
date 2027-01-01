@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// The published page is one HTML file plus library.json, so the script and styles go inline.
+// The published page is one HTML file plus its data files, so the script, styles and small pictures go inline.
 const inline = {
   name: 'inline-assets',
   enforce: 'post',
@@ -24,5 +24,5 @@ const inline = {
 export default defineConfig({
   base: './',
   plugins: [react(), inline],
-  build: { modulePreload: false },
+  build: { modulePreload: false, assetsInlineLimit: 100_000 },
 });

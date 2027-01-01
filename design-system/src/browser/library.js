@@ -11,12 +11,21 @@ export const TEMPLATES = [
 // Ends the address of an own template that is open for editing.
 export const EDIT = '.edit';
 
+// The phone app's screens, in the order of its bottom navigation.
+export const MOBILE_TEMPLATES = [
+  { id: 'mobile-t-dashboard', name: 'Dashboard', page: 'Dashboard' },
+  { id: 'mobile-t-cattle', name: 'Cattle', page: 'Cattle' },
+  { id: 'mobile-t-activities', name: 'Activities', page: 'Activities' },
+  { id: 'mobile-t-notifications', name: 'Notifications', page: 'Notifications' },
+];
+
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export function indexLibrary(entries) {
   const items = entries.map((o) => ({
     ...o,
-    category: o.ref ? 'Foundations' : o.name.split('/')[0],
+    path: o.name.replace(/^Mobile\//, ''),
+    category: o.ref ? 'Foundations' : o.name.replace(/^Mobile\//, '').split('/')[0],
     id: (o.ref ? 'reference-' : 'c-') + slug(o.name),
   }));
   return {
@@ -26,7 +35,19 @@ export function indexLibrary(entries) {
   };
 }
 
-export function resolveRoute(library, hash) {
+export const isMobile = (hash) => /^(c-)?mobile(-|$)/.test(hash);
+
+export function resolveRoute({ web, mobile }, hash) {
+  if (!isMobile(hash)) return resolveWeb(web, hash);
+  const item = mobile.byId[hash];
+  if (item) return { mobile: true, item, category: item.category };
+  const template = MOBILE_TEMPLATES.find((t) => t.id === hash);
+  if (template) return { mobile: true, template, category: 'Templates' };
+  if (hash === 'mobile-templates') return { mobile: true, template: { id: hash, all: true }, category: 'Templates' };
+  return { mobile: true, category: CATEGORIES.find((c) => 'mobile-' + slug(c) === hash) || '' };
+}
+
+function resolveWeb(library, hash) {
   const item = library.byId[hash];
   if (item) return { item, category: item.category };
   const template = TEMPLATES.find((t) => t.id === hash);

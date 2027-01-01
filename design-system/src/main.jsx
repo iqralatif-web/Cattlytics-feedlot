@@ -15,8 +15,9 @@ const message = (text) =>
   );
 
 async function load() {
-  const response = await fetch('library.json');
+  const [response, mobile] = await Promise.all([fetch('library.json'), fetch('mobile.json')]);
   if (!response.ok) throw new Error(`library.json: ${response.status}`);
+  if (!mobile.ok) throw new Error(`mobile.json: ${mobile.status}`);
   const reader = response.body.getReader();
   const parts = [];
   let bytes = 0;
@@ -27,7 +28,7 @@ async function load() {
     bytes += value.length;
     message(`Loading components, ${(bytes / 1e6).toFixed(1)} MB received`);
   }
-  return indexLibrary(JSON.parse(await new Blob(parts).text()));
+  return { web: indexLibrary(JSON.parse(await new Blob(parts).text())), mobile: indexLibrary(await mobile.json()) };
 }
 
 message('Loading components');

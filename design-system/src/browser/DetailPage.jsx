@@ -45,7 +45,7 @@ function ComponentLinks({ names }) {
   );
 }
 
-export function DetailPage({ item }) {
+export function DetailPage({ item, mobile }) {
   const { items } = useContext(LibraryContext);
   const [picked, setPicked] = useState(0);
   const [zoom, setZoom] = useState('fit');
@@ -88,11 +88,10 @@ export function DetailPage({ item }) {
   return (
     <>
       <div className="crumb">
-        <a href="#all">All Components</a>
+        <a href={mobile ? '#mobile' : '#all'}>{mobile ? 'All Mobile Components' : 'All Components'}</a>
         <span>/</span>
-        <a href={'#' + slug(item.category)}>{item.category}</a>
-        <span>/</span>
-        <span>{item.group}</span>
+        <a href={'#' + (mobile ? 'mobile-' : '') + slug(item.category)}>{item.category}</a>
+        {!mobile && <><span>/</span><span>{item.group}</span></>}
       </div>
       <h1>{item.name}</h1>
       {item.desc && <p className="lead">{item.desc}</p>}
@@ -113,7 +112,7 @@ export function DetailPage({ item }) {
           {tooWide && <Segmented className="zoom" label="Zoom" options={[['fit', 'Fit'], ['full', '100%']]} value={zoom} onChange={setZoom} />}
           {!item.ref && (
             <span className="n" style={tooWide ? undefined : { marginLeft: 'auto' }}>
-              {variant.w} × {variant.h}px
+              {variant.fw || variant.w} × {variant.fh || variant.h}px
             </span>
           )}
         </div>
@@ -121,7 +120,7 @@ export function DetailPage({ item }) {
           <div>
             <Live key={variant.name} item={item} variant={variant} scale={scale} />
           </div>
-          {item.category === 'Icons' && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'), item.id)} />}
+          {item.category === 'Icons' && !mobile && <CopyButton item={item} what="SVG" text={() => iconSvg(stage.current.querySelector('svg'), item.id)} />}
         </div>
       </div>
       {!item.ref && (

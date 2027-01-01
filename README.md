@@ -8,7 +8,7 @@ The designs are in Figma, on the [Cattlytics – Design System](https://www.figm
 
 | File | Purpose |
 |---|---|
-| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 112 web components, 66 mobile components and 145 icons, with names, variants, properties, states, Figma links and React file paths |
+| [COMPONENTS.md](COMPONENTS.md) | The searchable registry of 112 web components, 62 mobile components and 145 icons, with names, variants, properties, states, Figma links and React file paths |
 | [CLAUDE.md](CLAUDE.md) | The rules Claude Code follows when it builds a screen |
 | [design-system/](design-system/README.md) | The web components and icons in React, and a page to browse them |
 
@@ -29,7 +29,7 @@ Claude looks up each name in the registry and uses the matching component:
 | Search | `Forms/Input/Search` | `InputSearch` |
 | Table | `Data Display/Table/Default` | `Table` |
 
-For a phone screen, say so, and Claude uses the components that start with `Mobile/`. Those exist in Figma only so far.
+For a phone screen, say so, and Claude uses the components that start with `Mobile/`.
 
 For a specific version, add the variant, such as "the collapsed Sidebar" or `Actions/Button/Secondary`.
 

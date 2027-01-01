@@ -13,14 +13,15 @@ import { Button, LineChart, Icons } from './src/components';
 npm install
 npm run dev      # local preview
 npm test         # checks the library data and the variant, search and prompt logic
-npm run build    # writes index.html, library.json and templates.html to dist
+npm run build    # writes index.html, library.json, mobile.json and templates.html to dist
 ```
 
 - `src/components` has one folder per Figma category, each with its styles. `tokens.css` holds the Figma colours and `motion.css` holds every animation.
 - `src/browser` is the page: sidebar, lists and component pages. `demos.jsx` maps each Figma component name to its React component, file and example.
 - `public/library.json` holds every component's name, variants and properties, and pictures of the 7 reference panels.
+- `public/mobile.json` holds the 62 mobile app components with their variants. They live in `src/components/Mobile`, and `check/mobile-exports.json` has their Figma pictures for the comparison. The Web / Mobile switch in the side panel shows them at `#mobile`. `src/browser/Mobile.jsx` puts them together into four sample screens in a phone frame.
 - `check` compares every variant with its Figma export. With `npm run dev` running and Playwright installed globally: `NODE_PATH=$(npm root -g) node check/compare.mjs [name]`. Pictures land in `check/out`.
-- The published page is the three files in `dist`. Scripts and styles are placed inside `index.html` by `vite.config.js`.
+- The published page is the four files in `dist`. Scripts and styles are placed inside `index.html` by `vite.config.js`.
 
 ## Screen templates
 

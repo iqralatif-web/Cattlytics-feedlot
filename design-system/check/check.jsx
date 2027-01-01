@@ -5,7 +5,9 @@ import { demoFor } from '../src/browser/demos.jsx';
 import { indexLibrary, parseVariant } from '../src/browser/library.js';
 
 const root = createRoot(document.getElementById('root'));
-const { items } = indexLibrary(await (await fetch('/check/figma-exports.json')).json());
+const read = async (file) => (await fetch(file)).json();
+const mobile = (await read('/check/mobile-exports.json')).map((o) => ({ ...o, variants: o.variants.map((v) => ({ ...v, w: v.fw, h: v.fh })) }));
+const { items } = indexLibrary([...(await read('/check/figma-exports.json')), ...mobile]);
 // Exports include the shadow, so find where the component itself starts.
 function origin(v) {
   const [, w, h] = v.svg.match(/^<svg width="([\d.]+)" height="([\d.]+)"/);
