@@ -13,6 +13,16 @@
 @keyframes cl-bounce { 0%, 60%, to { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
 @keyframes cl-blink { 50% { opacity: .3; } }
 @keyframes cl-spin { to { transform: rotate(1turn); } }
+/* chatbot mascots: every length divides 6s, so a mascot repeats without a jump */
+@keyframes cl-mascot-float { 50% { transform: translateY(-4%); } }
+@keyframes cl-mascot-shadow { 50% { transform: scale(.8); opacity: .15; } }
+@keyframes cl-mascot-blink { 0%, 44%, 50%, 90%, 96%, to { transform: none; } 47%, 93% { transform: scaleY(0); } }
+@keyframes cl-mascot-hat { 0%, 22%, 52%, to { transform: none; } 30%, 44% { transform: translateY(-5%) rotate(-12deg); } }
+@keyframes cl-mascot-tilt { 0%, 15%, 85%, to { transform: none; } 30%, 60% { transform: rotate(-6deg); } }
+@keyframes cl-mascot-wiggle { 0%, 70%, to { transform: none; } 76%, 88% { transform: rotate(-7deg); } 82%, 94% { transform: rotate(7deg); } }
+@keyframes cl-mascot-horns { 0%, 40%, 70%, to { transform: none; } 46%, 58% { transform: rotate(-5deg); } 52%, 64% { transform: rotate(5deg); } }
+@keyframes cl-mascot-look { 0%, 8%, 42%, to { transform: none; } 12%, 22% { transform: translateX(-17%); } 28%, 38% { transform: translateX(17%); } }
+@keyframes cl-mascot-wave { 0%, 60%, to { transform: none; } 12%, 36% { transform: rotate(-12deg); } 24%, 48% { transform: rotate(7deg); } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* charts */
@@ -44,5 +54,19 @@
   .cl-ai-dots b:nth-child(2) { animation-delay: .15s; }
   .cl-ai-dots b:nth-child(3) { animation-delay: .3s; }
   .cl-ai-panel [role='status']::before, .cl-ai-log .is-typing::after { animation: cl-blink 2s ease-in-out infinite; }
+  .cl-mascot { transition: transform .2s ease-out; }
+  button.cl-mascot:hover { transform: scale(1.1); }
+  button.cl-mascot:active { transform: scale(.94); }
+  .cl-mascot-float { animation: cl-mascot-float 3s ease-in-out infinite; }
+  .cl-mascot-shadow { animation: cl-mascot-shadow 3s ease-in-out infinite; }
+  .cl-mascot-blink { animation: cl-mascot-blink 6s ease-in-out infinite; }
+  .cl-mascot-bow { animation: cl-mascot-wiggle 6s ease-in-out infinite; }
+  .cl-mascot-hat { animation: cl-mascot-hat 6s ease-in-out infinite; }
+  .cl-mascot .cl-mascot-body { animation: cl-mascot-tilt 6s ease-in-out infinite; }
+  .cl-mascot-horns { animation: cl-mascot-horns 3s ease-in-out infinite; }
+  .cl-mascot-wave { animation: cl-mascot-wave 3s ease-in-out infinite; }
+  .cl-mascot-look { animation: cl-mascot-look 6s ease-in-out infinite; }
+  /* the small mascots inside the chat keep still */
+  span.cl-mascot * { animation: none !important; }
   .cl-spinner { animation: cl-spin 1s linear infinite; }
 }
