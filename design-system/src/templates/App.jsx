@@ -10,7 +10,8 @@ import { SampleChatbot } from './SampleChatbot.jsx';
 const PAGES = { Dashboard, Cattle: ManageCattle, Analytics, History };
 const pageFromHash = () => Object.keys(PAGES).find((name) => name.toLowerCase() === window.location.hash.slice(1)) || 'Dashboard';
 
-export function App() {
+// chat is the chatbot that floats over the dashboard.
+export function App({ chat = <SampleChatbot /> }) {
   const [page, setPage] = useState(pageFromHash);
   const [cattle, setCattle] = useState(CATTLE);
   const [adding, setAdding] = useState(false);
@@ -91,7 +92,7 @@ export function App() {
         {header === 'Notifications open' && <div className="tpl-notices"><NotificationPanel {...notices} onOpen={read} /></div>}
       </div>
       <main className="tpl-main"><Page cattle={cattle} setCattle={setCattle} notify={notify} go={go} adding={adding} onAddingChange={setAdding} /></main>
-      {page === 'Dashboard' && <div className="tpl-chat"><SampleChatbot /></div>}
+      {page === 'Dashboard' && <div className="tpl-chat">{chat}</div>}
       {toast && <div className="tpl-toast"><Toast key={toast.key} type={toast.type} onClose={() => setToast(null)}>{toast.message}</Toast></div>}
     </div>
   );
